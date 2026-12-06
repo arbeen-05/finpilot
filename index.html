@@ -543,6 +543,8 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 .fx-taxblock{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.fx-taxblock div{display:flex;flex-direction:column;font-size:12.5px;color:var(--text2)}.fx-taxblock b{color:var(--text);font-size:14px}
 #fx-tabbar{display:none}
 @media(max-width:700px){#fx-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0001}#fx-tabbar button{flex:1;border:0;background:none;color:var(--text3);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}#fx-tabbar button span{font-size:18px}#fx-tabbar button.on{color:var(--accent);font-weight:700}main#content{padding-bottom:84px!important}}
+.fx-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px!important;margin-bottom:16px}.fx-toolbar .search-wrap{flex:1;min-width:200px;max-width:340px}.fx-toolbar select,.fx-toolbar input:not([type=checkbox]){width:auto}.fx-toolbar .search-wrap input{width:100%}.fx-tl{margin:0!important;white-space:nowrap}.fx-toolbar .setting-check{margin-left:auto}
+#sec-invoices .page-header,#sec-expenses .page-header,#sec-pnl .page-header{margin-bottom:16px}
 }
 
 </style>
@@ -636,14 +638,13 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
     <li><a href="#" onclick="nav('purchase',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h10l3-9H6M9 20h.01M18 20h.01"/></svg></span> Purchases <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F4</span></a></li>
     <li><a href="#" onclick="nav('sales-return',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12"/></svg></span> Credit Note <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F5</span></a></li>
     <li><a href="#" onclick="nav('purchase-return',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 4 5 5-5 5M21 9H10a6 6 0 0 0 0 12"/></svg></span> Debit Note <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F6</span></a></li>
-    <li><a href="#" onclick="nav('expenses',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span> Expenses</a></li>
     <li class="nav-label">MANAGEMENT</li><li id="nav-li-stock"><a href="#" onclick="nav('stock',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9M7 5l10 6"/></svg></span> Inventory <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F7</span></a></li>
     <li><a href="#" onclick="nav('parties',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg></span> Accounts <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F8</span></a></li>
     <li><a href="#" onclick="nav('payments',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M15 15h3"/></svg></span> Payments <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F9</span></a></li>
     <li><a href="#" onclick="nav('contra',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14M14 3l4 4-4 4M20 17H6M10 13l-4 4 4 4"/></svg></span> Contra <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F10</span></a></li>
     <li><a href="#" onclick="nav('due-details',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></span> Due Details <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F11</span></a></li>
     <li><a href="#" onclick="nav('statement',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM8 3v18M11 8h6M11 12h6M11 16h6"/></svg></span> Ledger <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F12</span></a></li>
-    <li class="nav-label">REPORTS</li><li><a href="#" onclick="nav('pnl',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span> Profit &amp; Loss</a></li><li class="nav-label">WORKSPACE</li><li><a href="#" onclick="nav('tax-calculator',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span> VAT Billing</a></li>
+    <li class="nav-label">FINANCE</li><li><a href="#" onclick="nav('expenses',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span> Expenses</a></li><li><a href="#" onclick="nav('pnl',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span> Profit &amp; Loss</a></li><li class="nav-label">WORKSPACE</li><li><a href="#" onclick="nav('tax-calculator',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span> VAT Billing</a></li>
 <li id="nav-li-my-ai" style="display:none"><a href="#" onclick="nav('my-ai',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v4a4 4 0 0 0 4 4h1v-6H7v-2a5 5 0 0 1 10 0v2h-3v6h1a4 4 0 0 0 4-4v-4a7 7 0 0 0-7-7Z"/><path d="M10 21h4"/></svg></span> MY AI</a></li>
 <li><a href="#" onclick="nav('settings',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span> Settings</a></li>
 
@@ -816,7 +817,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       </div>
     </div>
 
-    <div class="card fx-taxblock" style="margin-top:14px;border-style:dashed"><div><b>🧾 Tax invoice</b><span>Preview this invoice as a VAT tax invoice first, then save it as one.</span></div><button type="button" class="btn btn-secondary" onclick="fxTaxPreviewForm()">👁 Preview as Tax Invoice</button></div>
+    <div class="card fx-taxblock" id="fx-taxblock" hidden style="margin-top:14px;border-style:dashed"><div><b>🧾 Tax invoice</b><span>Preview this invoice as a VAT tax invoice. It is only converted when you confirm inside the preview.</span></div><button type="button" class="btn btn-secondary" onclick="fxTaxPreviewForm()">👁 Preview as Tax Invoice</button></div>
     <hr class="divider">
     <div class="flex-gap">
       <button class="btn btn-primary" onclick="saveInvoice()">💾 Save Invoice</button>
@@ -828,20 +829,9 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 </div>
 
 <div id="sec-invoices" class="section">
-  <div class="page-header">
-    <div><h2>Sales Invoices</h2><p>All saved invoices</p></div>
-    <div class="flex-gap" style="align-items:center">
-      <div class="search-wrap"><input type="text" id="inv-search" placeholder="Search..." oninput="renderInvoicesTable()" style="width:160px"></div>
-      <select id="inv-month-filter" onchange="renderInvoicesTable()" style="padding:7px 10px;font-size:13px;width:auto"></select>
-      <label style="display:flex;align-items:center;gap:5px;text-transform:none;font-weight:500;font-size:13px;color:var(--text2);cursor:pointer;margin-bottom:0">
-        <input type="checkbox" id="inv-show-all" onchange="renderInvoicesTable()" style="width:auto;margin:0"> All
-      </label>
-      
-<select id="inv-type-filter" onchange="renderInvoicesTable()" style="padding:7px 10px;font-size:13px;width:auto"><option value="all">All types</option><option value="normal">Normal</option><option value="tax">Tax invoices</option></select>
-<button class="btn btn-print no-print" onclick="printScreen('invoices')">🖨 Print</button>
-      <button class="btn btn-primary" onclick="nav('invoice',null)">+ New Invoice</button>
-    </div>
-  </div>
+  <div class="page-header"><div><h2>Sales Invoices</h2><p>All saved invoices. Open an invoice to preview it as a tax invoice.</p></div>
+    <div class="flex-gap"><button class="btn btn-secondary" onclick="fxNumUI()">⚙ Numbering</button><button class="btn btn-print no-print" onclick="printScreen('invoices')">🖨 Print</button><button class="btn btn-primary" onclick="nav('invoice',null)">+ New Invoice</button></div></div>
+  <div class="card fx-toolbar no-print"><div class="search-wrap"><input type="text" id="inv-search" placeholder="Search invoice no. or account…" oninput="renderInvoicesTable()"></div><select id="inv-month-filter" onchange="renderInvoicesTable()"></select><select id="inv-type-filter" onchange="renderInvoicesTable()"><option value="all">All types</option><option value="normal">Normal</option><option value="tax">Tax invoices</option></select><label class="setting-check"><input type="checkbox" id="inv-show-all" onchange="renderInvoicesTable()"> All months</label></div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Inv. No</th><th>Date (BS)</th><th>Account</th><th>Items</th><th class="amount">Total (Rs.)</th><th>Status</th><th>Actions</th></tr></thead>
@@ -1219,7 +1209,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 <div id="sec-tax-calculator" class="section">
   <div class="page-header">
     <div><h2>VAT Billing</h2><p>Create, save and print actual tax invoices. Company details are synced from Settings.</p></div>
-    <div class="flex-gap"><button class="btn btn-secondary" onclick="resetTaxCalculator()">+ New VAT Bill</button><button class="btn btn-secondary" onclick="printCurrentVatInvoice()">🖨 Print Preview</button><button class="btn btn-primary" onclick="saveVatInvoice()">💾 Save VAT Bill</button></div>
+    <div class="flex-gap"><button class="btn btn-secondary" onclick="resetTaxCalculator()">+ New VAT Bill</button><button class="btn btn-secondary" onclick="fxNumUI()">⚙ Numbering</button><button class="btn btn-secondary" onclick="printCurrentVatInvoice()">🖨 Print Preview</button><button class="btn btn-primary" onclick="saveVatInvoice()">💾 Save VAT Bill</button></div>
   </div>
 
   <div class="card vat-company-strip">
@@ -1265,7 +1255,8 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 </div>
 
 <div id="sec-expenses" class="section">
-  <div class="page-header"><div><h2>Expenses</h2><p>Record business expenses by category and see where money goes</p></div><div class="flex-gap"><span id="ex-slot" class="fx-period"></span><button class="btn btn-green btn-sm" onclick="fxExpExcel()">📊 Excel</button></div></div>
+  <div class="page-header"><div><h2>Expenses</h2><p>Record business expenses by category and see where money goes</p></div><div class="flex-gap"><button class="btn btn-green btn-sm" onclick="fxExpExcel()">📊 Excel</button></div></div>
+  <div class="card fx-toolbar no-print"><label class="fx-tl">Period</label><span id="ex-slot" class="fx-period"></span><div class="search-wrap"><input id="ex-q" placeholder="Search expenses…" oninput="fxExpRender()"></div></div>
   <div id="ex-stats" class="fx-kpis"></div>
   <div class="fx-grid2">
     <div class="card"><h3 class="fx-h3" id="ex-form-title">Add expense</h3><input type="hidden" id="ex-id">
@@ -1275,16 +1266,16 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       <div class="flex-gap"><button class="btn btn-primary" onclick="fxExpSave()">💾 Save expense</button><button class="btn btn-secondary" id="ex-cancel" hidden onclick="fxExpReset()">Cancel edit</button></div></div>
     <div class="card"><h3 class="fx-h3">By category</h3><div id="ex-break"></div></div>
   </div>
-  <div class="search-wrap" style="max-width:260px;margin-bottom:10px"><input id="ex-q" placeholder="Search expenses…" oninput="fxExpRender()"></div>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Payee</th><th>Description</th><th>Paid via</th><th class="amount">Amount</th><th></th></tr></thead><tbody id="ex-tbody"></tbody></table></div>
 </div>
 <div id="sec-pnl" class="section">
-  <div class="page-header"><div><h2>Profit &amp; Loss</h2><p>Income statement from invoices, purchases, returns and expenses</p></div><div class="flex-gap"><span id="pl-slot" class="fx-period"></span><button class="btn btn-print no-print" onclick="fxPnlPrint()">🖨 Print</button><button class="btn btn-green btn-sm" onclick="fxPnlExcel()">📊 Excel</button></div></div>
+  <div class="page-header"><div><h2>Profit &amp; Loss</h2><p>Income statement from invoices, purchases, returns and expenses</p></div><div class="flex-gap"><button class="btn btn-print no-print" onclick="fxPnlPrint()">🖨 Print</button><button class="btn btn-green btn-sm" onclick="fxPnlExcel()">📊 Excel</button></div></div>
+  <div class="card fx-toolbar no-print"><label class="fx-tl">Period</label><span id="pl-slot" class="fx-period"></span><label class="fx-tl" style="margin-left:auto">Stock adjustment</label><input id="pl-adj" type="number" step="any" placeholder="opening − closing" oninput="fxPnl()" style="width:170px"></div>
   <div id="pl-kpis" class="fx-kpis"></div>
   <div class="card" style="margin-bottom:16px"><h3 class="fx-h3">Sales vs costs · monthly</h3><div id="pl-trend"></div></div>
   <div class="fx-grid2">
     <div class="card"><h3 class="fx-h3">Expense breakdown</h3><div id="pl-donut"></div><h3 class="fx-h3" style="margin-top:20px">Where each rupee of sales goes</h3><div id="pl-split"></div></div>
-    <div class="card"><h3 class="fx-h3">Income statement</h3><div id="pl-stmt"></div><div class="form-group" style="margin-top:12px;max-width:260px"><label>Stock adjustment (opening − closing)</label><input id="pl-adj" type="number" step="any" placeholder="0" oninput="fxPnl()"></div></div>
+    <div class="card"><h3 class="fx-h3">Income statement</h3><div id="pl-stmt"></div></div>
   </div>
 </div>
 
@@ -6132,7 +6123,7 @@ function fxPnlPrint(){const p=fxPer('pl');printDocument(buildReportHTML('Profit 
 function fxPnlExcel(){if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');const p=fxPer('pl'),r=fxCalc(p,fxN(fxE('pl-adj').value)),rows=[['Sales (excl. VAT)',r.sales],['Less: Sales returns',-r.sret],['Net Sales',r.net],['Purchases',r.pur],['Less: Purchase returns',-r.pret],['Stock adjustment',r.adj],['Cost of Goods Sold',r.cogs],['Gross Profit',r.gross],...Object.entries(r.cat).map(([c,v])=>['Expense: '+c,v]),['Total Expenses',r.opex],['Net Profit / (Loss)',r.profit]];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,makeCompanyWorksheet('Profit & Loss — '+p.label,['Particulars','Amount (Rs.)'],rows,{cols:[{wch:36},{wch:18}]}),'P&L');XLSX.writeFile(wb,`Profit-Loss-${p.label.replace(/\W+/g,'-')}.xlsx`)}
 
 /* ---------- Convert invoice -> tax invoice ---------- */
-function fxNextNo(){const n=DB.invoices().filter(i=>i.taxInvoice).map(i=>+(String(i.invNo||'').match(/(\d+)\s*$/)||[0,0])[1]);return 'VAT-'+String((n.length?Math.max(...n):0)+1).padStart(4,'0')}
+function fxNextNo(d){return fxNextNum('tax',true,d)}
 nextVatBillNo=fxNextNo;
 function fxOpenConvert(id){const inv=DB.invoices().find(i=>i.id===id);if(!inv||inv.taxInvoice)return;const pt=DB.parties().find(p=>p.id===inv.partyId)||{},st=vatSettings();
  fxModal('fx-convert',`Convert ${fxX(inv.invNo)} to Tax Invoice`,`<input type="hidden" id="fxc-id" value="${id}"><p class="inline-info">${fxX(inv.partyName)} · current total Rs. ${fmtI(inv.grandTotal??inv.net)}. The same record becomes a tax invoice, so ledger, payments and stock stay linked (no double entry).</p><div class="form-row"><div class="form-group"><label>Tax invoice no.</label><input id="fxc-no" value="${fxNextNo()}"></div><div class="form-group"><label>VAT %</label><input id="fxc-rate" type="number" step="0.01" value="${st.rate}"></div></div><div class="form-group"><label>Existing amounts…</label><select id="fxc-mode"><option value="incl" ${st.mode==='with-tax'?'selected':''}>already include VAT (total stays the same)</option><option value="excl" ${st.mode==='before-tax'?'selected':''}>are before VAT (VAT is added on top)</option></select></div><div class="form-group"><label>Buyer PAN / VAT no.</label><input id="fxc-pan" value="${fxX(pt.panVat||'')}"></div><div class="flex-gap"><button class="btn btn-primary" onclick="fxConvert()">Convert to Tax Invoice</button><button class="btn btn-secondary" onclick="closeModal('fx-convert')">Cancel</button></div>`)}
@@ -6152,7 +6143,7 @@ function fxToTax(id,o){const rows=DB.invoices(),i=rows.findIndex(x=>x.id===id),i
 function fxDeco(){const tb=fxE('invoices-tbody');if(!tb)return;const map=new Map(DB.invoices().map(i=>[i.id,i])),flt=(fxE('inv-type-filter')||{}).value||'all';
  [...tb.rows].forEach(tr=>{const b=tr.querySelector('button[onclick^="editInvoice("]');if(!b)return;const id=(b.getAttribute('onclick').match(/'([^']+)'/)||[])[1],inv=map.get(id);if(!inv)return;
   if(inv.taxInvoice){tr.cells[0].insertAdjacentHTML('beforeend',' <span class="badge fx-tax-badge" title="'+fxX(inv.refInvNo?'Converted from '+inv.refInvNo:'Tax invoice')+'">TAX</span>')}
-  else{const a=tr.querySelector('.flex-gap');if(a)a.insertAdjacentHTML('afterbegin',`<button class="btn btn-sm fx-btn-tax" title="Convert to Tax Invoice" onclick="fxOpenConvert('${id}')">👁 Tax preview</button>`)}
+  
   tr.hidden=flt==='tax'?!inv.taxInvoice:flt==='normal'?!!inv.taxInvoice:false})}
 const fxRITB=renderInvoicesTable;renderInvoicesTable=function(){const o=fxRITB.apply(this,arguments);try{fxDeco()}catch(e){logAppError('fx.deco',e)}return o};
 /* New-invoice form: "issue as tax invoice" */
@@ -6189,7 +6180,7 @@ function fxThemeUI(){const cur=localStorage.getItem('fp_palette')||'teal',dk=doc
 
 /* ---------- Command palette (Ctrl/⌘ + K) ---------- */
 function fxGo(s){nav(s,null)}
-function fxCmds(){const g=(t,s)=>({t:'Go to '+t,run:()=>fxGo(s)});return[g('Dashboard','dashboard'),g('New Invoice','invoice'),g('Sales Invoices','invoices'),g('Expenses','expenses'),g('Profit & Loss','pnl'),g('Purchases','purchase'),g('Inventory','stock'),g('Accounts','parties'),g('Payments','payments'),g('Ledger','statement'),g('VAT Billing','tax-calculator'),g('Settings','settings'),{t:'New tax invoice',run:fxOpenTaxInvoice},{t:'Add expense',run:()=>{fxGo('expenses');setTimeout(()=>fxE('ex-amount').focus(),50)}},{t:'Theme studio (colours)',run:fxThemeUI},{t:'Toggle dark / light mode',run:toggleTheme},{t:'Collapse / expand sidebar',run:fxToggleSide},{t:'Download backup',run:exportBackup}]}
+function fxCmds(){const g=(t,s)=>({t:'Go to '+t,run:()=>fxGo(s)});return[g('Dashboard','dashboard'),g('New Invoice','invoice'),g('Sales Invoices','invoices'),g('Expenses','expenses'),g('Profit & Loss','pnl'),g('Purchases','purchase'),g('Inventory','stock'),g('Accounts','parties'),g('Payments','payments'),g('Ledger','statement'),g('VAT Billing','tax-calculator'),g('Settings','settings'),{t:'New VAT bill',run:fxOpenTaxInvoice},{t:'Invoice numbering (prefixes)',run:fxNumUI},{t:'Add expense',run:()=>{fxGo('expenses');setTimeout(()=>fxE('ex-amount').focus(),50)}},{t:'Theme studio (colours)',run:fxThemeUI},{t:'Toggle dark / light mode',run:toggleTheme},{t:'Collapse / expand sidebar',run:fxToggleSide},{t:'Download backup',run:exportBackup}]}
 function fxCmd(){let el=fxE('fx-cmd');if(!el){el=document.createElement('div');el.id='fx-cmd';el.innerHTML='<div class="fx-cmd-box"><input id="fx-cmd-q" placeholder="Search pages, actions, invoices…" autocomplete="off"><ul id="fx-cmd-l"></ul></div>';document.body.appendChild(el);el.onmousedown=e=>{if(e.target===el)el.classList.remove('open')};
  fxE('fx-cmd-q').oninput=fxCmdRender;fxE('fx-cmd-q').onkeydown=e=>{const l=[...document.querySelectorAll('#fx-cmd-l li')],a=l.findIndex(x=>x.classList.contains('on'));if(e.key==='Escape')el.classList.remove('open');else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(a+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l.forEach(x=>x.classList.remove('on'));l[n]?.classList.add('on');l[n]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();l[Math.max(a,0)]?.click()}}}
  el.classList.add('open');fxE('fx-cmd-q').value='';fxCmdRender();fxE('fx-cmd-q').focus()}
@@ -6207,7 +6198,7 @@ const fxRVB=refreshVisibleCloudData;refreshVisibleCloudData=function(k=[]){fxRVB
   if(first)first.insertAdjacentHTML('afterbegin','<button class="fx-ibtn" onclick="fxToggleSide()" title="Collapse sidebar" aria-label="Collapse sidebar">☰</button> ');
   if(meta)meta.insertAdjacentHTML('afterbegin','<button class="fx-ibtn fx-wide" onclick="fxCmd()" title="Search (Ctrl+K)">⌕ Search <kbd>Ctrl K</kbd></button><button class="fx-ibtn" onclick="fxThemeUI()" title="Themes">🎨</button>')}
  document.querySelectorAll('#sidebar ul li a').forEach(a=>{a.title=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()});
- const st=document.querySelector('#sec-dashboard .page-header .flex-gap');if(st)st.insertAdjacentHTML('afterbegin','<button class="btn btn-secondary" onclick="fxOpenTaxInvoice()">🧾 Tax invoice</button><button class="btn btn-secondary" onclick="nav(\'expenses\',null)">➕ Expense</button>')})();
+ const st=document.querySelector('#sec-dashboard .page-header .flex-gap');if(st)st.insertAdjacentHTML('afterbegin','<button class="btn btn-secondary" onclick="nav(\'expenses\',null)">➕ Expense</button>')})();
 
 /* ---- v2.1: preview-first conversion, extra themes, appearance ---- */
 function fxModal(id,title,body,cls=''){let el=fxE(id);if(!el){el=document.createElement('div');el.className='modal-overlay';el.id=id;document.body.appendChild(el);el.addEventListener('mousedown',e=>{if(e.target===el)closeModal(id)})}el.innerHTML=`<div class="modal fx-wide ${cls}"><button class="close-btn" onclick="closeModal('${id}')" aria-label="Close">✕</button><h3>${title}</h3>${body}</div>`;el.classList.add('open');return el}
@@ -6217,7 +6208,7 @@ function fxTaxModel(inv,o){const r=o.rate/100,f=o.incl?1+r:1;let sub=0,disc=0,tx
  return{...inv,refInvNo:inv.invNo,invNo:o.no,taxInvoice:true,items,sub,disc,discountPercent:0,taxableAmount:tx,taxRate:o.rate,taxTotal:vat,net,grandTotal:grand,buyerPan:o.pan,partyAddress:inv.partyAddress||(DB.parties().find(p=>p.id===inv.partyId)||{}).address||'',convertedAt:Date.now()}}
 function fxFormInv(){const vi=invItems.filter(i=>(i.name||'').trim()&&fxN(i.qty)>0&&fxN(i.rate)>0);return{id:'preview',invNo:fxE('inv-no').value,dateBS:fxE('inv-date-bs').value,partyId:fxE('inv-party-id').value,partyName:fxE('inv-party-input').value.trim(),paid:fxE('inv-paid-check').checked,items:vi.map(i=>({...i})),adjustments:invAdjustments.map(a=>({name:a.name,value:fxN(a.value)})),termsHtml:getRichEditorHtml('inv-terms-editor')}}
 function fxPrevModal(inv,title,confirmText){fxSrc=inv;const st=vatSettings(),pt=DB.parties().find(p=>p.id===inv.partyId)||{};
- fxModal('fx-convert',title,`<div class="form-row-4"><div class="form-group"><label>Tax invoice no.</label><input id="fxc-no" value="${fxNextNo()}" oninput="fxConvPrev()"></div><div class="form-group"><label>VAT %</label><input id="fxc-rate" type="number" step="0.01" value="${st.rate}" oninput="fxConvPrev()"></div><div class="form-group"><label>Amounts entered…</label><select id="fxc-mode" onchange="fxConvPrev()"><option value="incl" ${st.mode==='with-tax'?'selected':''}>include VAT</option><option value="excl" ${st.mode==='before-tax'?'selected':''}>are before VAT</option></select></div><div class="form-group"><label>Buyer PAN/VAT</label><input id="fxc-pan" value="${fxX(pt.panVat||'')}" oninput="fxConvPrev()"></div></div><div id="fxc-prev" class="fx-prev"></div><div class="flex-gap" style="position:sticky;bottom:-8px;background:var(--surface);padding:10px 0"><button class="btn btn-primary" onclick="fxConfirmTax()">✓ ${confirmText}</button><button class="btn btn-secondary" onclick="fxPrintPrev()">🖨 Print preview</button><button class="btn btn-secondary" onclick="closeModal('fx-convert')">Cancel</button></div>`,'fx-xl');fxConvPrev()}
+ fxModal('fx-convert',title,`<div class="form-row-4"><div class="form-group"><label>Tax invoice no.</label><input id="fxc-no" value="${fxNextNo(inv.dateBS)}" oninput="fxConvPrev()"></div><div class="form-group"><label>VAT %</label><input id="fxc-rate" type="number" step="0.01" value="${st.rate}" oninput="fxConvPrev()"></div><div class="form-group"><label>Amounts entered…</label><select id="fxc-mode" onchange="fxConvPrev()"><option value="incl" ${st.mode==='with-tax'?'selected':''}>include VAT</option><option value="excl" ${st.mode==='before-tax'?'selected':''}>are before VAT</option></select></div><div class="form-group"><label>Buyer PAN/VAT</label><input id="fxc-pan" value="${fxX(pt.panVat||'')}" oninput="fxConvPrev()"></div></div><div id="fxc-prev" class="fx-prev"></div><div class="flex-gap" style="position:sticky;bottom:-8px;background:var(--surface);padding:10px 0"><button class="btn btn-primary" onclick="fxConfirmTax()">✓ ${confirmText}</button><button class="btn btn-secondary" onclick="fxPrintPrev()">🖨 Print preview</button><button class="btn btn-secondary" onclick="closeModal('fx-convert')">Cancel</button></div>`,'fx-xl');fxConvPrev()}
 const fxRead=()=>({no:fxE('fxc-no').value.trim(),rate:fxN(fxE('fxc-rate').value),incl:fxE('fxc-mode').value==='incl',pan:fxE('fxc-pan').value.trim()});
 function fxConvPrev(){fxE('fxc-prev').innerHTML=buildVatInvoiceHTML(fxTaxModel(fxSrc,fxRead()))}
 function fxPrintPrev(){printDocument(buildVatInvoiceHTML(fxTaxModel(fxSrc,fxRead())),'Tax-Invoice-Preview')}
@@ -6246,6 +6237,21 @@ function fxThemeUI(){const g=k=>localStorage.getItem(k),cur=g('fp_palette')||'te
 function fxModeUI(m){fxMode(m);fxThemeUI()}
 (function(){const tb=document.createElement('div');tb.id='fx-tabbar';tb.className='no-print';tb.innerHTML=[['dashboard','🏠','Home'],['invoice','🧾','Invoice'],['expenses','💸','Expenses'],['pnl','📈','P&L']].map(([s,i,t])=>`<button data-s="${s}" onclick="nav('${s}',null)"><span>${i}</span>${t}</button>`).join('')+'<button onclick="toggleNav()"><span>☰</span>Menu</button>';document.body.appendChild(tb)})();
 const fxNavC=nav;nav=function(s,e){const o=fxNavC(s,e);document.querySelectorAll('#fx-tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));return o};
+
+/* ---- v2.2: customizable numbering, tax option inside opened invoice, tidy layout ---- */
+const fxNumDef={sales:'INV-',tax:'{FY}-VAT',pad:4};
+function fxFY(d){const [y,m]=String(d||fxToday()).split('-').map(Number),sy=m>=4?y:y-1;return sy+'/'+String(sy+1).slice(2)}
+function fxNumCfg(){return{...fxNumDef,...(DB.settings().numFmt||{})}}
+function fxPrefix(k,d,c=fxNumCfg()){return String(c[k]).replace(/\{FY\}/g,fxFY(d)).replace(/\{YYYY\}/g,String(d||fxToday()).slice(0,4))}
+function fxNextNum(k,tax,d,c=fxNumCfg()){const p=fxPrefix(k,d,c),pad=Math.max(1,fxN(c.pad)||4),n=DB.invoices().filter(i=>!!i.taxInvoice===tax&&String(i.invNo||'').startsWith(p)).map(i=>+(String(i.invNo).slice(p.length).match(/^\d+$/)||[0])[0]);return p+String((n.length?Math.max(...n):0)+1).padStart(pad,'0')}
+function fxNumUI(){const c=fxNumCfg();fxModal('fx-num','Invoice numbering',`<p class="inline-info">Use <b>{FY}</b> for the fiscal year (e.g. 2083/84) and <b>{YYYY}</b> for the BS year. Numbers continue after the highest existing number with the same prefix, so a prefix containing {FY} restarts at 1 in a new fiscal year.</p><div class="form-row"><div class="form-group"><label>Sales invoice prefix</label><input id="fxn-sales" value="${fxX(c.sales)}" oninput="fxNumPrev()"></div><div class="form-group"><label>Tax invoice prefix</label><input id="fxn-tax" value="${fxX(c.tax)}" oninput="fxNumPrev()"></div></div><div class="form-row"><div class="form-group"><label>Number digits</label><input id="fxn-pad" type="number" min="1" max="8" value="${c.pad}" oninput="fxNumPrev()"></div><div class="form-group"><label>Next numbers</label><div id="fxn-prev" class="mono" style="padding:8px 0;line-height:1.7"></div></div></div><div class="flex-gap"><button class="btn btn-primary" onclick="fxNumSave()">Save numbering</button><button class="btn btn-secondary" onclick="fxNumSet(fxNumDef)">Reset to default</button></div>`);fxNumPrev()}
+const fxNumRead=()=>({sales:fxE('fxn-sales').value.trim(),tax:fxE('fxn-tax').value.trim(),pad:Math.min(8,Math.max(1,fxN(fxE('fxn-pad').value)||4))});
+function fxNumPrev(){const c=fxNumRead();fxE('fxn-prev').innerHTML=`Sales: ${fxX(fxNextNum('sales',false,null,c))}<br>Tax: ${fxX(fxNextNum('tax',true,null,c))}`}
+function fxNumSet(c){fxE('fxn-sales').value=c.sales;fxE('fxn-tax').value=c.tax;fxE('fxn-pad').value=c.pad;fxNumPrev()}
+function fxNumSave(){const c=fxNumRead();if(!c.sales||!c.tax)return appAlert('Both prefixes are required.');if(c.sales===c.tax)return appAlert('Sales and tax prefixes must be different.');const s=DB.settings();s.numFmt=c;DB.saveSettings(s);addAudit('Invoice numbering changed',c);closeModal('fx-num');if(!editingInvId&&fxE('inv-no'))fxE('inv-no').value=fxNextNum('sales',false);if(fxE('tc-bill-no')&&!fxE('tc-editing-id').value)fxE('tc-bill-no').value=fxNextNo();appNotice('Numbering saved.','success')}
+const fxRFC=resetInvoiceForm;resetInvoiceForm=function(){fxRFC.apply(this,arguments);if(fxE('inv-no'))fxE('inv-no').value=fxNextNum('sales',false);const b=fxE('fx-taxblock');if(b)b.hidden=true};
+const fxEIB=editInvoice;editInvoice=function(id){const o=fxEIB.apply(this,arguments),inv=DB.invoices().find(x=>x.id===id);if(inv&&!inv.taxInvoice)setTimeout(()=>{const b=fxE('fx-taxblock');if(b)b.hidden=false},80);return o};
+function fxOpenTaxInvoice(){fxGo('tax-calculator')}
 
 </script>
 </body>

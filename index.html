@@ -548,6 +548,61 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 }
 
 </style>
+<style id="fp-v3-style">
+/* ===== FinPilot v3: business type, books, tabbed settings ===== */
+@media screen{
+body[data-biz="pan"] .vat-only,
+body[data-biz="pan"] [onclick*="fxOpenConvert"],
+body[data-biz="pan"] [onclick*="fxTaxPreviewForm"],
+body[data-biz="pan"] [onclick*="fxOpenTaxInvoice"],
+body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
+
+.fp3-set{max-width:1000px}
+.fp3-tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);margin-bottom:18px;scrollbar-width:thin}
+.fp3-tab{border:0;background:transparent;color:var(--text2);padding:9px 14px;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;transition:background .15s,color .15s}
+.fp3-tab:hover{background:var(--bg2);color:var(--text)}
+.fp3-tab.on{background:var(--accent-bg);color:var(--accent)}
+.fp3-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px;align-items:start}
+.fp3-panel[hidden]{display:none!important}
+.fp3-panel>.setting-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:0;box-shadow:var(--shadow);min-width:0}
+.fp3-panel>.setting-section h3{font-size:15px;margin-bottom:14px}
+.fp3-panel>.fp3-wide{grid-column:1/-1}
+.fp3-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fp3-biz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.fp3-biz-opt{text-align:left;border:2px solid var(--border);background:var(--surface2);color:var(--text);border-radius:var(--radius);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;transition:border-color .15s,background .15s}
+.fp3-biz-opt b{font-size:14px}
+.fp3-biz-opt span{font-size:12px;color:var(--text2);font-weight:400;line-height:1.45}
+.fp3-biz-opt:hover{border-color:var(--accent2)}
+.fp3-biz-opt.on{border-color:var(--accent);background:var(--accent-bg)}
+.fp3-hint{font-size:11.5px;color:var(--text2);line-height:1.6}
+.fp3-numprev{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.fp3-chip{font-family:'DM Mono',monospace;font-size:12.5px;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.fp3-chip i{font-style:normal;color:var(--text3);margin-right:7px;font-family:'DM Sans',sans-serif;font-size:11.5px}
+.fp3-savebar{position:sticky;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.fp3-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#fp3-appearance .fx-row{margin-bottom:14px}
+.fp3-vatbox{border:1px dashed var(--accent);background:var(--accent-bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.fp3-vatbox .fp3-vb-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.fp3-vatbox .fp3-vb-head span{color:var(--text2);font-size:12px}
+.fp3-vatbox .form-group{margin-bottom:8px}
+.fp3-vb-sum{font-size:12.5px;color:var(--text2);display:flex;gap:16px;flex-wrap:wrap}
+.fp3-vb-sum b{color:var(--text);font-family:'DM Mono',monospace}
+.fp3-book td,.fp3-book th{white-space:nowrap}
+.fp3-book td.fp3-wrap{white-space:normal;min-width:180px;max-width:300px}
+.fp3-book tfoot td{font-weight:700;background:var(--surface2);border-top:2px solid var(--border)}
+.fp3-book tr.fp3-neg td{color:var(--red)}
+.fp3-bs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.fp3-bs-grid{grid-template-columns:1fr}}
+.fp3-bs td.fp3-sub-l{padding-left:26px;color:var(--text2)}
+@media(max-width:700px){.fp3-savebar{bottom:60px}.fp3-biz{grid-template-columns:1fr}}
+}
+.fp3-nav-off{display:none!important}
+.fp3-keytbl{width:100%;border-collapse:collapse}
+.fp3-keytbl td{padding:5px 0;border-top:1px solid var(--border);font-size:13px}
+.fp3-keytbl tr:first-child td{border-top:0}
+.fp3-keytbl select{width:120px;padding:5px 8px}
+#fp3-nav-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px}
+</style>
 </head>
 <body data-theme="light">
 <div id="auth-screen">
@@ -644,7 +699,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
     <li><a href="#" onclick="nav('contra',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14M14 3l4 4-4 4M20 17H6M10 13l-4 4 4 4"/></svg></span> Contra <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F10</span></a></li>
     <li><a href="#" onclick="nav('due-details',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></span> Due Details <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F11</span></a></li>
     <li><a href="#" onclick="nav('statement',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM8 3v18M11 8h6M11 12h6M11 16h6"/></svg></span> Ledger <span style="margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace">F12</span></a></li>
-    <li class="nav-label">FINANCE</li><li><a href="#" onclick="nav('expenses',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span> Expenses</a></li><li><a href="#" onclick="nav('pnl',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span> Profit &amp; Loss</a></li><li class="nav-label">WORKSPACE</li><li><a href="#" onclick="nav('tax-calculator',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span> VAT Billing</a></li>
+    <li class="nav-label">FINANCE</li><li><a href="#" onclick="nav('expenses',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span> Expenses</a></li><li><a href="#" onclick="nav('pnl',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span> Profit &amp; Loss</a></li><li><a href="#" onclick="nav('balance-sheet',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span> Balance Sheet</a></li><li class="nav-label vat-only">VAT</li><li class="vat-only"><a href="#" onclick="nav('tax-calculator',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></span> VAT Billing</a></li><li class="vat-only"><a href="#" onclick="nav('sales-book',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span> Sales Book</a></li><li class="vat-only"><a href="#" onclick="nav('purchase-book',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg></span> Purchase Book</a></li><li class="nav-label">WORKSPACE</li>
 <li id="nav-li-my-ai" style="display:none"><a href="#" onclick="nav('my-ai',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v4a4 4 0 0 0 4 4h1v-6H7v-2a5 5 0 0 1 10 0v2h-3v6h1a4 4 0 0 0 4-4v-4a7 7 0 0 0-7-7Z"/><path d="M10 21h4"/></svg></span> MY AI</a></li>
 <li><a href="#" onclick="nav('settings',this)"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span> Settings</a></li>
 
@@ -817,7 +872,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       </div>
     </div>
 
-    <div class="card fx-taxblock" id="fx-taxblock" hidden style="margin-top:14px;border-style:dashed"><div><b>🧾 Tax invoice</b><span>Preview this invoice as a VAT tax invoice. It is only converted when you confirm inside the preview.</span></div><button type="button" class="btn btn-secondary" onclick="fxTaxPreviewForm()">👁 Preview as Tax Invoice</button></div>
+    <div class="card fx-taxblock vat-only" id="fx-taxblock" hidden style="margin-top:14px;border-style:dashed"><div><b>🧾 Tax invoice</b><span>Preview this invoice as a VAT tax invoice. It is only converted when you confirm inside the preview.</span></div><button type="button" class="btn btn-secondary" onclick="fxTaxPreviewForm()">👁 Preview as Tax Invoice</button></div>
     <hr class="divider">
     <div class="flex-gap">
       <button class="btn btn-primary" onclick="saveInvoice()">💾 Save Invoice</button>
@@ -831,7 +886,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 <div id="sec-invoices" class="section">
   <div class="page-header"><div><h2>Sales Invoices</h2><p>All saved invoices. Open an invoice to preview it as a tax invoice.</p></div>
     <div class="flex-gap"><button class="btn btn-secondary" onclick="fxNumUI()">⚙ Numbering</button><button class="btn btn-print no-print" onclick="printScreen('invoices')">🖨 Print</button><button class="btn btn-primary" onclick="nav('invoice',null)">+ New Invoice</button></div></div>
-  <div class="card fx-toolbar no-print"><div class="search-wrap"><input type="text" id="inv-search" placeholder="Search invoice no. or account…" oninput="renderInvoicesTable()"></div><select id="inv-month-filter" onchange="renderInvoicesTable()"></select><select id="inv-type-filter" onchange="renderInvoicesTable()"><option value="all">All types</option><option value="normal">Normal</option><option value="tax">Tax invoices</option></select><label class="setting-check"><input type="checkbox" id="inv-show-all" onchange="renderInvoicesTable()"> All months</label></div>
+  <div class="card fx-toolbar no-print"><div class="search-wrap"><input type="text" id="inv-search" placeholder="Search invoice no. or account…" oninput="renderInvoicesTable()"></div><select id="inv-month-filter" onchange="renderInvoicesTable()"></select><select id="inv-type-filter" class="vat-only" onchange="renderInvoicesTable()"><option value="all">All types</option><option value="normal">Normal</option><option value="tax">Tax invoices</option></select><label class="setting-check"><input type="checkbox" id="inv-show-all" onchange="renderInvoicesTable()"> All months</label></div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Inv. No</th><th>Date (BS)</th><th>Account</th><th>Items</th><th class="amount">Total (Rs.)</th><th>Status</th><th>Actions</th></tr></thead>
@@ -1109,15 +1164,15 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
       <div style="flex:1;min-width:140px">
         <label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);font-weight:600">Account Name</label>
-        <input type="text" id="due-party-search" placeholder="Search party..." oninput="renderDueDetails()" style="margin-top:3px">
+        <input type="text" id="due-party-search" placeholder="Search party..." oninput="fp3DueSoon()" style="margin-top:3px">
       </div>
       <div style="min-width:120px">
         <label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);font-weight:600">Address</label>
-        <input type="text" id="due-address-search" placeholder="City..." oninput="renderDueDetails()" style="margin-top:3px">
+        <input type="text" id="due-address-search" placeholder="City..." oninput="fp3DueSoon()" style="margin-top:3px">
       </div>
       <div style="min-width:130px">
         <label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);font-weight:600">Invoice Date (BS)</label>
-        <input type="text" id="due-date-search" placeholder="YYYY-MM-DD" oninput="renderDueDetails()" style="margin-top:3px">
+        <input type="text" id="due-date-search" placeholder="YYYY-MM-DD" oninput="fp3DueSoon()" style="margin-top:3px">
       </div>
       <div style="min-width:130px">
         <label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text2);font-weight:600">Due &gt; days</label>
@@ -1206,7 +1261,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
 </div>
 
 <!-- VAT BILLING -->
-<div id="sec-tax-calculator" class="section">
+<div id="sec-tax-calculator" class="section vat-only">
   <div class="page-header">
     <div><h2>VAT Billing</h2><p>Create, save and print actual tax invoices. Company details are synced from Settings.</p></div>
     <div class="flex-gap"><button class="btn btn-secondary" onclick="resetTaxCalculator()">+ New VAT Bill</button><button class="btn btn-secondary" onclick="fxNumUI()">⚙ Numbering</button><button class="btn btn-secondary" onclick="printCurrentVatInvoice()">🖨 Print Preview</button><button class="btn btn-primary" onclick="saveVatInvoice()">💾 Save VAT Bill</button></div>
@@ -1262,7 +1317,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
     <div class="card"><h3 class="fx-h3" id="ex-form-title">Add expense</h3><input type="hidden" id="ex-id">
       <div class="form-row"><div class="form-group"><label>Date (BS)</label><input id="ex-date" placeholder="YYYY-MM-DD"></div><div class="form-group"><label>Category</label><input id="ex-cat" list="ex-cat-list" placeholder="Choose or type new"><datalist id="ex-cat-list"></datalist></div></div>
       <div class="form-row"><div class="form-group"><label>Payee / Vendor</label><input id="ex-payee" placeholder="Optional"></div><div class="form-group"><label>Description</label><input id="ex-desc" placeholder="Optional"></div></div>
-      <div class="form-row-3"><div class="form-group"><label>Amount (Rs.)</label><input id="ex-amount" type="number" min="0" step="any"></div><div class="form-group"><label>Claimable VAT in it</label><input id="ex-vat" type="number" min="0" step="any" placeholder="0"></div><div class="form-group"><label>Paid via</label><select id="ex-method"></select></div></div>
+      <div class="form-row-3"><div class="form-group"><label>Amount (Rs.)</label><input id="ex-amount" type="number" min="0" step="any"></div><div class="form-group vat-only"><label>Claimable VAT in it</label><input id="ex-vat" type="number" min="0" step="any" placeholder="0"></div><div class="form-group"><label>Paid via</label><select id="ex-method"></select></div></div>
       <div class="flex-gap"><button class="btn btn-primary" onclick="fxExpSave()">💾 Save expense</button><button class="btn btn-secondary" id="ex-cancel" hidden onclick="fxExpReset()">Cancel edit</button></div></div>
     <div class="card"><h3 class="fx-h3">By category</h3><div id="ex-break"></div></div>
   </div>
@@ -1325,19 +1380,80 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
   </div>
 </div>
 
+<!-- BALANCE SHEET -->
+<div id="sec-balance-sheet" class="section">
+  <div class="page-header"><div><h2>Balance Sheet</h2><p>Assets, liabilities and equity built from your recorded transactions</p></div><div class="flex-gap no-print"><button class="btn btn-print" onclick="fp3BSPrint()">🖨 Print</button><button class="btn btn-green btn-sm" onclick="fp3BSExcel()">📊 Excel</button></div></div>
+  <div class="card fx-toolbar no-print"><label class="fx-tl">As of (BS)</label><input id="bs-date" placeholder="YYYY-MM-DD" style="width:150px" oninput="fp3BSRender()"><label class="fx-tl" style="margin-left:auto">Closing stock value</label><input id="bs-stock" type="number" min="0" step="any" placeholder="0" style="width:170px" oninput="fp3BSStockEdited()"></div>
+  <div class="fp3-hint no-print" id="bs-stock-hint" style="margin:-6px 2px 14px"></div>
+  <div id="bs-kpis" class="fx-kpis"></div>
+  <div id="bs-body"></div>
+  <p class="fx-note" id="bs-note"></p>
+</div>
+
+<!-- SALES BOOK (VAT) -->
+<div id="sec-sales-book" class="section vat-only">
+  <div class="page-header"><div><h2>Sales Book</h2><p>VAT sales register: bill-wise taxable sales and output VAT</p></div><div class="flex-gap no-print"><button class="btn btn-print" onclick="fp3BookPrint('s')">🖨 Print</button><button class="btn btn-green btn-sm" onclick="fp3BookExcel('s')">📊 Excel</button></div></div>
+  <div class="card fx-toolbar no-print"><label class="fx-tl">Period</label><span id="sb-slot" class="fx-period"></span><label class="setting-check" style="margin-left:auto"><input type="checkbox" id="sb-nonvat" checked onchange="fp3BookRender('s')"> Include bills without VAT as non-taxable sales</label></div>
+  <div id="sb-kpis" class="fx-kpis"></div>
+  <div id="sb-table"></div>
+  <p class="fx-note">Credit notes that reference a tax invoice number reduce taxable sales and output VAT. Credit notes without a matching tax invoice are shown as negative non-taxable sales.</p>
+</div>
+
+<!-- PURCHASE BOOK (VAT) -->
+<div id="sec-purchase-book" class="section vat-only">
+  <div class="page-header"><div><h2>Purchase Book</h2><p>VAT purchase register: bill-wise taxable purchases and input VAT</p></div><div class="flex-gap no-print"><button class="btn btn-print" onclick="fp3BookPrint('p')">🖨 Print</button><button class="btn btn-green btn-sm" onclick="fp3BookExcel('p')">📊 Excel</button></div></div>
+  <div class="card fx-toolbar no-print"><label class="fx-tl">Period</label><span id="pb-slot" class="fx-period"></span><label class="setting-check" style="margin-left:auto"><input type="checkbox" id="pb-exp" checked onchange="fp3BookRender('p')"> Include expenses that carry VAT</label></div>
+  <div id="pb-kpis" class="fx-kpis"></div>
+  <div id="pb-table"></div>
+  <p class="fx-note">Set the VAT treatment (included, added on top, or none) in each purchase bill. Purchases without VAT are listed as non-taxable. Debit notes that reference a purchase bill reverse its VAT proportionally.</p>
+</div>
+
 <div id="sec-settings" class="section">
-  <div class="page-header"><h2>Settings</h2></div>
-  <div class="card" style="max-width:540px">
+  <div class="page-header"><div><h2>Settings</h2><p>Business, invoicing, appearance and account in one place</p></div></div>
+  <div class="fp3-set">
+    <div class="fp3-tabs" role="tablist" aria-label="Settings sections"><button type="button" class="fp3-tab" role="tab" data-t="business" onclick="fp3SetTab('business')">🏢 Business</button><button type="button" class="fp3-tab" role="tab" data-t="invoicing" onclick="fp3SetTab('invoicing')">🧾 Invoicing</button><button type="button" class="fp3-tab vat-only" role="tab" data-t="vat" onclick="fp3SetTab('vat')">🧮 VAT</button><button type="button" class="fp3-tab" role="tab" data-t="appearance" onclick="fp3SetTab('appearance')">🎨 Appearance</button><button type="button" class="fp3-tab" role="tab" data-t="navigation" onclick="fp3SetTab('navigation')">🧭 Navigation &amp; keys</button><button type="button" class="fp3-tab" role="tab" data-t="inventory" onclick="fp3SetTab('inventory')">📦 Inventory &amp; fiscal</button><button type="button" class="fp3-tab" role="tab" data-t="account" onclick="fp3SetTab('account')">🔐 Account &amp; data</button></div>
+  <div class="fp3-panel" role="tabpanel" data-t="business">
     <div class="setting-section">
-      <h3>🏢 Company Info</h3>
-      <div class="form-group"><label>Company Name</label><input type="text" id="set-company" placeholder="Your Business Name"></div>
+      <h3>🏢 Company profile</h3>
+      <div class="form-group"><label>Company name</label><input type="text" id="set-company" placeholder="Your Business Name"></div>
       <div class="form-group"><label>Address</label><input type="text" id="set-address" placeholder="Street, City"></div>
-      <div class="form-group"><label>Phone</label><input type="text" id="set-phone" placeholder="+977-..."></div>
-      <div class="form-group"><label>PAN/VAT No.</label><input type="text" id="set-pan" placeholder="Optional"></div>
-      <div class="form-group"><label>Username (for print footer)</label><input type="text" id="set-username" placeholder="Your name"></div>
+      <div class="form-row"><div class="form-group"><label>Phone</label><input type="text" id="set-phone" placeholder="+977-..."></div><div class="form-group"><label>Printed by (invoice footer)</label><input type="text" id="set-username" placeholder="Your name"></div></div>
     </div>
     <div class="setting-section">
-      <h3>📅 Default Invoice Date</h3>
+      <h3>🪪 Tax registration</h3>
+      <div class="fp3-biz" role="group" aria-label="Business type">
+        <button type="button" class="fp3-biz-opt" data-b="vat" onclick="fp3SetBiz('vat')"><b>VAT registered</b><span>Tax invoices, Sales Book, Purchase Book, input and output VAT.</span></button>
+        <button type="button" class="fp3-biz-opt" data-b="pan" onclick="fp3SetBiz('pan')"><b>PAN only</b><span>Plain billing. Every VAT feature is hidden.</span></button>
+      </div>
+      <div class="form-group"><label id="set-pan-label">VAT number</label><input type="text" id="set-pan" placeholder="Optional"></div>
+      <div class="fp3-hint">Printed on invoices as <b class="fp3-reg">VAT</b> No. The number is the same for PAN and VAT; only its title changes. Switching type never deletes saved data and applies at once.</div>
+    </div>
+    <div class="setting-section">
+      <h3>🖼 Logo</h3>
+      <div class="form-group">
+        <input type="file" id="set-logo" accept="image/*" onchange="handleLogo(this)">
+        <div style="margin-top:8px"><img id="logo-preview" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fp3-panel" role="tabpanel" data-t="invoicing" hidden>
+    <div class="setting-section fp3-wide" id="fp3-numbering">
+      <h3>🔢 Document numbering</h3>
+      <div class="fp3-hint" style="margin-bottom:12px">Use <b>{FY}</b> for the fiscal year (for example 2083/84) and <b>{YYYY}</b> for the BS year. Numbering continues after the highest existing number with the same prefix, so a prefix containing {FY} restarts at 1 in each new fiscal year.</div>
+      <div class="fp3-grid3">
+        <div class="form-group"><label>Sales invoice</label><input type="text" id="set-num-sales" oninput="fp3NumPrev()"></div>
+        <div class="form-group vat-only"><label>Tax invoice (VAT bill)</label><input type="text" id="set-num-tax" oninput="fp3NumPrev()"></div>
+        <div class="form-group"><label>Purchase</label><input type="text" id="set-num-purchase" oninput="fp3NumPrev()"></div>
+        <div class="form-group"><label>Credit note</label><input type="text" id="set-num-sreturn" oninput="fp3NumPrev()"></div>
+        <div class="form-group"><label>Debit note</label><input type="text" id="set-num-preturn" oninput="fp3NumPrev()"></div>
+        <div class="form-group"><label>Number digits</label><input type="number" id="set-num-pad" min="1" max="8" oninput="fp3NumPrev()"></div>
+      </div>
+      <div class="fp3-hint" style="margin-bottom:6px">Next numbers</div>
+      <div class="fp3-numprev" id="fp3-num-prev"></div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="fp3NumReset()">Reset to defaults</button>
+    </div>
+    <div class="setting-section">
+      <h3>📅 Default invoice date</h3>
       <div class="form-group">
         <label>Today's Date (BS) — used as default for new invoices</label>
         <div style="display:flex;gap:8px">
@@ -1348,24 +1464,9 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       </div>
     </div>
     <div class="setting-section">
-      <h3>🧾 Invoice Identification</h3>
-      <label class="setting-check"><input type="checkbox" id="set-print-pan-invoices"> Print company PAN/VAT number on normal invoices</label>
-      <div style="font-size:11.5px;color:var(--text2);margin-top:7px;line-height:1.55">Tax invoices always print the company PAN/VAT number, regardless of this option.</div>
-    </div>
-    <div class="setting-section">
-      <h3>📦 Stock Quantity Management</h3>
-      <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);cursor:pointer">
-        <input type="checkbox" id="set-stock-qty">
-        Enable stock quantity management
-      </label>
-      <div style="font-size:11.5px;color:var(--text2);margin-top:7px;line-height:1.55">When enabled, FinPilot calculates available quantity from opening stock, purchases, sales, sales returns, and purchase returns. Negative stock is allowed after a warning.</div>
-    </div>
-    <div class="setting-section">
-      <h3>🖼 Logo</h3>
-      <div class="form-group">
-        <input type="file" id="set-logo" accept="image/*" onchange="handleLogo(this)">
-        <div style="margin-top:8px"><img id="logo-preview" style="display:none"></div>
-      </div>
+      <h3>🧾 Company number on invoices</h3>
+      <label class="setting-check"><input type="checkbox" id="set-print-pan-invoices"> Print company <span class="fp3-reg">VAT</span> number on normal invoices</label>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:7px;line-height:1.55">Tax invoices always print the company <span class="fp3-reg">VAT</span> number, whatever you choose here.</div>
     </div>
     <div class="setting-section">
       <h3>💳 Payment Methods</h3>
@@ -1373,7 +1474,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       <div id="set-payment-methods"></div>
       <button type="button" class="btn btn-secondary btn-sm" onclick="addPaymentMethodSetting()">+ Add Payment Method</button>
     </div>
-    <div class="setting-section">
+    <div class="setting-section fp3-wide">
       <h3>📝 Default Invoice / Document Notes</h3>
       <div style="font-size:11.5px;color:var(--text2);margin-bottom:9px;line-height:1.55">Choose exactly which document types should receive this default formatted note. Individual documents can still override it.</div>
       <div class="note-type-grid">
@@ -1393,25 +1494,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       </div>
       <div id="set-default-invoice-note" class="rich-mini-editor" contenteditable="true" data-placeholder="e.g. Goods once sold won't be returned back." spellcheck="true"></div>
     </div>
-    <div class="setting-section">
-      <h3>🧮 VAT Billing</h3>
-      <div class="form-row">
-        <div class="form-group"><label>Default VAT %</label><input type="number" id="set-vat-default" min="0" step="0.01" value="13"></div>
-        <div class="form-group"><label>Default Entry Mode</label><select id="set-vat-input-mode"><option value="with-tax">Enter total including VAT</option><option value="before-tax">Enter rate / total before VAT</option></select></div>
-      </div>
-      <div style="font-size:11.5px;color:var(--text2);line-height:1.55">The printed VAT invoice always shows pre-VAT Rate and Total, then discount, taxable amount, tax and grand total.</div>
-    </div>
-    <div class="setting-section">
-      <h3>📚 Fiscal Years</h3>
-      <label class="setting-check"><input type="checkbox" id="set-fiscal-enabled" onchange="toggleFiscalSettingsUI()"> Enable fiscal year system</label>
-      <div id="fiscal-settings-fields" style="margin-top:12px">
-        <div id="fiscal-current-summary" class="inline-info" style="margin-bottom:10px"></div>
-        <div style="font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:10px">Fiscal years are automatic and begin on <strong>Shrawan 1</strong>. The current fiscal year is always shown. Older fiscal-year records stay hidden unless you enable their checkbox below. Their closing balance is automatically carried forward as the next year's opening balance.</div>
-        <input type="hidden" id="set-fiscal-label"><input type="hidden" id="set-fiscal-start"><input type="hidden" id="set-fiscal-end">
-        <div id="fiscal-history"></div>
-      </div>
-    </div>
-    <div class="setting-section">
+    <div class="setting-section fp3-wide">
       <h3>🎨 Invoice Print Template</h3>
       <div class="form-group">
         <label>Select Template</label>
@@ -1478,6 +1561,64 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
         </div>
       </div>
     </div>
+  </div>
+  <div class="fp3-panel vat-only" role="tabpanel" data-t="vat" hidden>
+    <div class="setting-section">
+      <h3>🧮 VAT billing defaults</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Default VAT %</label><input type="number" id="set-vat-default" min="0" step="0.01" value="13"></div>
+        <div class="form-group"><label>Default Entry Mode</label><select id="set-vat-input-mode"><option value="with-tax">Enter total including VAT</option><option value="before-tax">Enter rate / total before VAT</option></select></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--text2);line-height:1.55">The printed VAT invoice always shows pre-VAT Rate and Total, then discount, taxable amount, tax and grand total.</div>
+    </div>
+    <div class="setting-section">
+      <h3>🧾 Tax invoice totals</h3>
+      <div class="fp3-hint">A tax invoice total is always taxable amount plus VAT, to the paisa, so it can differ from the entered amount by a few paisa. Run this once to bring older saved tax invoices in line; their ledger entries are updated too.</div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-secondary btn-sm" onclick="fp3RecalcTax()">Recalculate saved tax invoices</button></div>
+    </div>
+  </div>
+  <div class="fp3-panel" role="tabpanel" data-t="appearance" hidden>
+    <div class="setting-section fp3-wide">
+      <h3>🎨 Theme</h3>
+      <div class="fp3-hint" style="margin-bottom:14px">Appearance changes apply instantly and are saved on this device.</div>
+      <div id="fp3-appearance"></div>
+    </div>
+  </div>
+  <div class="fp3-panel" role="tabpanel" data-t="navigation" hidden>
+    <div class="setting-section">
+      <h3>☰ Sidebar items</h3>
+      <div class="fp3-hint" style="margin-bottom:8px">Tick the pages you want in the sidebar. Hidden pages still open from the search bar (Ctrl K) and their shortcut keys.</div>
+      <div id="fp3-nav-list"></div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-secondary btn-sm" onclick="fp3NavShowAll()">Show all</button></div>
+    </div>
+    <div class="setting-section">
+      <h3>⌨ Keyboard shortcuts</h3>
+      <div class="fp3-hint" style="margin-bottom:8px">Pick a key for each page. Choosing a key that is already used takes it from the other page. Shortcuts do not fire while you are typing in a field.</div>
+      <div id="fp3-key-list"></div>
+      <div class="flex-gap" style="margin-top:12px"><button type="button" class="btn btn-secondary btn-sm" onclick="fp3KeysReset()">Reset to defaults</button><button type="button" class="btn btn-secondary btn-sm" onclick="fp3KeysClear()">Clear all</button></div>
+    </div>
+  </div>
+  <div class="fp3-panel" role="tabpanel" data-t="inventory" hidden>
+    <div class="setting-section">
+      <h3>📦 Stock Quantity Management</h3>
+      <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);cursor:pointer">
+        <input type="checkbox" id="set-stock-qty">
+        Enable stock quantity management
+      </label>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:7px;line-height:1.55">When enabled, FinPilot calculates available quantity from opening stock, purchases, sales, sales returns, and purchase returns. Negative stock is allowed after a warning.</div>
+    </div>
+    <div class="setting-section">
+      <h3>📚 Fiscal Years</h3>
+      <label class="setting-check"><input type="checkbox" id="set-fiscal-enabled" onchange="toggleFiscalSettingsUI()"> Enable fiscal year system</label>
+      <div id="fiscal-settings-fields" style="margin-top:12px">
+        <div id="fiscal-current-summary" class="inline-info" style="margin-bottom:10px"></div>
+        <div style="font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:10px">Fiscal years are automatic and begin on <strong>Shrawan 1</strong>. The current fiscal year is always shown. Older fiscal-year records stay hidden unless you enable their checkbox below. Their closing balance is automatically carried forward as the next year's opening balance.</div>
+        <input type="hidden" id="set-fiscal-label"><input type="hidden" id="set-fiscal-start"><input type="hidden" id="set-fiscal-end">
+        <div id="fiscal-history"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fp3-panel" role="tabpanel" data-t="account" hidden>
     <div class="setting-section">
       <h3>🤖 MY AI</h3>
       <label class="setting-check"><input type="checkbox" id="set-my-ai-enabled" onchange="previewMyAISetting()"> Enable MY AI</label>
@@ -1496,7 +1637,7 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       <div class="credential-actions"><button class="btn btn-secondary" type="button" id="change-login-btn" onclick="changeLoginCredentials()">Update Login Credentials</button></div>
       <div class="credential-hint">Changing your email may require confirmation by email before the new address becomes active. Your accounting data stays attached to the same FinPilot account.</div>
     </div>
-    <div class="setting-section" id="security-data-settings">
+    <div class="setting-section fp3-wide" id="security-data-settings">
       <h3>🛡 Session, Security &amp; Data</h3>
       <div class="security-grid">
         <div class="security-card"><b>Last sign in</b><span id="security-last-login">—</span></div>
@@ -1511,7 +1652,8 @@ html[data-fx-radius=sharp]{--radius:4px;--radius-sm:3px}html[data-fx-radius=roun
       <div class="flex-gap" style="margin-top:9px"><button class="btn btn-secondary btn-sm" type="button" onclick="exportAuditLog()">Export Audit Log</button></div>
       <div class="danger-zone" style="margin-top:18px"><h4>Delete FinPilot Account</h4><p>Account deletion is handled by FinPilot support. Clicking below opens a ready-to-send deletion request addressed to contact@finpilot.niroulaarbin.com.np.</p><button class="btn btn-danger btn-sm" type="button" onclick="requestFinPilotAccountDeletion()">Request Account Deletion</button></div>
     </div>
-    <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+  </div>
+    <div class="fp3-savebar"><span class="fp3-hint">Business type and appearance apply instantly. Everything else is saved with the button.</span><button class="btn btn-primary" onclick="saveSettings()">💾 Save settings</button></div>
   </div>
 </div>
 
@@ -3975,7 +4117,7 @@ function refinedLetterhead(s,tpl,color){
   const d=printDesign(tpl),c=color||d.color;
   const logo=s.logo?`<img alt="Company logo" src="${escH(s.logo)}" style="max-width:90px;max-height:60px;object-fit:contain;margin-right:18px">`:'';
   const dark=tpl==='bold';
-  return `<header style="font-family:${d.font};display:flex;align-items:center;justify-content:${d.align==='center'?'center':'space-between'};padding:${dark?'20px':'12px 0 20px'};border-bottom:${tpl==='minimal'?'1':'4'}px ${d.line} ${c};${dark?'background:'+c+';color:#fff;':'color:'+c+';'}${tpl==='colorband'?'border-top:12px solid '+c+';':''}">${logo}<div style="flex:1;text-align:${d.align}"><div style="font-size:25px;font-weight:700;letter-spacing:${tpl==='elegant'?'2':'0'}px;line-height:1.25">${escH(s.company||'Company')}</div><div style="font:11px Arial,sans-serif;line-height:1.7;margin-top:7px">${escH(s.address||'')}${s.phone?'<br>'+escH(s.phone):''}${s.pan&&s.printPanOnInvoices!==false?'<br>PAN / VAT: '+escH(s.pan):''}</div></div></header>`;
+  return `<header style="font-family:${d.font};display:flex;align-items:center;justify-content:${d.align==='center'?'center':'space-between'};padding:${dark?'20px':'12px 0 20px'};border-bottom:${tpl==='minimal'?'1':'4'}px ${d.line} ${c};${dark?'background:'+c+';color:#fff;':'color:'+c+';'}${tpl==='colorband'?'border-top:12px solid '+c+';':''}">${logo}<div style="flex:1;text-align:${d.align}"><div style="font-size:25px;font-weight:700;letter-spacing:${tpl==='elegant'?'2':'0'}px;line-height:1.25">${escH(s.company||'Company')}</div><div style="font:11px Arial,sans-serif;line-height:1.7;margin-top:7px">${escH(s.address||'')}${s.phone?'<br>'+escH(s.phone):''}${s.pan&&s.printPanOnInvoices!==false?'<br>'+fpRegLabel()+': '+escH(s.pan):''}</div></div></header>`;
 }
 function buildRefinedInvoice(inv,s,tpl){
  const d=printDesign(tpl),c=d.color,party=DB.parties().find(p=>p.id===inv.partyId)||{},docTitle=inv.documentTitle||'INVOICE',billLabel=inv.billToLabel||'BILL TO';
@@ -4044,7 +4186,7 @@ function buildInvoiceModern(inv,s){
       <div style="text-align:center;border-bottom:3px solid #c4622d;padding-bottom:10px;margin-bottom:10px">
         ${logoHTML}
         <h1 style="font-family:'Fraunces',serif;font-size:20pt;color:#c4622d;margin:0">${s.company||'Company'}</h1>
-        <p style="font-size:9pt;color:#777">${s.address||''}${s.address&&s.phone?' · ':''}${s.phone||''}${s.pan&&s.printPanOnInvoices!==false?' · PAN/VAT: '+escH(s.pan):''}</p>
+        <p style="font-size:9pt;color:#777">${s.address||''}${s.address&&s.phone?' · ':''}${s.phone||''}${s.pan&&s.printPanOnInvoices!==false?' · '+fpRegLabel()+': '+escH(s.pan):''}</p>
       </div>
       <div style="display:flex;justify-content:space-between;margin-bottom:10px">
         <div style="font-size:9.5pt"><strong>${escH(billLabel)}:</strong><br>${inv.partyName||''}${partyAddr?`<br>${partyAddr}`:''}${inv.note?`<br><em style="color:#777">${inv.note}</em>`:''}</div>
@@ -4299,7 +4441,7 @@ function buildInvoiceBWSimple(inv,s){
   const money=v=>'Rs. '+fmt(Number(v)||0);let html='';
   pages.forEach((pg,pi)=>{const last=pi===pages.length-1,start=pi*19;const rows=pg.map((it,j)=>`<tr><td>${start+j+1}</td><td>${escH(it.name||'')}</td><td class="r">${escH(String(it.qty??0))}</td><td class="r">${money(it.rate)}</td>${hasDisc?`<td class="r">${escH(String(it.disc||0))}%</td>`:''}<td class="r">${money(it.total)}</td></tr>`).join('');const adjustments=(inv.adjustments||[]).filter(a=>Number(a.value)!==0).map(a=>`<tr><td>${escH(a.name||'Adjustment')}</td><td class="r">${Number(a.value)<0?'− ':'+ '}${money(Math.abs(Number(a.value)||0))}</td></tr>`).join('');
     html+=`<div class="print-page print-invoice" style="font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff">
-      <div style="text-align:center;border-bottom:1.5px solid #000;padding-bottom:10px;margin-bottom:14px"><div style="font-size:20pt;font-weight:700;letter-spacing:.3px">${escH(s.company||'Company')}</div><div style="font-size:8.5pt;margin-top:4px">${escH(s.address||'')}${s.phone?' · '+escH(s.phone):''}${s.pan&&s.printPanOnInvoices!==false?' · PAN/VAT: '+escH(s.pan):''}</div></div>
+      <div style="text-align:center;border-bottom:1.5px solid #000;padding-bottom:10px;margin-bottom:14px"><div style="font-size:20pt;font-weight:700;letter-spacing:.3px">${escH(s.company||'Company')}</div><div style="font-size:8.5pt;margin-top:4px">${escH(s.address||'')}${s.phone?' · '+escH(s.phone):''}${s.pan&&s.printPanOnInvoices!==false?' · '+fpRegLabel()+': '+escH(s.pan):''}</div></div>
       <div style="display:flex;justify-content:space-between;gap:25px;margin-bottom:14px;font-size:9pt"><div style="flex:1"><div style="font-size:7.5pt;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${escH(billLabel)}</div><strong style="font-size:11pt">${escH(inv.partyName||'')}</strong>${party.address?`<br>${escH(party.address)}`:''}${party.phone?`<br>${escH(party.phone)}`:''}${inv.note?`<br><span style="font-style:italic">${escH(inv.note)}</span>`:''}</div><div style="text-align:right"><div style="font-size:7.5pt;text-transform:uppercase;letter-spacing:1px">${escH(docTitle)}</div><strong style="font:700 13pt 'Courier New',monospace">${escH(inv.invNo||'')}</strong><div style="margin-top:3px">${escH(inv.dateBS||'')} (BS)</div>${inv.paid?'<div style="margin-top:5px;font-weight:700">PAID</div>':''}</div></div>
       ${pages.length>1?`<div style="font-size:8pt;text-align:right;margin-bottom:4px">Page ${pi+1} of ${pages.length}</div>`:''}
       <table style="width:100%;border-collapse:collapse;font-size:9pt"><thead><tr style="border-top:1.5px solid #000;border-bottom:1.5px solid #000"><th style="padding:7px 5px;text-align:left;width:28px">SN</th><th style="padding:7px 5px;text-align:left">Particulars</th><th style="padding:7px 5px;text-align:right">Qty</th><th style="padding:7px 5px;text-align:right">Rate</th>${hasDisc?'<th style="padding:7px 5px;text-align:right">Disc.</th>':''}<th style="padding:7px 5px;text-align:right">Amount</th></tr></thead><tbody>${rows}</tbody></table>
@@ -5416,7 +5558,7 @@ let editingVatInvoiceId=null;
 function vatSettings(){const s=DB.settings();return {rate:Number(s.defaultVatPercent??13)||0,mode:s.vatInputMode==='before-tax'?'before-tax':'with-tax'};}
 function fillTaxCompany(){
   const s=DB.settings();const n=document.getElementById('tc-company-display'),a=document.getElementById('tc-address-display'),p=document.getElementById('tc-phone-display'),pan=document.getElementById('tc-pan-display');
-  if(n)n.textContent=s.company||'Company';if(a)a.textContent=s.address||'';if(p)p.textContent=s.phone||'';if(pan)pan.textContent=s.pan?`PAN/VAT: ${s.pan}`:'';
+  if(n)n.textContent=s.company||'Company';if(a)a.textContent=s.address||'';if(p)p.textContent=s.phone||'';if(pan)pan.textContent=s.pan?`${fpRegLabel()}: ${s.pan}`:'';
   const mode=document.getElementById('tc-entry-mode-label');if(mode)mode.textContent=vatSettings().mode==='with-tax'?'Total including VAT':'Rate / total before VAT';
 }
 function resolveVatParty(){const id=document.getElementById('tc-customer-id')?.value||'',name=(document.getElementById('tc-customer-name')?.value||'').trim();return DB.parties().find(p=>p.id===id)||DB.parties().find(p=>(p.name||'').toLowerCase()===name.toLowerCase())||null;}
@@ -6165,7 +6307,7 @@ function buildVatInvoiceHTML(inv){
  const mode=inv.paid?(DB.payments().find(p=>p.refInvId===inv.id)||{}).method||'Cash':'Credit',ad=fxBsAd(inv.dateBS),addr=inv.partyAddress||pt.address||'',pan=inv.buyerPan||pt.panVat||'';
  const css=`<style>.fxt{font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff}.fxt *{box-sizing:border-box}.fxt .fr{border:2px solid #000;padding:10px 12px}.fxt table{width:100%;border-collapse:collapse}.fxt th,.fxt td{border:1px solid #000;padding:5px 6px;font-size:9pt;vertical-align:top}.fxt th{background:#eee!important;text-align:center}.fxt b{display:block}.fxt small{display:block;font-size:7.5pt;font-weight:400}.fxt .r{text-align:right}.fxt .c{text-align:center}.fxt .nb td{border:0;padding:2px 4px}.fxt .tot td{padding:4px 6px}.fxt .sig{display:flex;justify-content:space-between;margin-top:46px;font-size:9pt}.fxt .sig div{width:190px;border-top:1px solid #000;text-align:center;padding-top:4px}</style>`;
  return pages.map((pg,pi)=>{const last=pi===pages.length-1,rows=pg.map((x,j)=>`<tr><td class="c">${pi*per+j+1}</td>${hs?`<td>${fxX(x.hsCode||'')}</td>`:''}<td>${fxX(x.name)}</td><td class="r">${fxN(x.qty)}</td><td class="r">${f(x.rate)}</td><td class="r">${f(fxN(x.qty)*fxN(x.rate))}</td>${dc?`<td class="r">${f(x.discAmt)}</td>`:''}<td class="r">${f(x.total)}</td></tr>`).join('')+(last&&pages.length===1?`<tr><td colspan="9" style="height:${Math.max(0,(8-pg.length)*22)}px"></td></tr>`:'');
- return`<div class="print-page vat-print fxt">${css}<div class="fr"><div style="text-align:right;font-size:8pt">${pages.length>1?`Page ${pi+1} / ${pages.length}`:''}</div><div style="text-align:center">${s.logo?`<img src="${fxX(s.logo)}" style="max-height:52px;max-width:90px;display:block;margin:0 auto 4px">`:''}<div style="font-size:20pt;font-weight:800">${fxX(s.company||'Company')}</div><div style="font-size:9.5pt">${fxX(s.address||'')}${s.phone?' · '+fxX(s.phone):''}</div><div style="font-size:10pt;margin-top:2px"><b style="display:inline">PAN/VAT No.:</b> ${fxX(s.pan||'')}</div><div style="display:inline-block;border:2px solid #000;padding:3px 26px;margin-top:8px;font-size:15pt;font-weight:800;letter-spacing:1px">TAX INVOICE</div></div>
+ return`<div class="print-page vat-print fxt">${css}<div class="fr"><div style="text-align:right;font-size:8pt">${pages.length>1?`Page ${pi+1} / ${pages.length}`:''}</div><div style="text-align:center">${s.logo?`<img src="${fxX(s.logo)}" style="max-height:52px;max-width:90px;display:block;margin:0 auto 4px">`:''}<div style="font-size:20pt;font-weight:800">${fxX(s.company||'Company')}</div><div style="font-size:9.5pt">${fxX(s.address||'')}${s.phone?' · '+fxX(s.phone):''}</div><div style="font-size:10pt;margin-top:2px"><b style="display:inline">${fpRegLabel()} No.:</b> ${fxX(s.pan||'')}</div><div style="display:inline-block;border:2px solid #000;padding:3px 26px;margin-top:8px;font-size:15pt;font-weight:800;letter-spacing:1px">TAX INVOICE</div></div>
  <table class="nb" style="margin:10px 0 8px"><tr><td style="width:50%">${L('Buyer\'s Name')} ${fxX(inv.partyName)}</td><td>${L('Invoice No.')} ${fxX(inv.invNo)}</td></tr><tr><td>${L('Address')} ${fxX(addr)}</td><td>${L('Invoice Date (BS)')} ${fxX(inv.dateBS)}${ad?` <span style="font-size:8pt">(${ad} AD)</span>`:''}</td></tr><tr><td>${L('Buyer\'s PAN/VAT No.')} ${fxX(pan)}</td><td>${L('Payment Mode')} ${fxX(mode)}</td></tr></table>
  <table><thead><tr><th style="width:34px">${L('S.N.')}</th>${hs?`<th style="width:70px">${L('HS Code')}</th>`:''}<th>${L('Particulars')}</th><th style="width:56px">${L('Qty')}</th><th style="width:76px">${L('Rate')}</th><th style="width:88px">${L('Amount')}</th>${dc?`<th style="width:74px">${L('Discount')}</th>`:''}<th style="width:92px">${L('Taxable')}</th></tr></thead><tbody>${rows}</tbody></table>
  ${last?`<table style="margin-top:-1px"><tr><td style="width:56%;vertical-align:top;padding:8px">${L('In Words')}<div style="margin-top:4px;font-size:9.5pt">${fxX(vatAmountWords(grand))}</div></td><td style="padding:0"><table class="tot"><tr><td>${L('Sub Total')}</td><td class="r">${f(sub)}</td></tr><tr><td>${L('Discount')}</td><td class="r">${f(disc)}</td></tr><tr><td>${L('Taxable Amount')}</td><td class="r">${f(tx)}</td></tr><tr><td>${L('VAT')} (${rate}%)</td><td class="r">${f(vat)}</td></tr>${adj.map(a=>`<tr><td>${fxX(a.name||'Adjustment')}</td><td class="r">${fxN(a.value)<0?'−':'+'}${f(Math.abs(fxN(a.value)))}</td></tr>`).join('')}<tr style="background:#eee"><td>${L('Grand Total')}</td><td class="r"><b style="font-size:11pt">${f(grand)}</b></td></tr></table></td></tr></table>${typeof documentTermsBlock==='function'?documentTermsBlock(inv,s,{bw:true}):''}<div class="sig"><div>${L('Received by')}</div><div>${L('Authorized Signature')}</div></div><div style="font-size:8pt;margin-top:10px;display:flex;justify-content:space-between"><span>Printed by: ${fxX(s.username||'Admin')}</span><span>Computer generated tax invoice</span></div>`:'<p style="text-align:right;font-size:8pt;margin-top:6px">Continued on next page…</p>'}</div></div>`}).join('')}
@@ -6253,6 +6395,472 @@ const fxRFC=resetInvoiceForm;resetInvoiceForm=function(){fxRFC.apply(this,argume
 const fxEIB=editInvoice;editInvoice=function(id){const o=fxEIB.apply(this,arguments),inv=DB.invoices().find(x=>x.id===id);if(inv&&!inv.taxInvoice)setTimeout(()=>{const b=fxE('fx-taxblock');if(b)b.hidden=false},80);return o};
 function fxOpenTaxInvoice(){fxGo('tax-calculator')}
 
+</script>
+<script id="fp-v3">
+/* ================= FinPilot v3 =================
+   1. Tax invoice: Grand total = Taxable amount + VAT (to the paisa, no whole-rupee rounding)
+   2. Balance Sheet, Sales Book, Purchase Book
+   3. Business type: PAN or VAT (VAT features hidden for PAN)
+   4. Settings reorganised into tabs (numbering and appearance included)
+*/
+const fp3E=id=>document.getElementById(id);
+const fp3R2=v=>{v=Number(v)||0;return Math.round((v+(v>=0?1:-1)*1e-9)*100)/100};
+const fp3X=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fp3Kpi=(l,v,sub,c='')=>`<div class="fx-kpi ${c}"><div class="fx-kl">${l}</div><div class="fx-kv">Rs. ${fmt(v)}</div><div class="fx-ks">${sub}</div></div>`;
+const FP3_VAT_PAGES=['tax-calculator','sales-book','purchase-book'];
+
+/* ---------- business type ---------- */
+function fp3Biz(){return DB.settings().businessType==='pan'?'pan':'vat'}
+function fp3IsVat(){return fp3Biz()==='vat'}
+function fpRegLabel(){return fp3IsVat()?'VAT':'PAN'}
+function fp3ApplyBiz(){ setTimeout(()=>{try{fp3ApplyNav()}catch(e){}},0);
+  const b=fp3Biz(),L=fpRegLabel();document.body.setAttribute('data-biz',b);
+  document.querySelectorAll('.fp3-reg').forEach(e=>e.textContent=L);
+  const pl=fp3E('set-pan-label');if(pl)pl.textContent=L+' number';
+  const ip=fp3E('set-pan');if(ip)ip.placeholder=b==='vat'?'VAT registration number':'PAN number';
+  document.querySelectorAll('.fp3-biz-opt').forEach(x=>x.classList.toggle('on',x.dataset.b===b));
+  const act=document.querySelector('.section.active')?.id||'';
+  if(b==='pan'&&FP3_VAT_PAGES.some(p=>act==='sec-'+p))nav('dashboard',null);
+  if(b==='pan'&&document.querySelector('.fp3-tab.on')?.dataset.t==='vat')fp3SetTab('business');
+}
+function fp3SetBiz(t){
+  const s=DB.settings();if(s.businessType===t)return;s.businessType=t;DB.saveSettings(s);
+  addAudit('Business type changed',{type:t.toUpperCase()});fp3ApplyBiz();
+  appNotice(t==='vat'?'Business set to VAT registered. VAT billing, Sales Book and Purchase Book are on.':'Business set to PAN. VAT features are hidden. Your saved data is untouched.','success');
+}
+['syncCompanyBrand','applyStockVisibility'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){const r=o.apply(this,arguments);try{fp3ApplyBiz()}catch(e){}return r}});
+
+/* ---------- 1. Tax invoice totals: Total = Taxable + VAT ---------- */
+function vatBillTotals(){
+  const subtotal=fp3R2(taxCalcItems.reduce((a,x)=>a+(Number(x.total)||0),0)),
+    discountPct=Math.max(0,Math.min(100,Number(fp3E('tc-discount-percent')?.value)||0)),
+    discount=fp3R2(subtotal*discountPct/100),taxable=fp3R2(Math.max(0,subtotal-discount)),
+    taxRate=vatRateValue(),tax=fp3R2(taxable*taxRate/100),grand=fp3R2(taxable+tax);
+  return{subtotal,discountPct,discount,taxable,taxRate,tax,grand};
+}
+function fp3NormTax(inv){
+  const it=inv.items||[],s=DB.settings(),sub0=Number(inv.sub)||it.reduce((a,x)=>a+Number(x.total||0),0),disc=fp3R2(inv.disc),
+    tx=inv.taxableAmount!=null?fp3R2(inv.taxableAmount):fp3R2(sub0-disc),rate=Number(inv.taxRate??s.defaultVatPercent??13)||0,
+    vat=fp3R2(tx*rate/100),adj=(inv.adjustments||[]).reduce((a,x)=>a+(Number(x.value)||0),0),grand=fp3R2(tx+vat+adj);
+  return{...inv,sub:fp3R2(sub0),disc,taxableAmount:tx,taxTotal:vat,net:grand,grandTotal:grand};
+}
+const fp3BuildVat=buildVatInvoiceHTML;
+buildVatInvoiceHTML=function(inv){return fp3BuildVat.call(this,fp3NormTax(inv))};
+function fxTaxModel(inv,o){
+  const r=o.rate/100,f=o.incl?1+r:1;let sub=0,disc=0,tx=0;
+  const items=(inv.items||[]).map(x=>{const q=fxN(x.qty),rate=fxN(x.rate),dp=fxN(x.disc),g=q*rate/f,net=q*rate*(1-dp/100)/f;sub+=g;disc+=g-net;tx+=net;return{...x,hsCode:x.hsCode||'',rate:rate/f,total:net,discAmt:g-net,taxRate:o.rate,totalWithTax:net*(1+r)}});
+  sub=fp3R2(sub);disc=fp3R2(disc);tx=fp3R2(tx);const vat=fp3R2(tx*r),adj=(inv.adjustments||[]).reduce((a,x)=>a+fxN(x.value),0),grand=fp3R2(tx+vat+adj);
+  return{...inv,refInvNo:inv.invNo,invNo:o.no,taxInvoice:true,items,sub,disc,discountPercent:0,taxableAmount:tx,taxRate:o.rate,taxTotal:vat,net:grand,grandTotal:grand,buyerPan:o.pan,partyAddress:inv.partyAddress||(DB.parties().find(p=>p.id===inv.partyId)||{}).address||'',convertedAt:Date.now()};
+}
+function fp3SyncAutoPayments(id,inv,grand){
+  const pays=DB.payments();let ch=false;
+  pays.forEach(p=>{if(p.refInvId===id&&Math.abs(Number(p.amount)-grand)>0.004&&/Auto/.test(p.note||'')){p.amount=grand;ch=true;addJournalEntry(inv.dateBS,inv.partyName,`Payment on Invoice (${p.method})`,p.method,'Accounts Receivable',grand,p.id,true,'payment')}});
+  if(ch)DB.savePayments(pays);
+}
+function fxToTax(id,o){
+  const rows=DB.invoices(),i=rows.findIndex(x=>x.id===id),inv=rows[i];if(!inv||inv.taxInvoice)return false;
+  if(!o.no)return appAlert('Enter a tax invoice number.'),false;
+  if(rows.some(x=>x.taxInvoice&&x.id!==id&&String(x.invNo).toLowerCase()===o.no.toLowerCase()))return appAlert('That tax invoice number is already used.'),false;
+  const m=fxTaxModel(inv,o),grand=m.grandTotal;rows[i]=m;DB.saveInvoices(rows);
+  if(o.pan&&inv.partyId){const ps=DB.parties(),k=ps.findIndex(p=>p.id===inv.partyId);if(k>-1&&!ps[k].panVat){ps[k].panVat=o.pan;DB.saveParties(ps)}}
+  addJournalEntry(inv.dateBS,inv.partyName,`Tax Invoice ${o.no}`,'Accounts Receivable','Sales',grand,id,true,'invoice');
+  fp3SyncAutoPayments(id,inv,grand);
+  if(inv.partyId)updateInvoiceStatusFIFO(inv.partyId);addAudit('Invoice converted to tax invoice',{from:inv.invNo,to:o.no,total:grand});
+  if(fxE('sec-invoices').classList.contains('active'))renderInvoicesTable();renderDashboard();appNotice(`${inv.invNo} is now Tax Invoice ${o.no}.`,'success');return true;
+}
+async function fp3RecalcTax(){
+  const rows=DB.invoices(),todo=[];
+  rows.forEach((i,k)=>{if(!i.taxInvoice)return;const n=fp3NormTax(i);if(Math.abs((Number(i.grandTotal??i.net)||0)-n.grandTotal)>0.004||Math.abs((Number(i.taxTotal)||0)-n.taxTotal)>0.004||Math.abs((Number(i.taxableAmount)||0)-n.taxableAmount)>0.004)todo.push(k)});
+  if(!todo.length)return appNotice('All saved tax invoices already follow Total = Taxable + VAT.','success');
+  if(!await appConfirm(`Update ${todo.length} saved tax invoice(s) so that Total = Taxable amount + VAT? Ledger entries and automatic payments move by a few paisa.`,{yesText:'Update',noText:'Cancel',type:'warning',title:'Recalculate tax invoices'}))return;
+  const norm=todo.map(k=>fp3NormTax(rows[k]));todo.forEach((k,j)=>{rows[k]=norm[j]});DB.saveInvoices(rows);
+  const parties=new Set();
+  norm.forEach(n=>{addJournalEntry(n.dateBS,n.partyName,`Tax Invoice ${n.invNo}`,'Accounts Receivable','Sales',n.grandTotal,n.id,true,'invoice');fp3SyncAutoPayments(n.id,n,n.grandTotal);if(n.partyId)parties.add(n.partyId)});
+  parties.forEach(pid=>updateInvoiceStatusFIFO(pid));
+  addAudit('Tax invoices recalculated',{count:norm.length});renderDashboard();appNotice(`${norm.length} tax invoice(s) updated.`,'success');
+}
+
+/* P&L: purchase VAT is input VAT, not a cost */
+const fp3FxCalc=fxCalc;
+fxCalc=function(p,adj=0){
+  const r=fp3FxCalc.call(this,p,adj);let pv=0;
+  DB.vouchers().forEach(v=>{if(v.type==='purchase'&&fxIn(p,v.dateBS))pv+=Number(v.vat?.tax)||0});
+  if(pv){r.pur-=pv;r.cogs-=pv;r.gross+=pv;r.profit+=pv;r.vatIn+=pv}
+  return r;
+};
+
+/* ---------- document numbering ---------- */
+const fp3NumDef={sales:'INV-',tax:'{FY}-VAT',purchase:'PUR-',salesReturn:'SR-',purchaseReturn:'PR-',pad:4};
+function fxNumCfg(){return{...fp3NumDef,...(DB.settings().numFmt||{})}}
+function fp3VoucherKey(t){return{purchase:'purchase','sales-return':'salesReturn','purchase-return':'purchaseReturn'}[t]}
+function fp3NextVoucherNo(type,c=fxNumCfg()){
+  const k=fp3VoucherKey(type),p=fxPrefix(k,null,c),pad=Math.max(1,fxN(c.pad)||4);
+  const n=DB.vouchers().filter(v=>v.type===type&&String(v.refNo||'').startsWith(p)).map(v=>+(String(v.refNo).slice(p.length).match(/^\d+$/)||[0])[0]);
+  return p+String((n.length?Math.max(...n):0)+1).padStart(pad,'0');
+}
+const FP3_NUM_FIELDS=[['sales','set-num-sales'],['tax','set-num-tax'],['purchase','set-num-purchase'],['salesReturn','set-num-sreturn'],['purchaseReturn','set-num-preturn']];
+function fp3NumRead(){const c={};FP3_NUM_FIELDS.forEach(([k,id])=>{c[k]=(fp3E(id)?.value||'').trim()});c.pad=Math.min(8,Math.max(1,fxN(fp3E('set-num-pad')?.value)||4));return c}
+function fp3NumFill(c){FP3_NUM_FIELDS.forEach(([k,id])=>{if(fp3E(id))fp3E(id).value=c[k]});if(fp3E('set-num-pad'))fp3E('set-num-pad').value=c.pad}
+function fp3NumPrev(){
+  const box=fp3E('fp3-num-prev');if(!box)return;const c=fp3NumRead();if(FP3_NUM_FIELDS.some(([k])=>!c[k]&&(k!=='tax'||fp3IsVat()))){box.innerHTML='<span class="fp3-hint">Fill every prefix to see the next numbers.</span>';return}
+  const chips=[['Sales',fxNextNum('sales',false,null,c)]];if(fp3IsVat())chips.push(['Tax invoice',fxNextNum('tax',true,null,c)]);
+  chips.push(['Purchase',fp3NextVoucherNo('purchase',c)],['Credit note',fp3NextVoucherNo('sales-return',c)],['Debit note',fp3NextVoucherNo('purchase-return',c)]);
+  box.innerHTML=chips.map(([l,v])=>`<span class="fp3-chip"><i>${l}</i>${fp3X(v)}</span>`).join('');
+}
+function fp3NumValid(c){
+  const keys=FP3_NUM_FIELDS.map(f=>f[0]).filter(k=>k!=='tax'||fp3IsVat());
+  if(keys.some(k=>!c[k])){fp3SetTab('invoicing');appAlert('Every document type needs a numbering prefix.');return false}
+  const seen=new Set();for(const k of keys){const v=c[k].toLowerCase();if(seen.has(v)){fp3SetTab('invoicing');appAlert('Each document type needs its own prefix. Two of them are the same.');return false}seen.add(v)}
+  return true;
+}
+function fp3NumReset(){fp3NumFill(fp3NumDef);fp3NumPrev()}
+function fxNumUI(){nav('settings',null);fp3SetTab('invoicing');setTimeout(()=>fp3E('fp3-numbering')?.scrollIntoView({behavior:'smooth',block:'start'}),80)}
+const fp3OVM=openVoucherModal;
+openVoucherModal=function(type,id){
+  fp3OVM.apply(this,arguments);fp3InjectVoucherVat();
+  if(!id)fp3E('vm-no').value=fp3NextVoucherNo(type);
+  const box=fp3E('vm-vat-box'),isP=type==='purchase',lbl=fp3E('vm-ref')?.previousElementSibling;
+  if(box)box.hidden=!(isP&&fp3IsVat());if(lbl)lbl.textContent=isP?'Supplier bill no.':'Ref Invoice / Bill';
+  const v=id?DB.vouchers().find(x=>x.id===id):null,pt=DB.parties().find(p=>p.id===(v?.partyId||''))||{};
+  fp3E('vm-vat-mode').value=v?.vat?.mode||'none';fp3E('vm-vat-rate').value=v?.vat?.rate??vatSettings().rate;fp3E('vm-sup-pan').value=v?.supplierPan||pt.panVat||'';
+  fp3VmVat();
+};
+
+/* ---------- purchase VAT (voucher modal) ---------- */
+function fp3InjectVoucherVat(){
+  if(fp3E('vm-vat-box'))return;const anchor=fp3E('vm-terms-editor')?.closest('.form-group');if(!anchor)return;
+  const box=document.createElement('div');box.id='vm-vat-box';box.className='fp3-vatbox vat-only';box.hidden=true;
+  box.innerHTML=`<div class="fp3-vb-head"><b>VAT on this purchase</b><span>Feeds the Purchase Book and your input VAT</span></div><div class="form-row-3"><div class="form-group"><label>VAT treatment</label><select id="vm-vat-mode" onchange="fp3VmVat()"><option value="none">No VAT (non-taxable)</option><option value="incl">Item amounts include VAT</option><option value="excl">VAT added on top</option></select></div><div class="form-group"><label>VAT %</label><input id="vm-vat-rate" type="number" min="0" step="0.01" value="13" oninput="fp3VmVat()"></div><div class="form-group"><label>Supplier PAN / VAT no.</label><input id="vm-sup-pan" type="text" placeholder="Optional" onfocus="fp3FillSupPan()"></div></div><div class="fp3-vb-sum" id="vm-vat-sum"></div>`;
+  anchor.parentNode.insertBefore(box,anchor);
+}
+function fp3FillSupPan(){const el=fp3E('vm-sup-pan'),pt=DB.parties().find(p=>p.id===fp3E('vm-party-id')?.value);if(el&&!el.value&&pt?.panVat)el.value=pt.panVat}
+function fp3VatSplit(sub,mode,rate){
+  sub=fp3R2(sub);const r=(Number(rate)||0)/100;
+  if(mode==='incl'){const taxable=fp3R2(sub/(1+r));return{taxable,tax:fp3R2(sub-taxable),total:sub}}
+  if(mode==='excl'){const tax=fp3R2(sub*r);return{taxable:sub,tax,total:fp3R2(sub+tax)}}
+  return{taxable:0,tax:0,total:sub};
+}
+function fp3VmItemsTotal(){return fp3R2(vmItems.filter(i=>(i.name||'').trim()&&parseFloat(i.qty)>0&&parseFloat(i.rate)>0).reduce((s,i)=>s+(Number(i.total)||0),0))}
+function fp3VmVat(){
+  const sum=fp3E('vm-vat-sum'),mode=fp3E('vm-vat-mode')?.value||'none';if(!sum)return;
+  if(mode==='none'||fp3E('vm-type')?.value!=='purchase'||!fp3IsVat()){sum.innerHTML='';return}
+  const s=fp3VatSplit(fp3VmItemsTotal(),mode,fp3E('vm-vat-rate').value);
+  sum.innerHTML=`<span>Taxable <b>${fmt(s.taxable)}</b></span><span>VAT <b>${fmt(s.tax)}</b></span><span>Bill total <b>${fmt(s.total)}</b></span>`;
+  if(mode==='excl'&&fp3E('vm-total'))fp3E('vm-total').textContent=fmt(s.total);
+}
+const fp3CVT=calcVmTotals;calcVmTotals=function(){const o=fp3CVT.apply(this,arguments);try{fp3VmVat()}catch(e){}return o};
+const fp3SV=saveVoucher;
+saveVoucher=async function(){
+  const type=fp3E('vm-type').value,isP=type==='purchase'&&fp3IsVat(),editId=fp3E('vm-editing-id').value,before=new Set(DB.vouchers().map(v=>v.id));
+  const mode=fp3E('vm-vat-mode')?.value||'none',rate=Number(fp3E('vm-vat-rate')?.value)||0,pan=(fp3E('vm-sup-pan')?.value||'').trim(),sub=fp3VmItemsTotal();
+  await fp3SV.apply(this,arguments);
+  if(!isP||fp3E('voucher-modal').classList.contains('open'))return;
+  const rows=DB.vouchers(),v=editId?rows.find(x=>x.id===editId):rows.find(x=>!before.has(x.id)&&x.type==='purchase');if(!v)return;
+  const s=fp3VatSplit(sub,mode,rate);v.supplierPan=pan;
+  if(mode==='none'){delete v.vat}else{v.vat={mode,rate,taxable:s.taxable,tax:s.tax};v.total=s.total}
+  DB.saveVouchers(rows);
+  if(mode!=='none')addJournalEntry(v.dateBS,v.partyName,`Purchase ${v.refNo}`,'Purchases','Accounts Payable',v.total,v.id,true,'purchase');
+  if(pan&&v.partyId){const ps=DB.parties(),k=ps.findIndex(p=>p.id===v.partyId);if(k>-1&&!ps[k].panVat){ps[k].panVat=pan;DB.saveParties(ps)}}
+  renderVouchersTable('purchase');renderSupplierSection();
+};
+
+/* ---------- 2a. Sales Book & Purchase Book ---------- */
+const fp3Names=it=>{const n=(it||[]).map(x=>(x.name||'').trim()).filter(Boolean);return n.length?n.slice(0,2).join(', ')+(n.length>2?` +${n.length-2} more`:''):''};
+const fp3Qty=it=>(it||[]).reduce((a,x)=>a+(Number(x.qty)||0),0);
+function fp3SalesRows(p,withNonVat){
+  const rows=[],P=id=>DB.parties().find(x=>x.id===id)||{},inv=DB.invoices();
+  inv.filter(i=>fxIn(p,i.dateBS)).forEach(i=>{
+    const pt=P(i.partyId),base={date:i.dateBS||'',no:i.invNo||'',name:i.partyName||'',pan:i.buyerPan||pt.panVat||'',part:fp3Names(i.items),qty:fp3Qty(i.items)};
+    if(i.taxInvoice){const n=fp3NormTax(i);rows.push({...base,total:n.grandTotal,nonTax:0,taxable:n.taxableAmount,vat:n.taxTotal})}
+    else if(withNonVat){const t=fp3R2(i.grandTotal??i.net);rows.push({...base,total:t,nonTax:t,taxable:0,vat:0})}
+  });
+  DB.vouchers().filter(v=>v.type==='sales-return'&&fxIn(p,v.dateBS)).forEach(v=>{
+    const pt=P(v.partyId),ref=String(v.ref||'').trim().toLowerCase(),link=ref&&inv.find(x=>x.taxInvoice&&String(x.invNo||'').trim().toLowerCase()===ref),t=fp3R2(v.total),
+      base={date:v.dateBS||'',no:v.refNo||'',name:v.partyName||'',pan:pt.panVat||'',part:'Credit note'+(v.ref?' ('+v.ref+')':''),qty:-fp3Qty(v.items),neg:true};
+    if(link){const rate=Number(link.taxRate)||0,tx=fp3R2(t/(1+rate/100));rows.push({...base,total:-t,nonTax:0,taxable:-tx,vat:-fp3R2(t-tx)})}
+    else if(withNonVat)rows.push({...base,total:-t,nonTax:-t,taxable:0,vat:0});
+  });
+  return rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.no).localeCompare(String(b.no)));
+}
+function fp3PurchaseRows(p,withExp){
+  const rows=[],P=id=>DB.parties().find(x=>x.id===id)||{},vs=DB.vouchers();
+  vs.filter(v=>v.type==='purchase'&&fxIn(p,v.dateBS)).forEach(v=>{
+    const pt=P(v.partyId),t=fp3R2(v.total),has=v.vat&&v.vat.mode!=='none'&&Number(v.vat.tax)>0;
+    rows.push({date:v.dateBS||'',no:v.ref||v.refNo||'',name:v.partyName||'',pan:v.supplierPan||pt.panVat||'',part:fp3Names(v.items),qty:fp3Qty(v.items),total:t,nonTax:has?0:t,taxable:has?fp3R2(v.vat.taxable):0,vat:has?fp3R2(v.vat.tax):0});
+  });
+  vs.filter(v=>v.type==='purchase-return'&&fxIn(p,v.dateBS)).forEach(v=>{
+    const pt=P(v.partyId),ref=String(v.ref||'').trim().toLowerCase(),orig=ref&&vs.find(x=>x.type==='purchase'&&[x.ref,x.refNo].some(z=>String(z||'').trim().toLowerCase()===ref)),t=fp3R2(v.total),
+      base={date:v.dateBS||'',no:v.refNo||'',name:v.partyName||'',pan:pt.panVat||'',part:'Debit note'+(v.ref?' ('+v.ref+')':''),qty:-fp3Qty(v.items),neg:true};
+    if(orig&&orig.vat&&orig.vat.mode!=='none'&&Number(orig.total)>0){const f=t/Number(orig.total),vat=fp3R2(Number(orig.vat.tax)*f);rows.push({...base,total:-t,nonTax:0,taxable:-fp3R2(t-vat),vat:-vat})}
+    else rows.push({...base,total:-t,nonTax:-t,taxable:0,vat:0});
+  });
+  if(withExp)fxExp().filter(e=>fxIn(p,e.dateBS)&&fxN(e.vat)>0).forEach(e=>{const a=fp3R2(e.amount),v=fp3R2(e.vat);rows.push({date:e.dateBS||'',no:'',name:e.payee||'',pan:'',part:(e.category||'Expense')+(e.desc?' — '+e.desc:''),qty:0,total:a,nonTax:0,taxable:fp3R2(a-v),vat:v})});
+  return rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.no).localeCompare(String(b.no)));
+}
+const fp3Sum=(rows,k)=>fp3R2(rows.reduce((a,r)=>a+(Number(r[k])||0),0));
+function fp3BookCtx(kind){
+  const pre=kind==='s'?'sb':'pb',p=fxPer(pre),isS=kind==='s';
+  const rows=isS?fp3SalesRows(p,fp3E('sb-nonvat')?.checked!==false):fp3PurchaseRows(p,fp3E('pb-exp')?.checked!==false);
+  const sRows=isS?rows:fp3SalesRows(p,false),pRows=isS?fp3PurchaseRows(p,true):rows;
+  return{p,rows,isS,out:fp3Sum(sRows,'vat'),inp:fp3Sum(pRows,'vat'),tot:{total:fp3Sum(rows,'total'),nonTax:fp3Sum(rows,'nonTax'),taxable:fp3Sum(rows,'taxable'),vat:fp3Sum(rows,'vat'),qty:fp3Sum(rows,'qty')}};
+}
+function fp3BookTableHTML(c,forPrint){
+  const L=c.isS?['Buyer','Total sales']:['Supplier','Total purchase'],num=v=>v?fmt(v):'–';
+  const th=`<tr><th>Date (BS)</th><th>Bill no.</th><th>${L[0]}</th><th>PAN/VAT</th><th>Particulars</th><th class="amount">Qty</th><th class="amount">${L[1]}</th><th class="amount">Non-taxable</th><th class="amount">Taxable amount</th><th class="amount">VAT</th></tr>`;
+  const body=c.rows.map(r=>`<tr class="${r.neg?'fp3-neg':''}"><td class="mono">${fp3X(r.date)}</td><td class="mono">${fp3X(r.no)}</td><td>${fp3X(r.name)}</td><td class="mono">${fp3X(r.pan)}</td><td class="fp3-wrap">${fp3X(r.part)}</td><td class="amount">${r.qty?fp3X(+r.qty.toFixed(3)):''}</td><td class="amount">${fmt(r.total)}</td><td class="amount">${num(r.nonTax)}</td><td class="amount">${num(r.taxable)}</td><td class="amount">${num(r.vat)}</td></tr>`).join('')
+    ||`<tr><td colspan="10"><div class="empty-state"><div class="icon">📒</div><p>No ${c.isS?'sales':'purchases'} in this period.</p></div></td></tr>`;
+  const foot=c.rows.length?`<tfoot><tr><td colspan="5">Total (${c.rows.length} entr${c.rows.length===1?'y':'ies'})</td><td class="amount">${c.tot.qty?fp3X(+c.tot.qty.toFixed(3)):''}</td><td class="amount">${fmt(c.tot.total)}</td><td class="amount">${fmt(c.tot.nonTax)}</td><td class="amount">${fmt(c.tot.taxable)}</td><td class="amount">${fmt(c.tot.vat)}</td></tr></tfoot>`:'';
+  const tbl=`<table class="fp3-book"><thead>${th}</thead><tbody>${body}</tbody>${foot}</table>`;
+  return forPrint?tbl:`<div class="table-wrap">${tbl}</div>`;
+}
+function fp3BookRender(kind){
+  const pre=kind==='s'?'sb':'pb';fxFillM(pre);const c=fp3BookCtx(kind),net=fp3R2(c.out-c.inp);
+  fp3E(pre+'-kpis').innerHTML=c.isS
+    ?fp3Kpi('Total sales · '+fp3X(c.p.label),c.tot.total,'incl. VAT')+fp3Kpi('Taxable sales',c.tot.taxable,'before VAT')+fp3Kpi('Output VAT',c.tot.vat,'collected from buyers')+fp3Kpi(net>=0?'Net VAT payable':'Net VAT refundable',Math.abs(net),'output − input VAT',net>=0?'':'fx-pos')
+    :fp3Kpi('Total purchases · '+fp3X(c.p.label),c.tot.total,'incl. VAT')+fp3Kpi('Taxable purchases',c.tot.taxable,'before VAT')+fp3Kpi('Input VAT',c.tot.vat,'paid to suppliers')+fp3Kpi(net>=0?'Net VAT payable':'Net VAT refundable',Math.abs(net),'output − input VAT',net>=0?'':'fx-pos');
+  fp3E(pre+'-table').innerHTML=fp3BookTableHTML(c,false);
+}
+const fp3SBRender=()=>fp3BookRender('s'),fp3PBRender=()=>fp3BookRender('p');
+function fp3BookPrint(kind){
+  const c=fp3BookCtx(kind),t=(c.isS?'Sales Book':'Purchase Book')+' — '+c.p.label;
+  printDocument(buildReportHTML(t,`<style>.fp3-book{width:100%;border-collapse:collapse;font-size:8pt}.fp3-book th,.fp3-book td{border:1px solid #999;padding:3px 5px}.fp3-book th{background:#eee}.amount{text-align:right}.fp3-book tfoot td{font-weight:700;background:#f4f4f4}</style>`+fp3BookTableHTML(c,true),(DB.settings().pan?fpRegLabel()+' No.: '+DB.settings().pan:'')),(c.isS?'Sales-Book-':'Purchase-Book-')+c.p.label.replace(/\W+/g,'-'));
+}
+function fp3BookExcel(kind){
+  if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');
+  const c=fp3BookCtx(kind),t=c.isS?'Sales Book':'Purchase Book',head=['Date (BS)','Bill no.',c.isS?'Buyer':'Supplier','PAN/VAT','Particulars','Qty',c.isS?'Total sales':'Total purchase','Non-taxable','Taxable amount','VAT'];
+  const rows=c.rows.map(r=>[r.date,r.no,r.name,r.pan,r.part,r.qty||'',r.total,r.nonTax,r.taxable,r.vat]);
+  rows.push(['Total','','','','',c.tot.qty||'',c.tot.total,c.tot.nonTax,c.tot.taxable,c.tot.vat]);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,makeCompanyWorksheet(t+' — '+c.p.label,head,rows,{cols:[{wch:12},{wch:14},{wch:24},{wch:14},{wch:34},{wch:8},{wch:15},{wch:14},{wch:15},{wch:13}]}),t);
+  XLSX.writeFile(wb,`${t.replace(' ','-')}-${c.p.label.replace(/\W+/g,'-')}.xlsx`);
+}
+
+/* ---------- 2b. Balance Sheet ---------- */
+function fp3FyStart(d){const [y,m]=String(d||fxToday()).split('-').map(Number);return(m>=4?y:y-1)+'-04-01'}
+function fp3AutoStock(){if(!stockQuantityEnabled())return null;let v=0;DB.stock().forEach(it=>{v+=Math.max(0,Number(getStockQuantityByName(it.name))||0)*(Number(it.rate)||0)});return fp3R2(v)}
+function fp3BSData(asOf,stockVal){
+  const le=d=>(d||'')<=asOf,vs=DB.vouchers().filter(v=>le(v.dateBS)),pays=DB.payments().filter(p=>le(p.dateBS)),sps=DB.supplierPayments().filter(p=>le(p.dateBS)),ex=fxExp().filter(e=>le(e.dateBS)),con=DB.contra().filter(c=>le(c.dateBS)),inv=DB.invoices().filter(i=>le(i.dateBS));
+  const acct={},add=(n,a)=>{n=String(n||'Cash').trim()||'Cash';const k=n.toLowerCase();(acct[k]=acct[k]||{name:n,amt:0}).amt+=a};
+  pays.forEach(p=>add(p.method,Number(p.amount)||0));sps.forEach(p=>add(p.method,-(Number(p.amount)||0)));ex.forEach(e=>add(e.method,-(Number(e.amount)||0)));con.forEach(c=>{const a=Number(c.amount)||0;add(c.from,-a);add(c.to,a)});
+  const cash=Object.values(acct).filter(x=>Math.abs(x.amt)>0.004).map(x=>({name:x.name,amt:fp3R2(x.amt)})).sort((a,b)=>b.amt-a.amt);
+  const bp={},B=id=>bp[id]=bp[id]||{c:0,s:0};
+  inv.forEach(i=>{if(i.partyId)B(i.partyId).c+=Number(i.grandTotal??i.net)||0});
+  vs.forEach(v=>{if(!v.partyId)return;const t=Number(v.total)||0;if(v.type==='sales-return')B(v.partyId).c-=t;else if(v.type==='purchase')B(v.partyId).s+=t;else if(v.type==='purchase-return')B(v.partyId).s-=t});
+  pays.forEach(p=>{if(p.partyId)B(p.partyId).c-=(Number(p.amount)||0)+(Number(p.discount)||0)});sps.forEach(p=>{if(p.partyId)B(p.partyId).s-=Number(p.amount)||0});
+  let ar=0,advC=0,ap=0,advS=0;Object.values(bp).forEach(b=>{const c=fp3R2(b.c),s=fp3R2(b.s);if(c>0)ar+=c;else advC-=c;if(s>0)ap+=s;else advS-=s});
+  const vat=fp3IsVat(),outV=vat?fp3R2(inv.filter(i=>i.taxInvoice).reduce((a,i)=>a+fp3NormTax(i).taxTotal,0)):0,inV=vat?fp3R2(vs.filter(v=>v.type==='purchase').reduce((a,v)=>a+(Number(v.vat?.tax)||0),0)+ex.reduce((a,e)=>a+fxN(e.vat),0)):0,netV=fp3R2(outV-inV);
+  const A=[],Lb=[];
+  cash.forEach(c=>A.push({l:c.name,v:c.amt,sub:true}));
+  A.push({l:'Accounts receivable (customers)',v:fp3R2(ar)});if(advS>0.004)A.push({l:'Advances paid to suppliers',v:fp3R2(advS)});
+  if(stockVal>0)A.push({l:'Closing stock',v:fp3R2(stockVal)});if(vat&&netV<-0.004)A.push({l:'VAT receivable (input exceeds output)',v:-netV});
+  Lb.push({l:'Accounts payable (suppliers)',v:fp3R2(ap)});if(advC>0.004)Lb.push({l:'Advances received from customers',v:fp3R2(advC)});if(vat&&netV>0.004)Lb.push({l:'VAT payable (output exceeds input)',v:netV});
+  const tA=fp3R2(A.reduce((a,x)=>a+x.v,0)),tL=fp3R2(Lb.reduce((a,x)=>a+x.v,0)),eq=fp3R2(tA-tL),profit=fp3R2(fxCalc({from:fp3FyStart(asOf),to:asOf},-(stockVal||0)).profit);
+  return{A,Lb,tA,tL,eq,profit,capital:fp3R2(eq-profit),cashTotal:fp3R2(cash.reduce((a,c)=>a+c.amt,0))};
+}
+function fp3BSStockEdited(){const el=fp3E('bs-stock');if(fp3AutoStock()===null)try{localStorage.setItem('fp3_bs_stock',el.value)}catch(e){}fp3BSRender()}
+function fp3BSInit(){
+  if(!fp3E('bs-date').value)fp3E('bs-date').value=fxToday();
+  const auto=fp3AutoStock(),h=fp3E('bs-stock-hint'),el=fp3E('bs-stock');
+  if(auto!==null){el.value=auto;h.textContent='Closing stock is calculated from stock quantity × latest rate. You can overtype it. Stock is always valued as of today, whatever date you choose.'}
+  else{let m='';try{m=localStorage.getItem('fp3_bs_stock')||''}catch(e){}el.value=m;h.textContent='Stock quantity management is off, so enter your closing stock value by hand. It is kept on this device.'}
+  fp3BSRender();
+}
+function fp3BSTable(title,rows,total,extra=''){
+  const r=rows.map(x=>`<tr><td class="${x.sub?'fp3-sub-l':''}">${fp3X(x.l)}</td><td class="amount">${fmt(x.v)}</td></tr>`).join('');
+  return`<table class="fx-stmt fp3-bs"><tbody><tr class="fx-h"><td colspan="2">${title}</td></tr>${r}${extra}<tr class="fx-tot"><td>Total ${title.toLowerCase()}</td><td class="amount">${fmt(total)}</td></tr></tbody></table>`;
+}
+function fp3BSCtx(){const d=(fp3E('bs-date').value||'').trim()||fxToday();return{d,data:fp3BSData(d,fxN(fp3E('bs-stock').value))}}
+function fp3BSHTML(c){
+  const x=c.data,eqRows=[{l:'Capital, opening balances and adjustments (balancing figure)',v:x.capital},{l:'Net profit, current fiscal year',v:x.profit}];
+  const aRows=x.A.length?x.A:[{l:'No cash, bank or receivable balances yet',v:0}];
+  return`<div class="fp3-bs-grid"><div class="card">${fp3BSTable('Assets',aRows,x.tA)}</div><div class="card">${fp3BSTable('Liabilities',x.Lb,x.tL)}<div style="height:14px"></div>${fp3BSTable('Equity',eqRows,x.eq)}<div style="height:12px"></div><table class="fx-stmt fp3-bs"><tbody><tr class="fx-sub"><td>Liabilities + Equity</td><td class="amount">${fmt(fp3R2(x.tL+x.eq))}</td></tr></tbody></table></div></div>`;
+}
+function fp3BSRender(){
+  if(!fp3E('bs-date'))return;const c=fp3BSCtx(),x=c.data;
+  fp3E('bs-kpis').innerHTML=fp3Kpi('Total assets',x.tA,'as of '+fp3X(c.d))+fp3Kpi('Total liabilities',x.tL,'payables and advances')+fp3Kpi('Equity',x.eq,'assets − liabilities',x.eq<0?'fx-neg':'fx-pos')+fp3Kpi('Net profit · this fiscal year',x.profit,'from Profit & Loss',x.profit<0?'fx-neg':'fx-pos');
+  fp3E('bs-body').innerHTML=fp3BSHTML(c);
+  fp3E('bs-note').textContent='FinPilot does not track opening balances or owner drawings, so the capital line is the balancing figure: assets minus liabilities minus this fiscal year’s profit. Cash and bank balances are the net of customer receipts, supplier payments, expenses and contra entries by account name.';
+}
+function fp3BSPrint(){const c=fp3BSCtx();printDocument(buildReportHTML('Balance Sheet — as of '+c.d,fp3BSHTML(c).replace(/<div style="height:\d+px"><\/div>/g,'<br>'),(DB.settings().pan?fpRegLabel()+' No.: '+DB.settings().pan:'')),'Balance-Sheet-'+c.d)}
+function fp3BSExcel(){
+  if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');const c=fp3BSCtx(),x=c.data;
+  const rows=[['ASSETS',''],...x.A.map(a=>[(a.sub?'   ':'')+a.l,a.v]),['Total assets',x.tA],['',''],['LIABILITIES',''],...x.Lb.map(a=>[a.l,a.v]),['Total liabilities',x.tL],['',''],['EQUITY',''],['Capital, opening balances and adjustments (balancing figure)',x.capital],['Net profit, current fiscal year',x.profit],['Total equity',x.eq],['',''],['Liabilities + Equity',fp3R2(x.tL+x.eq)]];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,makeCompanyWorksheet('Balance Sheet — as of '+c.d,['Particulars','Amount (Rs.)'],rows,{cols:[{wch:58},{wch:18}]}),'Balance Sheet');XLSX.writeFile(wb,`Balance-Sheet-${c.d}.xlsx`);
+}
+
+/* ---------- 3/4. Settings tabs ---------- */
+function fp3SetTab(id){
+  if(id==='vat'&&!fp3IsVat())id='business';
+  if(!document.querySelector(`.fp3-panel[data-t="${id}"]`))id='business';
+  document.querySelectorAll('.fp3-tab').forEach(b=>{const on=b.dataset.t===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.fp3-panel').forEach(p=>{p.hidden=p.dataset.t!==id});
+  try{localStorage.setItem('fp3_settab',id)}catch(e){}
+  if(id==='appearance')fp3E('fp3-appearance').innerHTML=fp3ThemeHTML();
+}
+function fp3ThemeHTML(){
+  const g=k=>localStorage.getItem(k),cur=g('fp_palette')||'teal',mode=g('fp_mode')||(document.body.dataset.theme==='dark'?'dark':'light'),dk=document.body.dataset.theme==='dark',den=g('fx_density')||'comfortable',rad=g('fx_radius')||'soft';
+  const seg=(l,items,c,fn)=>`<div class="fx-row"><span>${l}</span><div class="fx-seg">${items.map(([v,t])=>`<button type="button" class="${v===c?'on':''}" onclick="${fn}('${v}')">${t}</button>`).join('')}</div></div>`;
+  return seg('Mode',[['light','☀ Light'],['dark','🌙 Dark'],['auto','Auto']],mode,'fxModeUI')+seg('Density',[['comfortable','Comfortable'],['compact','Compact']],den,"fxSet.bind(null,'fx_density')")+seg('Corners',[['sharp','Sharp'],['soft','Soft'],['round','Round']],rad,"fxSet.bind(null,'fx_radius')")
+    +`<div class="fx-row"><span>Colour theme</span></div><div class="fx-theme-grid">${FX_T.map(t=>`<button type="button" class="fx-theme ${t.id===cur?'on':''}" onclick="fxSet('fp_palette','${t.id}')"><span class="fx-sw" style="background:${dk?t.dbg:t.bg}"><i style="background:${t.side}"></i><b style="background:${dk?t.dacc:t.a}"></b><em style="background:${dk?t.dacc:t.a}"></em></span><span>${t.name}</span></button>`).join('')}</div>`;
+}
+function fxThemeUI(){
+  if(document.getElementById('sec-settings')?.classList.contains('active')&&fp3E('fp3-appearance')){fp3E('fp3-appearance').innerHTML=fp3ThemeHTML();return}
+  nav('settings',null);fp3SetTab('appearance');
+}
+const fp3LS=loadSettings;
+loadSettings=function(){
+  const out=fp3LS.apply(this,arguments);
+  try{fp3NumFill(fxNumCfg());fp3ApplyBiz();fp3NumPrev();let t='business';try{t=localStorage.getItem('fp3_settab')||'business'}catch(e){}fp3SetTab(t)}catch(e){console.error('FinPilot settings',e)}
+  return out;
+};
+const fp3SS=saveSettings;
+saveSettings=function(){
+  const num=fp3NumRead();if(!fp3NumValid(num))return;
+  const out=fp3SS.apply(this,arguments),s=DB.settings();s.numFmt=num;DB.saveSettings(s);addAudit('Numbering saved',num);
+  if(!editingInvId&&fxE('inv-no'))fxE('inv-no').value=fxNextNum('sales',false);if(fxE('tc-bill-no')&&!fxE('tc-editing-id').value)fxE('tc-bill-no').value=fxNextNo();
+  fp3ApplyBiz();return out;
+};
+
+/* ---------- navigation & command palette ---------- */
+const fp3Nav=nav;
+nav=function(s,e){
+  if(!fp3IsVat()&&FP3_VAT_PAGES.includes(s)){appNotice('VAT features are off for PAN businesses. Change the business type in Settings → Business.','info');s='dashboard';e=null}
+  const o=fp3Nav.call(this,s,e);
+  if(s==='balance-sheet')fp3BSInit();if(s==='sales-book')fp3BookRender('s');if(s==='purchase-book')fp3BookRender('p');
+  return o;
+};
+const fp3Cmds=fxCmds;
+fxCmds=function(){
+  const g=(t,s)=>({t:'Go to '+t,run:()=>nav(s,null)}),l=fp3Cmds.call(this).filter(c=>fp3IsVat()||!/VAT|tax invoice/i.test(c.t));
+  l.push(g('Balance Sheet','balance-sheet'));if(fp3IsVat()){l.push(g('Sales Book','sales-book'),g('Purchase Book','purchase-book'))}
+  l.push({t:'Settings: business type (PAN / VAT)',run:()=>{nav('settings',null);fp3SetTab('business')}});
+  return l;
+};
+
+/* ---------- init ---------- */
+(function(){
+  fxMountPeriod('sb','fp3SBRender');fxMountPeriod('pb','fp3PBRender');
+  try{fp3ApplyBiz()}catch(e){}
+  setTimeout(()=>{try{fp3ApplyBiz()}catch(e){}},400);
+  setTimeout(()=>{try{fp3ApplyBiz()}catch(e){}},2500);
+})();
+
+/* ================= Due Details: fast version =================
+   The old code re-read and re-parsed all invoices, payments and vouchers
+   from storage once PER INVOICE (quadratic). This version reads each list once. */
+let fp3DueAll=false,fp3DueT=null;
+function fp3DueSoon(){clearTimeout(fp3DueT);fp3DueT=setTimeout(()=>{fp3DueAll=false;renderDueDetails()},220)}
+function fp3DueShowAll(){fp3DueAll=true;renderDueDetails()}
+function getFilteredDueRows(){
+  const v=id=>document.getElementById(id)?.value||'';
+  const qParty=v('due-party-search').toLowerCase(),qAddr=v('due-address-search').toLowerCase(),qDate=v('due-date-search').trim(),minDays=parseInt(v('due-days-filter'))||0;
+  const invs=DB.invoices(),pays=DB.payments(),vs=DB.vouchers(),pm={};DB.parties().forEach(p=>pm[p.id]=p);
+  const byP={},pool={};
+  invs.forEach(i=>{(byP[i.partyId]=byP[i.partyId]||[]).push(i)});
+  pays.forEach(p=>{pool[p.partyId]=(pool[p.partyId]||0)+(p.amount||0)+(p.discount||0)});
+  vs.forEach(x=>{if(x.type==='sales-return')pool[x.partyId]=(pool[x.partyId]||0)+(x.total||0)});
+  const today=getTodayBS(),[ty,tm,td]=String(today).split('-').map(Number);
+  const daysOf=d=>{if(!d||d>=today)return 0;const [y,m,dd]=d.split('-').map(Number);return Math.max(0,(ty-y)*365+(tm-m)*30+(td-dd))};
+  const rows=[];
+  Object.keys(byP).forEach(pid=>{
+    const list=byP[pid].slice().sort((a,b)=>(a.dateBS||'').localeCompare(b.dateBS||'')),paidMap={};let left=pool[pid]||0;
+    for(const i of list){const t=i.grandTotal||i.net||0,a=left>0?Math.min(left,t):0;paidMap[i.id]=a;left-=a}
+    list.forEach(inv=>{
+      const party=pm[inv.partyId]||{name:inv.partyName||'',address:''};
+      if(qParty&&!(party.name||'').toLowerCase().includes(qParty))return;
+      if(qAddr&&!(party.address||'').toLowerCase().includes(qAddr))return;
+      if(qDate&&!(inv.dateBS||'').startsWith(qDate))return;
+      const paid=paidMap[inv.id]||0,total=inv.grandTotal||inv.net||0,due=Math.max(0,total-paid);if(due<=0)return;
+      const days=daysOf(inv.dateBS||'');if(minDays>0&&days<minDays)return;
+      rows.push({partyName:party.name,address:party.address||'',invNo:inv.invNo,dateBS:inv.dateBS||'',days,total,paid,due,status:paid<=0?'Unpaid':paid<total?'Partial':'Paid'});
+    });
+  });
+  rows.sort((a,b)=>a.dateBS.localeCompare(b.dateBS));return rows;
+}
+function fp3RenderDueInner(){
+  const daysSel=fp3E('due-days-filter');
+  if(daysSel&&daysSel.options.length<=1){let h='';for(let d=1;d<=100;d++)h+=`<option value="${d}">${d}</option>`;daysSel.insertAdjacentHTML('beforeend',h)}
+  const full=!!fp3E('due-full-view')?.checked,rows=getFilteredDueRows(),tbody=fp3E('due-details-tbody'),thead=fp3E('due-thead'),sumEl=fp3E('due-summary'),total=rows.reduce((s,r)=>s+r.due,0),CAP=500;
+  const more=(n,shown,cols)=>n>shown?`<tr><td colspan="${cols}" style="text-align:center;padding:14px"><button class="btn btn-secondary btn-sm" onclick="fp3DueShowAll()">Showing ${shown} of ${n}. Show all</button></td></tr>`:'';
+  if(full){
+    const by={};rows.forEach(r=>{const k=r.partyName+'||'+r.address;(by[k]=by[k]||{partyName:r.partyName,address:r.address,totalDue:0,n:0});by[k].totalDue+=r.due;by[k].n++});
+    const g=Object.values(by).sort((a,b)=>b.totalDue-a.totalDue),shown=fp3DueAll?g:g.slice(0,CAP);
+    if(sumEl)sumEl.innerHTML=`<span>${g.length} parties with dues</span> &nbsp;|&nbsp; <span style="color:var(--red);font-weight:600">Total Due: Rs. ${fmtI(total)}</span>`;
+    if(thead)thead.innerHTML='<tr><th>Account Name</th><th>Address</th><th>Invoices</th><th class="amount">Total Due</th></tr>';
+    tbody.innerHTML=g.length?shown.map(x=>`<tr><td><strong>${fp3X(x.partyName)}</strong></td><td>${fp3X(x.address)||'—'}</td><td style="color:var(--text2)">${x.n} inv.</td><td class="amount text-red" style="font-size:15px;font-weight:700">Rs. ${fmtI(x.totalDue)}</td></tr>`).join('')+more(g.length,shown.length,4):'<tr><td colspan="4"><div class="empty-state"><div class="icon">✅</div><p>No dues found.</p></div></td></tr>';
+  }else{
+    const shown=fp3DueAll?rows:rows.slice(0,CAP);
+    if(sumEl)sumEl.innerHTML=`<span>${rows.length} invoices with dues</span> &nbsp;|&nbsp; <span style="color:var(--red);font-weight:600">Total Due: Rs. ${fmtI(total)}</span>`;
+    if(thead)thead.innerHTML='<tr><th>Account</th><th>Address</th><th>INV No.</th><th>Date of Sale</th><th>Days Overdue</th><th class="amount">Invoice Total</th><th class="amount">Paid</th><th class="amount">Due</th><th>Status</th></tr>';
+    tbody.innerHTML=rows.length?shown.map(r=>`<tr><td><strong>${fp3X(r.partyName)}</strong></td><td>${fp3X(r.address)||'—'}</td><td class="mono">${fp3X(r.invNo)}</td><td class="mono">${fp3X(r.dateBS)}</td><td><span class="badge ${r.days>60?'badge-red':r.days>30?'badge-orange':'badge-gray'}">${r.days}d</span></td><td class="amount">Rs. ${fmtI(r.total)}</td><td class="amount text-green">Rs. ${fmtI(r.paid)}</td><td class="amount text-red">Rs. ${fmtI(r.due)}</td><td><span class="badge ${r.status==='Partial'?'badge-orange':'badge-red'}">${r.status==='Partial'?'Partial':'Unpaid'}</span></td></tr>`).join('')+more(rows.length,shown.length,9):'<tr><td colspan="9"><div class="empty-state"><div class="icon">✅</div><p>No dues match the current filter.</p></div></td></tr>';
+  }
+}
+renderDueDetails=function(){return typeof fpWithFiscalDisplay==='function'?fpWithFiscalDisplay(fp3RenderDueInner):fp3RenderDueInner()};
+renderDueDetails.__fpFiscalWrapped=true;
+
+/* ================= Sidebar items & keyboard shortcuts ================= */
+const FP3_KEYS=[...Array.from({length:12},(_,i)=>'F'+(i+1)),...Array.from({length:9},(_,i)=>'Alt+'+(i+1))];
+const FP3_KEY_DEFAULT={dashboard:'F1',invoice:'F2',invoices:'F3',purchase:'F4','sales-return':'F5','purchase-return':'F6',stock:'F7',parties:'F8',payments:'F9',contra:'F10','due-details':'F11',statement:'F12'};
+function fp3KeyMap(){const m=DB.settings().keyMap;return m&&typeof m==='object'?m:{...FP3_KEY_DEFAULT}}
+function fp3NavItems(){
+  const out=[];let group='';
+  document.querySelectorAll('#sidebar ul > li').forEach(li=>{
+    if(li.classList.contains('nav-label')){group=li.textContent.trim();return}
+    const a=li.querySelector('a[onclick*="nav("]'),m=a&&/nav\('([^']+)'/.exec(a.getAttribute('onclick'));if(!m)return;
+    const c=a.cloneNode(true);c.querySelectorAll('.icon,span[style*="margin-left:auto"]').forEach(x=>x.remove());
+    out.push({sec:m[1],label:c.textContent.trim(),group,vat:li.classList.contains('vat-only'),li,a});
+  });
+  return out;
+}
+function fp3ApplyNav(){
+  const s=DB.settings(),hid=new Set(s.navHidden||[]),km=fp3KeyMap();
+  fp3NavItems().forEach(it=>{
+    it.li.classList.toggle('fp3-nav-off',hid.has(it.sec)&&it.sec!=='settings');
+    let sp=it.a.querySelector('span[style*="margin-left:auto"]');const key=km[it.sec]||'';
+    if(key){if(!sp){sp=document.createElement('span');sp.setAttribute('style',"margin-left:auto;font-size:10px;opacity:.45;font-family:'DM Mono',monospace");it.a.appendChild(sp)}sp.textContent=key}else if(sp)sp.remove();
+  });
+  let lab=null,any=false;const flush=()=>{if(lab)lab.classList.toggle('fp3-nav-off',!any)};
+  document.querySelectorAll('#sidebar ul > li').forEach(li=>{
+    if(li.classList.contains('nav-label')){flush();lab=li;any=false;return}
+    if(getComputedStyle(li).display!=='none')any=true;
+  });flush();
+}
+function fp3RenderNavSettings(){
+  const box=fp3E('fp3-nav-list'),kb=fp3E('fp3-key-list');if(!box||!kb)return;
+  const s=DB.settings(),hid=new Set(s.navHidden||[]),km=fp3KeyMap(),items=fp3NavItems(),groups={};
+  items.forEach(i=>(groups[i.group]=groups[i.group]||[]).push(i));
+  box.innerHTML=Object.entries(groups).map(([g,l])=>`<div class="fp3-navgrp"><div class="fp3-hint" style="margin:8px 0 4px;font-weight:600">${fp3X(g.charAt(0)+g.slice(1).toLowerCase())}</div>${l.map(i=>`<label class="setting-check${i.vat?' vat-only':''}" style="display:flex"><input type="checkbox" data-sec="${i.sec}" ${hid.has(i.sec)&&i.sec!=='settings'?'':'checked'} ${i.sec==='settings'?'disabled':''}> ${fp3X(i.label)}${i.sec==='settings'?' <span class="fp3-hint">(always shown)</span>':''}</label>`).join('')}</div>`).join('');
+  const opts=sel=>'<option value="">None</option>'+FP3_KEYS.map(k=>`<option value="${k}" ${k===sel?'selected':''}>${k}</option>`).join('');
+  kb.innerHTML=`<table class="fp3-keytbl"><tbody>${items.map(i=>`<tr class="${i.vat?'vat-only':''}"><td>${fp3X(i.label)}</td><td><select data-sec="${i.sec}" onchange="fp3KeyChanged(this)">${opts(km[i.sec]||'')}</select></td></tr>`).join('')}</tbody></table>`;
+}
+function fp3KeyChanged(sel){
+  if(!sel.value)return;
+  document.querySelectorAll('#fp3-key-list select').forEach(o=>{if(o!==sel&&o.value===sel.value)o.value=''});
+}
+function fp3KeysReset(){document.querySelectorAll('#fp3-key-list select').forEach(o=>{o.value=FP3_KEY_DEFAULT[o.dataset.sec]||''})}
+function fp3KeysClear(){document.querySelectorAll('#fp3-key-list select').forEach(o=>{o.value=''})}
+function fp3NavShowAll(){document.querySelectorAll('#fp3-nav-list input[type=checkbox]').forEach(c=>c.checked=true)}
+function fp3ReadNavSettings(s){
+  const cbs=document.querySelectorAll('#fp3-nav-list input[type=checkbox]'),sels=document.querySelectorAll('#fp3-key-list select');
+  if(cbs.length)s.navHidden=[...cbs].filter(c=>!c.checked).map(c=>c.dataset.sec);
+  if(sels.length){const m={};sels.forEach(o=>{if(o.value)m[o.dataset.sec]=o.value});s.keyMap=m}
+}
+window.addEventListener('keydown',function(e){
+  let k=null;
+  if(/^F([1-9]|1[0-2])$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){k=e.key;e.stopImmediatePropagation()}
+  else if(e.altKey&&!e.ctrlKey&&!e.metaKey&&/^Digit[1-9]$/.test(e.code))k='Alt+'+e.code.slice(5);
+  if(!k||typeof currentCloudUser==='undefined'||!currentCloudUser)return;
+  const el=document.activeElement,tag=el?.tagName||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||el?.isContentEditable)return;
+  const km=fp3KeyMap(),sec=Object.keys(km).find(x=>km[x]===k);if(!sec||!fp3E('sec-'+sec))return;
+  e.preventDefault();nav(sec,document.querySelector(`nav a[onclick*="'${sec}'"]`));
+},true);
+const fp3LS2=loadSettings;
+loadSettings=function(){const o=fp3LS2.apply(this,arguments);try{fp3RenderNavSettings()}catch(e){console.error(e)}return o};
+const fp3SS2=saveSettings;
+saveSettings=function(){
+  const before=JSON.stringify(DB.settings().numFmt||null),out=fp3SS2.apply(this,arguments);
+  const s=DB.settings();fp3ReadNavSettings(s);DB.saveSettings(s);fp3ApplyNav();void before;return out;
+};
+setTimeout(()=>{try{fp3ApplyNav()}catch(e){}},300);setTimeout(()=>{try{fp3ApplyNav()}catch(e){}},2600);
 </script>
 </body>
 </html>

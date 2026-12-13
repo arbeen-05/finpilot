@@ -1453,6 +1453,17 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
       <button type="button" class="btn btn-secondary btn-sm" onclick="fp3NumReset()">Reset to defaults</button>
     </div>
     <div class="setting-section">
+      <h3>🧾 Payment receipt numbering</h3>
+      <label class="setting-check"><input type="checkbox" id="set-rcpt-auto" onchange="fp3RcptPrev()"> Fill the receipt number automatically</label>
+      <div class="fp3-hint" style="margin:8px 0 12px">The next number is filled in on the Payments page and stays editable. After the last number in the range, numbering starts again from 1.</div>
+      <div class="fp3-grid3">
+        <div class="form-group"><label>Range (last number)</label><input type="number" id="set-rcpt-range" min="1" step="1" oninput="fp3RcptPrev()"></div>
+        <div class="form-group"><label>Prefix (optional)</label><input type="text" id="set-rcpt-prefix" oninput="fp3RcptPrev()"></div>
+        <div class="form-group"><label>Number digits</label><input type="number" id="set-rcpt-pad" min="1" max="8" oninput="fp3RcptPrev()"></div>
+      </div>
+      <div class="fp3-numprev" id="fp3-rcpt-prev"></div>
+    </div>
+    <div class="setting-section">
       <h3>📅 Default invoice date</h3>
       <div class="form-group">
         <label>Today's Date (BS) — used as default for new invoices</label>
@@ -6861,6 +6872,40 @@ saveSettings=function(){
   const s=DB.settings();fp3ReadNavSettings(s);DB.saveSettings(s);fp3ApplyNav();void before;return out;
 };
 setTimeout(()=>{try{fp3ApplyNav()}catch(e){}},300);setTimeout(()=>{try{fp3ApplyNav()}catch(e){}},2600);
+
+/* ================= Payment receipt numbering (auto-fill, range, wrap-around) ================= */
+const FP3_RCPT_DEF={auto:true,range:100,prefix:'',pad:1};
+function fp3RcptCfg(){const c={...FP3_RCPT_DEF,...(DB.settings().rcptFmt||{})};c.range=Math.max(1,Math.floor(Number(c.range))||100);c.pad=Math.min(8,Math.max(1,Math.floor(Number(c.pad))||1));c.prefix=String(c.prefix||'');return c}
+function fp3NextReceipt(c=fp3RcptCfg()){
+  if(!c.auto)return '';
+  const re=new RegExp('^'+c.prefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)$');
+  const pays=DB.payments().slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));let last=0;
+  for(const p of pays){const m=re.exec(String(p.receipt||'').trim());if(m){last=+m[1];break}}
+  let n=last+1;if(n>c.range||n<1)n=1;
+  return c.prefix+String(n).padStart(c.pad,'0');
+}
+function fp3RcptFill(force){
+  const el=fp3E('pay-receipt');if(!el||fp3E('pay-editing-id')?.value)return;
+  el.placeholder=fp3RcptCfg().auto?'Auto-filled, you can edit it':'Receipt or reference number';
+  if(force||!el.value)el.value=fp3NextReceipt();
+}
+function fp3RcptRead(){return{auto:!!fp3E('set-rcpt-auto')?.checked,range:Math.floor(Number(fp3E('set-rcpt-range')?.value))||0,prefix:(fp3E('set-rcpt-prefix')?.value||'').trim(),pad:Math.floor(Number(fp3E('set-rcpt-pad')?.value))||1}}
+function fp3RcptFillSettings(){const c=fp3RcptCfg();if(!fp3E('set-rcpt-auto'))return;fp3E('set-rcpt-auto').checked=c.auto;fp3E('set-rcpt-range').value=c.range;fp3E('set-rcpt-prefix').value=c.prefix;fp3E('set-rcpt-pad').value=c.pad;fp3RcptPrev()}
+function fp3RcptPrev(){
+  const b=fp3E('fp3-rcpt-prev');if(!b)return;const c=fp3RcptRead();
+  if(!c.auto){b.innerHTML='<span class="fp3-hint">Auto numbering is off. Receipt numbers are typed by hand.</span>';return}
+  if(c.range<1){b.innerHTML='<span class="fp3-hint">Enter a range of 1 or more.</span>';return}
+  const cfg={...c,range:c.range};b.innerHTML=`<span class="fp3-chip"><i>Next receipt</i>${fp3X(fp3NextReceipt(cfg))}</span><span class="fp3-chip"><i>Runs</i>${fp3X(c.prefix+String(1).padStart(c.pad,'0'))} to ${fp3X(c.prefix+String(c.range).padStart(c.pad,'0'))}, then starts again</span>`;
+}
+const fp3CEP=cancelEditPayment;cancelEditPayment=function(){const o=fp3CEP.apply(this,arguments);try{fp3RcptFill(true)}catch(e){}return o};
+const fp3Nav2=nav;nav=function(s,e){const o=fp3Nav2.call(this,s,e);if(s==='payments')try{fp3RcptFill(false)}catch(x){}return o};
+const fp3LS3=loadSettings;loadSettings=function(){const o=fp3LS3.apply(this,arguments);try{fp3RcptFillSettings()}catch(e){}return o};
+const fp3SS3=saveSettings;
+saveSettings=function(){
+  const c=fp3RcptRead();if(c.auto&&c.range<1){fp3SetTab('invoicing');appAlert('Receipt range must be 1 or more.');return}
+  const out=fp3SS3.apply(this,arguments),s=DB.settings();if(fp3E('set-rcpt-auto')){s.rcptFmt={...c,range:Math.max(1,c.range||100)};DB.saveSettings(s)}
+  try{fp3RcptFill(true)}catch(e){}return out;
+};
 </script>
 </body>
 </html>

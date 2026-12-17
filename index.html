@@ -617,6 +617,14 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
 @media(max-width:720px){.fp-admin-premium{padding:10px}.fp-admin-layout{grid-template-columns:1fr}.fp-admin-sidebar{min-height:0;display:flex;flex-direction:row;overflow:auto;gap:4px;padding:7px}.fp-admin-side-label,.fp-admin-side-foot{display:none}.fp-admin-side-item{white-space:nowrap;flex-shrink:0;padding:9px}.fp-admin-heading{align-items:flex-start;flex-direction:column}.fp-admin-toolbar{flex-direction:column}.fp-admin-toolbar select{max-width:none}.fp-admin-qr-grid{grid-template-columns:1fr}.fp-admin-health{grid-template-columns:repeat(2,1fr)}}
 </style>
 
+
+<style id="finpilot-login-performance-fix">
+#auth-screen{animation:none!important;contain:layout paint;}
+#auth-screen:before,#auth-screen:after,.auth-orb,.auth-particle,.auth-wave{animation:none!important;filter:none!important;will-change:auto!important;}
+.auth-orb{opacity:.18!important;mix-blend-mode:normal!important;}
+.auth-shell,.auth-panel,.auth-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+@media(prefers-reduced-motion:reduce){#auth-screen *,#auth-screen *:before,#auth-screen *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body data-theme="light">
 <div id="auth-screen">
@@ -687,7 +695,7 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
           <div class="auth-eyebrow">Restricted access</div>
           <h2>Admin control center.</h2>
           <p class="auth-subtitle">Sign in with the authorized FinPilot administrator account.</p>
-          <div class="auth-field"><label for="fp-admin-email">Admin email</label><input id="fp-admin-email" type="email" value="niroularbin@gmail.com" readonly></div>
+          <div class="auth-field"><label for="fp-admin-email">Admin email</label><input id="fp-admin-email" type="email" value="" autocomplete="username" placeholder="Enter administrator email"></div>
           <div class="auth-field"><label for="fp-admin-password">Admin password</label><input id="fp-admin-password" type="password" autocomplete="current-password" placeholder="Enter admin password"></div>
           <div class="auth-inline-actions"><button class="auth-link-btn" type="button" onclick="fpAdminForgotPassword()">Forgot admin password?</button></div>
           <div class="auth-actions"><button class="btn btn-primary" type="button" onclick="fpAdminSignIn()">Open admin panel</button></div>
@@ -2424,7 +2432,8 @@ async function bootCloudAuth(){
   });
   const {data:{session}}=await sbClient.auth.getSession();currentCloudSession=session||null;
   if(passwordRecoveryMode){showPasswordRecovery();return;}
-  if(session?.user)await openFinPilotForUser(session.user);
+  // Anonymous sessions must be opened by an explicit click, not silently on first visit.
+  if(session?.user&&!session.user.is_anonymous)await openFinPilotForUser(session.user);
 }
 
 
@@ -3056,7 +3065,7 @@ function renderInvoicesTable(){
       <td>
         <div class="flex-gap">
           <button class="btn btn-secondary btn-sm" onclick="editInvoice('${inv.id}')">✏️</button>
-          <button class="btn btn-secondary btn-sm" onclick="printInvoice('${inv.id}')">🖨</button>
+          <button class="btn btn-secondary btn-sm" onclick="downloadInvoicePDF('${inv.id}',event)">⬇ PDF</button>
           <button class="btn btn-blue btn-sm" onclick="saveInvoiceAsImageById('${inv.id}')">🖼</button>
           <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${inv.id}')">🧾</button>
           <button class="btn btn-danger btn-sm" onclick="deleteInvoice('${inv.id}')">🗑</button>
@@ -4500,6 +4509,25 @@ function printInvoice(id){
   const area=document.getElementById('print-area');
   area.innerHTML=buildInvoiceHTMLByTemplate(inv);area.style.display='block';
   printDocument(area.innerHTML,exportFileBase(inv.partyName,inv.invNo));
+}
+
+let fpHtml2PdfLoader=null;
+async function downloadInvoicePDF(id,ev){
+  const inv=DB.invoices().find(i=>i.id===id);if(!inv)return;
+  const button=ev?.currentTarget;if(button){button.disabled=true;button.textContent='Preparing…';}
+  let holder=null;
+  try{
+    if(!window.html2pdf){
+      if(!fpHtml2PdfLoader)fpHtml2PdfLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.'));document.head.appendChild(script);});
+      await fpHtml2PdfLoader;
+    }
+    holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:190mm;background:#fff;color:#111;z-index:-1;';
+    holder.innerHTML=buildInvoiceHTMLByTemplate(inv);document.body.appendChild(holder);
+    await Promise.all([...holder.querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+    const filename=exportFileBase(inv.partyName,inv.invNo)+'.pdf';
+    await window.html2pdf().set({margin:8,filename,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(holder).save();
+  }catch(e){appNotice(e.message||'Could not download invoice PDF.','error',6000);}
+  finally{holder?.remove();if(button){button.disabled=false;button.textContent='⬇ PDF';}}
 }
 
 function printCurrentInvoice(){
@@ -6982,9 +7010,13 @@ async function fpOpenUserWorkspace(user){
 openFinPilotForUser=fpOpenUserWorkspace;
 async function finpilotGuestSignIn(){
   if(!sbClient)return authMessage('Cloud connection is not configured yet.','error');
-  setAuthBusy(true);authMessage('Creating a secure guest workspace…');
-  try{const {error}=await sbClient.auth.signInAnonymously();if(error)throw error;authMessage('Guest workspace created.','ok');}
-  catch(e){authMessage(e.message||'Guest sign-in failed. Enable anonymous sign-ins in Supabase Authentication settings.','error');}
+  setAuthBusy(true);authMessage('Opening guest workspace…');
+  try{
+    if(currentCloudSession?.user?.is_anonymous){await openFinPilotForUser(currentCloudSession.user);return;}
+    const {data,error}=await sbClient.auth.signInAnonymously();if(error)throw error;
+    currentCloudSession=data.session||currentCloudSession;currentCloudUser=data.user||data.session?.user||null;
+    authMessage('Guest workspace created.','ok');
+  }catch(e){authMessage(e.message||'Guest sign-in failed. Enable anonymous sign-ins in Supabase Authentication settings.','error');}
   finally{setAuthBusy(false);}
 }
 function fpShowAdminSignin(){

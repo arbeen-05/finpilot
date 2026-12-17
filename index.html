@@ -640,6 +640,18 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
 .auth-orb{opacity:.18!important;mix-blend-mode:normal!important;}
 .auth-shell,.auth-panel,.auth-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 @media(prefers-reduced-motion:reduce){#auth-screen *,#auth-screen *:before,#auth-screen *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Final login positioning: compact centered popup, never clipped at the top. */
+@media screen and (min-width:521px){
+  #auth-screen{position:fixed!important;inset:0!important;min-height:100dvh!important;height:100dvh!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important}
+  #auth-screen .auth-shell{width:min(460px,100%)!important;max-width:460px!important;min-height:0!important;height:auto!important;margin:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;border-radius:26px!important;overflow:hidden!important;transform:none!important;flex:0 0 auto!important}
+  #auth-screen .auth-showcase{display:none!important}
+  #auth-screen .auth-panel{min-height:0!important;height:auto!important;padding:38px 36px!important;box-sizing:border-box!important;border:0!important;overflow:visible!important}
+  #auth-screen .auth-card{width:100%!important;max-width:100%!important}
+}
+@media screen and (min-width:521px) and (max-height:720px){
+  #auth-screen{align-items:flex-start!important;padding-top:18px!important;padding-bottom:18px!important}
+  #auth-screen .auth-panel{padding-top:26px!important;padding-bottom:26px!important}
+}
 </style>
 </head>
 <body data-theme="light">
@@ -776,7 +788,7 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
 <!-- SALARY SLIPS -->
 <div id="sec-salary-slips" class="section">
  <div class="page-header"><div><h2>Salary Slips</h2><p>Create professional salary slips and export payee/amount records to Excel.</p></div><div class="flex-gap"><button class="btn btn-green no-print" onclick="fpSalaryExport()">Export Excel</button><button class="btn btn-print" onclick="fpSalaryPrint()">Print</button></div></div>
- <div class="card"><div class="form-row form-row-3"><div class="form-group"><label>Payee / Employee</label><input id="fps-payee" placeholder="Employee name"></div><div class="form-group"><label>Amount (NPR)</label><input id="fps-amount" type="number" min="0" step="0.01" placeholder="0.00"></div><div class="form-group"><label>Salary month</label><input id="fps-month" type="month"></div></div><div class="form-row form-row-3"><div class="form-group"><label>Designation</label><input id="fps-role" placeholder="Designation"></div><div class="form-group"><label>Company / Branch</label><input id="fps-company" placeholder="Company name"></div><div class="form-group"><label>Remarks</label><input id="fps-remarks" placeholder="Optional"></div></div><button class="btn btn-primary" onclick="fpSalaryAdd()">＋ Add salary slip</button></div>
+ <div class="card"><div class="form-row form-row-3"><div class="form-group"><label>Payee / Employee</label><input id="fps-payee" placeholder="Employee name"></div><div class="form-group"><label>Amount (NPR)</label><input id="fps-amount" type="number" min="0" step="0.01" placeholder="0.00"></div><div class="form-group"><label>Salary month (BS)</label><input id="fps-month" type="text" placeholder="Mangsir 2083 BS" autocomplete="off"></div></div><div class="form-row form-row-3"><div class="form-group"><label>Designation</label><input id="fps-role" placeholder="Designation"></div><div class="form-group"><label>Company / Branch</label><input id="fps-company" placeholder="Company name"></div><div class="form-group"><label>Remarks</label><input id="fps-remarks" placeholder="Optional"></div></div><button class="btn btn-primary" onclick="fpSalaryAdd()">＋ Add salary slip</button></div>
  <div class="card" id="fps-slip-list"></div>
 </div>
 
@@ -3094,7 +3106,7 @@ function renderInvoicesTable(){
       <td>
         <div class="flex-gap">
           <button class="btn btn-secondary btn-sm" onclick="editInvoice('${inv.id}')">✏️</button>
-          <button class="btn btn-secondary btn-sm" onclick="downloadInvoicePDF('${inv.id}',event)">Download PDF</button>
+          <button class="btn btn-secondary btn-sm btn-icon" title="Download invoice PDF" aria-label="Download invoice PDF" onclick="downloadInvoicePDF('${inv.id}',event)">⬇</button>
           <button class="btn btn-blue btn-sm" onclick="saveInvoiceAsImageById('${inv.id}')">🖼</button>
           <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${inv.id}')">🧾</button>
           <button class="btn btn-danger btn-sm" onclick="deleteInvoice('${inv.id}')">🗑</button>
@@ -4543,22 +4555,35 @@ function printInvoice(id){
 let fpHtml2PdfLoader=null;
 async function downloadInvoicePDF(id,ev){
   const inv=DB.invoices().find(i=>i.id===id);if(!inv)return;
-  const button=ev?.currentTarget;if(button){button.disabled=true;button.textContent='Preparing…';}
+  const button=ev?.currentTarget;if(button){button.disabled=true;button.dataset.oldTitle=button.title;button.title='Preparing PDF…';}
   let holder=null;
   try{
     if(!window.html2pdf){
-      if(!fpHtml2PdfLoader)fpHtml2PdfLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.'));document.head.appendChild(script);});
+      if(!fpHtml2PdfLoader)fpHtml2PdfLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';script.onload=()=>window.html2pdf?resolve():reject(new Error('PDF engine did not initialize.'));script.onerror=()=>reject(new Error('PDF engine could not be loaded. Check your internet connection.'));document.head.appendChild(script);});
       await fpHtml2PdfLoader;
     }
-    holder=document.createElement('div');holder.style.cssText='position:fixed;left:-10000px;top:0;width:190mm;background:#fff;color:#111;z-index:-1;';
-    holder.innerHTML=buildInvoiceHTMLByTemplate(inv);document.body.appendChild(holder);
+    holder=document.createElement('div');
+    // Keep the source inside the viewport. html2canvas can capture a zero-sized or
+    // far-offscreen fixed element as a completely blank page in Chromium.
+    holder.style.cssText='position:fixed;left:0;top:0;width:794px;max-width:794px;min-height:100px;padding:0;margin:0;background:#fff;color:#111;opacity:1;z-index:2147483000;pointer-events:none;';
+    holder.innerHTML=buildInvoiceHTMLByTemplate(inv);
+    document.body.appendChild(holder);
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(document.fonts?.ready)await document.fonts.ready;
     await Promise.all([...holder.querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
+    const pages=[...holder.querySelectorAll('.print-page,.print-invoice,.receipt-page')];
+    if(!holder.textContent.trim()||holder.getBoundingClientRect().height<40)throw new Error('Invoice content could not be prepared for PDF.');
     const filename=exportFileBase(inv.partyName,inv.invNo)+'.pdf';
-    await window.html2pdf().set({margin:8,filename,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(holder).save();
+    await window.html2pdf().set({
+      margin:[8,8,8,8],filename,
+      image:{type:'jpeg',quality:.98},
+      html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0,windowWidth:794},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+      pagebreak:{mode:['css','legacy']}
+    }).from(holder).save();
   }catch(e){appNotice(e.message||'Could not download invoice PDF.','error',6000);}
-  finally{holder?.remove();if(button){button.disabled=false;button.textContent='Download PDF';}}
+  finally{holder?.remove();if(button){button.disabled=false;button.title=button.dataset.oldTitle||'Download invoice PDF';delete button.dataset.oldTitle;}}
 }
-
 function printCurrentInvoice(){
   const partyName=document.getElementById('inv-party-input').value.trim();
   const invNo=document.getElementById('inv-no').value;const dateBS=document.getElementById('inv-date-bs').value;const note=document.getElementById('inv-note').value;
@@ -7158,8 +7183,10 @@ function fpContactOpen(){let el=document.getElementById('fp-contact-modal');if(!
 async function fpContactSend(){const name=document.getElementById('fpc-name').value.trim(),phone=document.getElementById('fpc-phone').value.trim(),email=document.getElementById('fpc-email').value.trim(),message=document.getElementById('fpc-message').value.trim(),file=document.getElementById('fpc-file').files[0],feedback=document.getElementById('fpc-feedback');if(!name||!phone||!email||!message){feedback.textContent='Complete all required fields.';return;}if(file&&file.size>5*1024*1024){feedback.textContent='Attachment must be 5 MB or smaller.';return;}let attachment_base64='';if(file){attachment_base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});}const btn=document.getElementById('fpc-send');btn.disabled=true;btn.textContent='Sending…';try{await fpInvoke('subscription-api',{action:'submit_contact',name,phone,email,message,attachment_base64,attachment_name:file?.name||'',attachment_mime:file?.type||''});feedback.textContent='Your message has been sent.';setTimeout(()=>document.getElementById('fp-contact-modal')?.remove(),1200);}catch(e){feedback.textContent=e.message||'Could not send message.';btn.disabled=false;btn.textContent='Send message';}}
 
 // Salary slips: records are stored in the same per-user cloud workspace.
-function fpSalaryRender(){const host=document.getElementById('fps-slip-list');if(!host)return;const rows=DB.salarySlips().slice().reverse();host.innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Payee</th><th>Month</th><th>Designation</th><th class="amount">Amount (NPR)</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${escH(r.payee)}</b></td><td>${escH(r.month||'')}</td><td>${escH(r.role||'')}</td><td class="amount">${fmt(r.amount)}</td><td><button class="btn btn-secondary btn-sm" onclick="fpSalaryPrintOne('${r.id}')">Print</button> <button class="btn btn-danger btn-sm" onclick="fpSalaryDelete('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty-state">No salary slips added yet.</div>';}
-function fpSalaryAdd(){const payee=document.getElementById('fps-payee').value.trim(),amount=Number(document.getElementById('fps-amount').value),month=document.getElementById('fps-month').value,role=document.getElementById('fps-role').value.trim(),company=document.getElementById('fps-company').value.trim()||DB.settings().company||'FinPilot',remarks=document.getElementById('fps-remarks').value.trim();if(!payee||!Number.isFinite(amount)||amount<=0)return appAlert('Enter a payee and a valid amount.');const rows=DB.salarySlips();rows.push({id:crypto.randomUUID(),payee,amount,month,role,company,remarks,createdAt:new Date().toISOString()});DB.saveSalarySlips(rows);['fps-payee','fps-amount','fps-role','fps-remarks'].forEach(id=>document.getElementById(id).value='');fpSalaryRender();}
+function fpSalaryMonthFromDashboard(){const d=String(DB.settings().todayBS||getTodayBS()||'').split('-');if(d.length!==3)return '';const y=Number(d[0]),m=Number(d[1]);return y&&m?`${BS_MONTHS[m-1]||m} ${y} BS`:'';}
+function fpSalaryInitDate(){const el=document.getElementById('fps-month');if(el&&!el.value)el.value=fpSalaryMonthFromDashboard();}
+function fpSalaryRender(){const host=document.getElementById('fps-slip-list');if(!host)return;fpSalaryInitDate();const rows=DB.salarySlips().slice().reverse();host.innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Payee</th><th>Month</th><th>Designation</th><th class="amount">Amount (NPR)</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${escH(r.payee)}</b></td><td>${escH(r.month||'')}</td><td>${escH(r.role||'')}</td><td class="amount">${fmt(r.amount)}</td><td><button class="btn btn-secondary btn-sm" onclick="fpSalaryPrintOne('${r.id}')">Print</button> <button class="btn btn-danger btn-sm" onclick="fpSalaryDelete('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty-state">No salary slips added yet.</div>';}
+function fpSalaryAdd(){const payee=document.getElementById('fps-payee').value.trim(),amount=Number(document.getElementById('fps-amount').value),month=(document.getElementById('fps-month').value.trim()||fpSalaryMonthFromDashboard()),role=document.getElementById('fps-role').value.trim(),company=document.getElementById('fps-company').value.trim()||DB.settings().company||'FinPilot',remarks=document.getElementById('fps-remarks').value.trim();if(!payee||!Number.isFinite(amount)||amount<=0)return appAlert('Enter a payee and a valid amount.');const rows=DB.salarySlips();rows.push({id:crypto.randomUUID(),payee,amount,month,role,company,remarks,createdAt:new Date().toISOString()});DB.saveSalarySlips(rows);['fps-payee','fps-amount','fps-role','fps-remarks'].forEach(id=>document.getElementById(id).value='');fpSalaryRender();}
 function fpSalaryDelete(id){if(!confirm('Delete this salary slip?'))return;DB.saveSalarySlips(DB.salarySlips().filter(x=>x.id!==id));fpSalaryRender();}
 function fpSalaryPrintOne(id){const r=DB.salarySlips().find(x=>x.id===id);if(!r)return;const w=window.open('','_blank');if(!w)return;w.document.write(`<html><head><title>Salary Slip - ${escH(r.payee)}</title><style>body{font:14px Arial;padding:35px;color:#182b3d}.slip{max-width:650px;margin:auto;border:1px solid #cbd5df;padding:28px}.brand{text-align:center;border-bottom:2px solid #183b54;padding-bottom:15px;margin-bottom:20px}h1{font-size:22px;margin:0}.muted{color:#64748b}.row{display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding:13px 2px}.amount{font-size:22px;font-weight:bold}.sign{display:flex;justify-content:space-between;margin-top:65px}</style></head><body><div class="slip"><div class="brand"><h1>${escH(r.company)}</h1><div class="muted">SALARY SLIP</div></div><div class="row"><span>Payee</span><b>${escH(r.payee)}</b></div><div class="row"><span>Month</span><b>${escH(r.month||'')}</b></div><div class="row"><span>Designation</span><b>${escH(r.role||'')}</b></div><div class="row"><span>Remarks</span><span>${escH(r.remarks||'')}</span></div><div class="row"><span>Net salary</span><span class="amount">NPR ${Number(r.amount).toLocaleString('en-IN',{minimumFractionDigits:2})}</span></div><div class="sign"><span>________________<br>Authorized Signature</span><span>________________<br>Employee Signature</span></div></div><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function fpSalaryPrint(){const rows=DB.salarySlips();if(!rows.length)return appAlert('No salary slips to print.');const w=window.open('','_blank');if(!w)return;w.document.write(`<html><head><title>Salary Slips</title><style>body{font:13px Arial;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccd5df;padding:10px;text-align:left}th{background:#edf3f8}.amt{text-align:right}</style></head><body><h2>${escH(DB.settings().company||'FinPilot')} · Salary Register</h2><table><thead><tr><th>Payee</th><th>Month</th><th>Designation</th><th class="amt">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${escH(r.payee)}</td><td>${escH(r.month||'')}</td><td>${escH(r.role||'')}</td><td class="amt">${Number(r.amount).toFixed(2)}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}

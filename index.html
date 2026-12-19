@@ -183,7 +183,10 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:18px 0}
 @page{size:A4 portrait;margin:12.7mm}
 @page receipt{size:A4 portrait;margin:0}
 @media print{body:has(.receipt-print-mode) *{visibility:hidden!important}#print-area.receipt-print-mode,#print-area.receipt-print-mode *{visibility:visible!important}#print-area.receipt-print-mode{display:block!important;position:absolute;left:0;top:0;width:105mm;height:99mm;margin:0;background:transparent!important;page:receipt}}
-body.fp-readonly #app input:not([type=button]),body.fp-readonly #app select,body.fp-readonly #app textarea{pointer-events:none;opacity:.72}body.fp-readonly #app button:not(.btn-print):not(.no-print):not(.fp-readonly-allowed){pointer-events:none;opacity:.5}#fp-readonly-banner button{pointer-events:auto!important;opacity:1!important}
+/* Expired subscriptions use guarded saving, not a frozen interface. Existing records remain viewable and exportable; Settings and renewal remain usable. */
+body.fp-readonly #fp-readonly-banner{position:sticky;top:0;z-index:5000}
+body.fp-readonly #fp-readonly-banner button{pointer-events:auto!important;opacity:1!important}
+body.fp-readonly #app #sec-settings input,body.fp-readonly #app #sec-settings select,body.fp-readonly #app #sec-settings textarea,body.fp-readonly #app #sec-settings button{pointer-events:auto!important;opacity:1!important}
 
 /* FinPilot login refresh: clean, fast, restrained and readable. */
 #auth-screen{background:radial-gradient(circle at 12% 12%,#173c58 0,transparent 35%),linear-gradient(135deg,#071827,#0c2638 55%,#102f42)!important;padding:24px!important}
@@ -2110,6 +2113,7 @@ function markCloudSynced(k,stamp,serverTime){
   localStorage.setItem(syncedKey(k),String(serverTime||Date.now()));
 }
 async function writeCloudValue(k,v,stamp=Date.now(),attempt=0){
+  if(window.fpReadOnlyMode&&k!=='settings')return false;
   if(!sbClient||!currentCloudUser)return false;
   const snapshot=cloudClone(v);
   activeCloudWrites++;
@@ -2146,9 +2150,20 @@ function queueCloudSave(k,v,stamp=Date.now()){
   cloudSaveChains.set(k,task);
   task.finally(()=>{if(cloudSaveChains.get(k)===task)cloudSaveChains.delete(k);});
 }
+function fpReadOnlyWriteBlocked(key){
+  if(!window.fpReadOnlyMode||key==='settings')return false;
+  if(!window.fpReadOnlyNoticeShown){
+    window.fpReadOnlyNoticeShown=true;
+    const message='Your subscription has expired. Existing records are view-only. Renew your plan to make changes.';
+    if(typeof appAlert==='function')appAlert(message);else console.info(message);
+    setTimeout(()=>{window.fpReadOnlyNoticeShown=false;},1800);
+  }
+  return true;
+}
 const DB={
   get:k=>parseStored(localStorage.getItem(cacheKey(k))),
   set:(k,v)=>{
+    if(fpReadOnlyWriteBlocked(k))return cloudClone(v);
     const snapshot=cloudClone(v);
     localStorage.setItem(cacheKey(k),JSON.stringify(snapshot));
     const stamp=Date.now();
@@ -3068,6 +3083,7 @@ function renderInvAdjustments(){
   calcInvTotals();
 }
 async function saveInvoice(){
+  if(window.fpReadOnlyMode){fpReadOnlyWriteBlocked('saveInvoice');return;}
   const partyName=document.getElementById('inv-party-input').value.trim();
   if(!partyName){appAlert('Please select or enter a party name.');return;}
   let pid=document.getElementById('inv-party-id').value;if(!pid){pid=addPartyQuick(partyName);document.getElementById('inv-party-id').value=pid;}
@@ -3484,6 +3500,7 @@ function loadPartyBalance(){
   document.getElementById('pay-due').textContent='Rs. '+fmtI(Math.max(0,b-pa));
 }
 function savePayment(){
+  if(window.fpReadOnlyMode){fpReadOnlyWriteBlocked('savePayment');return;}
   const pid=document.getElementById('pay-party-id').value;
   const pname=document.getElementById('pay-party-input').value.trim();
   if(!pid||!pname){appAlert('Please select an account.');return;}
@@ -6336,7 +6353,7 @@ function myAiCreateContra(a){const from=String(a.from||a.from_account||'').trim(
 function myAiUpdateStock(a){const st=myAiFindStock(a.selector||{name:a.name});if(!st)throw new Error('Stock item not found.');const rows=DB.stock(),i=rows.findIndex(x=>x.id===st.id),ch=a.changes||a;if(ch.name)rows[i].name=ch.name;if(ch.rate!==undefined)rows[i].rate=Number(ch.rate)||0;if(ch.opening_qty!==undefined)rows[i].openingQty=Number(ch.opening_qty)||0;if(ch.unit!==undefined)rows[i].unit=String(ch.unit||'');rows[i].updatedAt=dashboardActualTodayBS();DB.saveStock(rows);addAudit('Stock edited by MY AI',{item:rows[i].name});return `Stock item ${rows[i].name} update bhayo. Rate: Rs. ${fmt(rows[i].rate||0)}${stockQuantityEnabled()?` · Available: ${fmtQty(getStockQuantityByName(rows[i].name))}${rows[i].unit?' '+rows[i].unit:''}`:''}.`;}
 function myAiUpdateInvoice(a){const inv=myAiFindInvoice(a.selector||{});if(!inv)throw new Error('Invoice not found.');const rows=DB.invoices(),i=rows.findIndex(x=>x.id===inv.id),ch=a.changes||{};if(ch.date_bs)rows[i].dateBS=ch.date_bs;if(ch.note!==undefined)rows[i].note=ch.note;if(ch.party_name){const p=myAiCreateParty({name:ch.party_name,address:ch.address||'',phone:ch.phone||'',panVat:ch.pan_vat||''},'customer');rows[i].partyId=p.id;rows[i].partyName=p.name;}if(ch.items){const items=myAiItems(ch.items);if(!items.length)throw new Error('Updated invoice needs valid items.');const sub=items.reduce((z,x)=>z+x.qty*x.rate,0),disc=items.reduce((z,x)=>z+x.discAmt,0);rows[i].items=items;rows[i].sub=sub;rows[i].disc=disc;rows[i].net=sub-disc;rows[i].grandTotal=Math.round(sub-disc);}DB.saveInvoices(rows);DB.saveJournal(DB.journal().filter(j=>j.refId!==inv.id));addJournalEntry(rows[i].dateBS,rows[i].partyName,`Sales Invoice ${rows[i].invNo}`,'Accounts Receivable','Sales',Number(rows[i].grandTotal??rows[i].net)||0,rows[i].id,false,'invoice');addAudit('Invoice edited by MY AI',{invoice:rows[i].invNo});return `Bill ${rows[i].invNo} update bhayo. Party: ${rows[i].partyName} · Total: Rs. ${fmt(rows[i].grandTotal??rows[i].net??0)}.`;}
 function myAiUpdatePayment(a){const pay=myAiFindPayment(a.selector||{});if(!pay)throw new Error('Payment not found.');const rows=DB.payments(),i=rows.findIndex(x=>x.id===pay.id),ch=a.changes||{};if(ch.amount!==undefined)rows[i].amount=Number(ch.amount)||0;if(ch.discount!==undefined)rows[i].discount=Number(ch.discount)||0;if(ch.method!==undefined)rows[i].method=String(ch.method||'Cash');if(ch.receipt!==undefined)rows[i].receipt=String(ch.receipt||'');if(ch.note!==undefined)rows[i].note=String(ch.note||'');if(ch.date_bs)rows[i].dateBS=ch.date_bs;DB.savePayments(rows);DB.saveJournal(DB.journal().filter(j=>j.refId!==pay.id));addJournalEntry(rows[i].dateBS,rows[i].partyName,`Payment Received (${rows[i].method})${rows[i].receipt?' Ref:'+rows[i].receipt:''}`,rows[i].method,'Accounts Receivable',rows[i].amount,rows[i].id,false,'payment');if(rows[i].discount>0)addJournalEntry(rows[i].dateBS,rows[i].partyName,'Discount Allowed','Discount','Accounts Receivable',rows[i].discount,rows[i].id,false,'payment');updateInvoiceStatusFIFO(rows[i].partyId);addAudit('Payment edited by MY AI',{party:rows[i].partyName,amount:rows[i].amount});return `${rows[i].partyName} ko payment update bhayo: Rs. ${fmt(rows[i].amount)} ${rows[i].method} bata${rows[i].receipt?' · Ref '+rows[i].receipt:''}.`;}
-async function myAiExecuteAction(a){switch(a.type){case'create_invoice':return await myAiCreateInvoice(a);case'view_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');return myAiInvoiceDetails(x);}case'record_payment':return myAiRecordPayment(a);case'create_purchase':return myAiCreateVoucher('purchase',a);case'create_sales_return':return myAiCreateVoucher('sales-return',a);case'create_purchase_return':return myAiCreateVoucher('purchase-return',a);case'record_supplier_payment':return myAiSupplierPayment(a);case'create_contra':return myAiCreateContra(a);case'update_stock':return myAiUpdateStock(a);case'update_invoice':return myAiUpdateInvoice(a);case'update_payment':return myAiUpdatePayment(a);case'delete_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');DB.saveInvoices(DB.invoices().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));addAudit('Invoice deleted by MY AI',{invoice:x.invNo});return `Bill ${x.invNo} delete bhayo.`;}case'delete_payment':{const x=myAiFindPayment(a.selector||{});if(!x)throw new Error('Payment not found.');DB.savePayments(DB.payments().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));updateInvoiceStatusFIFO(x.partyId);addAudit('Payment deleted by MY AI',{party:x.partyName,amount:x.amount});return `${x.partyName} ko payment record delete bhayo (Rs. ${fmt(x.amount)}).`;}case'delete_stock':{const x=myAiFindStock(a.selector||{name:a.name});if(!x)throw new Error('Stock item not found.');DB.saveStock(DB.stock().filter(y=>y.id!==x.id));addAudit('Stock deleted by MY AI',{item:x.name});return `Stock item ${x.name} delete bhayo.`;}case'print_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');setTimeout(()=>printInvoice(x.id),100);return `Bill ${x.invNo} ko print dialog kholiyo.`;}case'navigate':{const sec=String(a.section||'dashboard');if(document.getElementById('sec-'+sec))nav(sec,document.querySelector(`nav a[onclick*="'${sec}'"]`));return `${sec} section kholiyo.`;}default:throw new Error(`Unsupported MY AI action: ${a.type||'unknown'}`);}}
+async function myAiExecuteAction(a){if(window.fpReadOnlyMode&&['create_invoice','record_payment','create_purchase','create_sales_return','record_supplier_payment','create_voucher','create_journal','create_contra'].includes(a.type)){fpReadOnlyWriteBlocked('ai');throw new Error('Your plan has expired. Renew to create or change records.');}switch(a.type){case'create_invoice':return await myAiCreateInvoice(a);case'view_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');return myAiInvoiceDetails(x);}case'record_payment':return myAiRecordPayment(a);case'create_purchase':return myAiCreateVoucher('purchase',a);case'create_sales_return':return myAiCreateVoucher('sales-return',a);case'create_purchase_return':return myAiCreateVoucher('purchase-return',a);case'record_supplier_payment':return myAiSupplierPayment(a);case'create_contra':return myAiCreateContra(a);case'update_stock':return myAiUpdateStock(a);case'update_invoice':return myAiUpdateInvoice(a);case'update_payment':return myAiUpdatePayment(a);case'delete_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');DB.saveInvoices(DB.invoices().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));addAudit('Invoice deleted by MY AI',{invoice:x.invNo});return `Bill ${x.invNo} delete bhayo.`;}case'delete_payment':{const x=myAiFindPayment(a.selector||{});if(!x)throw new Error('Payment not found.');DB.savePayments(DB.payments().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));updateInvoiceStatusFIFO(x.partyId);addAudit('Payment deleted by MY AI',{party:x.partyName,amount:x.amount});return `${x.partyName} ko payment record delete bhayo (Rs. ${fmt(x.amount)}).`;}case'delete_stock':{const x=myAiFindStock(a.selector||{name:a.name});if(!x)throw new Error('Stock item not found.');DB.saveStock(DB.stock().filter(y=>y.id!==x.id));addAudit('Stock deleted by MY AI',{item:x.name});return `Stock item ${x.name} delete bhayo.`;}case'print_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');setTimeout(()=>printInvoice(x.id),100);return `Bill ${x.invNo} ko print dialog kholiyo.`;}case'navigate':{const sec=String(a.section||'dashboard');if(document.getElementById('sec-'+sec))nav(sec,document.querySelector(`nav a[onclick*="'${sec}'"]`));return `${sec} section kholiyo.`;}default:throw new Error(`Unsupported MY AI action: ${a.type||'unknown'}`);}}
 function myAiRomanError(error,actionType=''){
   const raw=String(error?.message||error||'').toLowerCase();
   if(/invoice needs at least one valid item|at least one valid item/.test(raw))return 'Bill banauna kamtima euta valid item chahinchha.';
@@ -7138,9 +7155,17 @@ async function fpOpenUserWorkspace(user){
     if(!fpSubCanEnter(fpSubscription)&&fpSubscription.status!=='expired'){fpShowSubscriptionGate();return;}
   }catch(e){console.error('FinPilot subscription bootstrap failed',e);authMessage('Subscription service is not ready: '+e.message,'error');return;}
   const fpExpired=fpSubscription.status==='expired'||(fpSubscription.status==='trial'&&new Date(fpSubscription.trial_ends_at)<=new Date())||(fpSubscription.status==='active'&&fpSubscription.paid_until&&new Date(fpSubscription.paid_until)<=new Date());
+  window.fpReadOnlyMode=!!fpExpired;
   document.body.classList.toggle('fp-readonly',!!fpExpired);
   document.body.classList.add('fp-authenticated');
-  if(fpExpired){document.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);document.querySelectorAll('button').forEach(btn=>{const a=btn.getAttribute('onclick')||'';if(/print|download|export|saveInvoiceAsImage|openReceiptModal|editInvoice|fpOpenSubscriptionModal|fpSalaryPrint/i.test(a)){btn.classList.add('fp-readonly-allowed');}else btn.disabled=true;});let b=document.getElementById('fp-readonly-banner');if(!b){b=document.createElement('div');b.id='fp-readonly-banner';b.style.cssText='position:sticky;top:0;z-index:5000;background:#fff2d8;color:#704b00;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:13px Arial';document.body.prepend(b);}b.innerHTML=`<span>Your subscription has ended due to which your data is now read only. Please renew to keep using Finpilot.</span><span style="display:flex;gap:8px"><button onclick="fpShowSubscriptionGate()" class="btn btn-primary btn-sm fp-readonly-allowed">Renew</button><button aria-label="Close" onclick="this.closest('#fp-readonly-banner').remove()" class="btn btn-secondary btn-sm">✕</button></span>`;}else document.getElementById('fp-readonly-banner')?.remove();
+  if(fpExpired){
+    let b=document.getElementById('fp-readonly-banner');
+    if(!b){b=document.createElement('div');b.id='fp-readonly-banner';b.style.cssText='position:sticky;top:0;z-index:5000;background:#fff2d8;color:#704b00;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:13px Arial';document.body.prepend(b);}
+    b.innerHTML=`<span><strong>Your FinPilot plan has expired.</strong> You can view, print and export existing records, and edit Settings. Creating or changing financial records is disabled.</span><button onclick="fpShowSubscriptionGate()" class="btn btn-primary btn-sm fp-readonly-allowed">Renew Now</button>`;
+  }else{
+    window.fpReadOnlyNoticeShown=false;
+    document.getElementById('fp-readonly-banner')?.remove();
+  }
   document.getElementById('auth-screen').hidden=true;
   document.getElementById('fp-subscription-gate').hidden=true;
   document.getElementById('app').hidden=false;

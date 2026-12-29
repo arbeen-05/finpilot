@@ -1123,11 +1123,14 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
     <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="pan" checked> PAN/VAT</label>
     <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="phone" checked> Phone</label>
     <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="address" checked> Address</label>
-    <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="balance" checked> Balance</label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="invoices" checked> Total Invoices</label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="billed" checked> Total Billed</label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="received" checked> Total Received</label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" class="account-export-col" data-col="due" checked> Due</label>
   </div>
   <div class="table-wrap">
     <table id="accounts-table">
-      <thead><tr><th data-col="name">Name</th><th data-col="pan">PAN/VAT</th><th data-col="phone">Phone</th><th data-col="address">Address</th><th data-col="balance" class="amount">Ledger Balance</th><th class="no-print">Actions</th></tr></thead>
+      <thead><tr><th data-col="name">Name</th><th data-col="pan">PAN/VAT</th><th data-col="phone">Phone No.</th><th data-col="address">Address</th><th data-col="invoices" class="amount">Total Invoices</th><th data-col="billed" class="amount">Total Billed</th><th data-col="received" class="amount">Total Received</th><th data-col="due" class="amount">Due</th><th class="no-print">Actions</th></tr></thead>
       <tbody id="parties-tbody"></tbody>
     </table>
   </div>
@@ -1139,22 +1142,26 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
     <div><h2>Due Details</h2><p>Outstanding customer balances from the Ledger, with invoice counts and payment summaries.</p></div>
     <div class="flex-gap"><button class="btn btn-secondary no-print" onclick="exportDueDetailsExcel()">📊 Export Excel</button><button class="btn btn-print no-print" onclick="printDueDetails()">🖨 Print</button></div>
   </div>
-  <div class="stats-grid" id="due-details-summary" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px"></div>
+  <div class="stats-grid" id="due-details-summary" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px"></div>
   <div class="search-wrap no-print" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
     <input id="due-details-search" type="text" placeholder="Search account..." oninput="renderDueDetails()" style="max-width:280px">
-    <select id="due-details-sort" onchange="renderDueDetails()" style="max-width:190px"><option value="due-desc">Due: High to low</option><option value="due-asc">Due: Low to high</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option><option value="invoices-desc">Invoices: High to low</option></select>
+    <input id="due-min" type="number" min="0" step="0.01" placeholder="Minimum due" oninput="renderDueDetails()" style="max-width:140px">
+    <input id="due-max" type="number" min="0" step="0.01" placeholder="Maximum due" oninput="renderDueDetails()" style="max-width:140px">
+    <select id="due-details-sort" onchange="renderDueDetails()" style="max-width:210px"><option value="due-desc">Due: High to low</option><option value="due-asc">Due: Low to high</option><option value="days-desc">Due days: High to low</option><option value="days-asc">Due days: Low to high</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option><option value="invoices-desc">Invoices: High to low</option></select>
+    <label style="display:flex;align-items:center;gap:6px"><input id="due-overdue-only" type="checkbox" onchange="renderDueDetails()"> View overdue only</label>
   </div>
   <div class="no-print" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 12px;margin-bottom:12px;border:1px solid var(--border);border-radius:9px;background:var(--surface2)">
     <strong style="font-size:12px">Columns for Print / Excel:</strong>
     <label><input type="checkbox" class="due-export-col" data-col="name" checked> Name</label>
     <label><input type="checkbox" class="due-export-col" data-col="pan" checked> PAN/VAT</label>
     <label><input type="checkbox" class="due-export-col" data-col="phone" checked> Phone</label>
+    <label><input type="checkbox" class="due-export-col" data-col="address" checked> Address</label>
     <label><input type="checkbox" class="due-export-col" data-col="invoices" checked> No. of invoices</label>
     <label><input type="checkbox" class="due-export-col" data-col="billed" checked> Total billed</label>
     <label><input type="checkbox" class="due-export-col" data-col="received" checked> Received</label>
     <label><input type="checkbox" class="due-export-col" data-col="due" checked> Total due</label>
   </div>
-  <div class="table-wrap"><table id="due-details-table"><thead><tr><th data-col="name">Account</th><th data-col="pan">PAN/VAT</th><th data-col="phone">Phone</th><th data-col="invoices" class="amount">Invoices</th><th data-col="billed" class="amount">Total billed</th><th data-col="received" class="amount">Received</th><th data-col="due" class="amount">Total due</th></tr></thead><tbody id="due-details-tbody"></tbody><tfoot id="due-details-foot"></tfoot></table></div>
+  <div class="table-wrap"><table id="due-details-table" style="width:100%;min-width:1100px;table-layout:fixed;border-collapse:collapse"><colgroup><col style="width:18%"><col style="width:10%"><col style="width:12%"><col style="width:18%"><col style="width:8%"><col style="width:12%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th data-col="name">Account</th><th data-col="pan">PAN/VAT</th><th data-col="phone">Phone</th><th data-col="address">Address</th><th data-col="invoices" class="amount">Invoices</th><th data-col="billed" class="amount">Total billed</th><th data-col="received" class="amount">Received</th><th data-col="due" class="amount">Total due</th></tr></thead><tbody id="due-details-tbody"></tbody><tfoot id="due-details-foot"></tfoot></table></div>
 </div>
 
 <!-- PAYMENTS -->
@@ -1528,6 +1535,11 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
         <div class="form-group"><label>Number digits</label><input type="number" id="set-rcpt-pad" min="1" max="8" oninput="fp3RcptPrev()"></div>
       </div>
       <div class="fp3-numprev" id="fp3-rcpt-prev"></div>
+    </div>
+    <div class="setting-section">
+      <h3>⏰ Due Details overdue settings</h3>
+      <div class="form-group"><label>Number of days to consider an invoice overdue</label><input type="number" id="set-overdue-days" min="1" step="1" value="20"></div>
+      <div class="fp3-hint">Default: 20 days. Due Details uses this value for overdue counts and filtering.</div>
     </div>
     <div class="setting-section">
       <h3>📅 Default invoice date</h3>
@@ -3409,10 +3421,11 @@ function amountToWords(n){
   return out.join(' ')+' Rupees Only';
 }
 function fpNextReceiptNumber(excludeId=''){
-  const payments=DB.payments();let max=0;
-  payments.forEach(p=>{if(excludeId&&p.id===excludeId)return;const v=String(p.receipt||'').trim();const m=v.match(/(\d+)\s*$/);if(m)max=Math.max(max,Number(m[1])||0);});
-  let next=max+1,used=new Set(payments.filter(p=>!excludeId||p.id!==excludeId).map(p=>String(p.receipt||'').trim()).filter(Boolean));
-  let candidate='';do{candidate='RCPT-'+String(next++).padStart(3,'0');}while(used.has(candidate));return candidate;
+  const cfg={auto:true,prefix:'',pad:1,...(DB.settings().rcptFmt||{})};
+  if(cfg.auto===false)return '';
+  const re=new RegExp('^'+String(cfg.prefix||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)$');let max=0;
+  DB.payments().forEach(p=>{if(excludeId&&p.id===excludeId)return;const m=re.exec(String(p.receipt||'').trim());if(m)max=Math.max(max,Number(m[1])||0);});
+  return String(cfg.prefix||'')+String(max+1).padStart(Math.max(1,Math.min(8,Number(cfg.pad)||1)),'0');
 }
 function receiptNumberForPayment(p){return String(p.receipt||'').trim()||fpNextReceiptNumber(p.id==='draft'?'':p.id);}
 function receiptMarkup(p){
@@ -5951,17 +5964,23 @@ function fpAccountsLedgerBalance(partyId){
   return entries.length?(Number(entries[entries.length-1]._fullBalance)||0):0;
 }
 function fpAccountsSelectedColumns(){
-  const keys=['name','pan','phone','address','balance'];
-  const selected=keys.filter(k=>document.querySelector(`.account-export-col[data-col="${k}"]`)?.checked);
-  return selected;
+  const keys=['name','pan','phone','address','invoices','billed','received','due'];
+  return keys.filter(k=>document.querySelector(`.account-export-col[data-col="${k}"]`)?.checked);
 }
 function fpAccountsVisibleRows(){
   const q=(document.getElementById('party-search')?.value||'').trim().toLowerCase();
   const mode=document.getElementById('party-balance-filter')?.value||'all';
   const sort=document.getElementById('party-sort')?.value||'due-desc';
+  const invoices=DB.invoices(),payments=DB.payments();
   const rows=DB.parties().filter(p=>isCustomerParty(p))
     .filter(p=>!q||[p.name,p.phone,p.panVat,p.address].some(v=>String(v||'').toLowerCase().includes(q)))
-    .map(p=>({...p,ledgerBalance:fpAccountsLedgerBalance(p.id)}))
+    .map(p=>{
+      const partyInvoices=invoices.filter(x=>x.partyId===p.id);
+      const partyPayments=payments.filter(x=>x.partyId===p.id);
+      const totalBilled=partyInvoices.reduce((sum,x)=>sum+(Number(x.grandTotal??x.net??0)||0),0);
+      const totalReceived=partyPayments.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+      return {...p,ledgerBalance:fpAccountsLedgerBalance(p.id),totalInvoices:partyInvoices.length,totalBilled,totalReceived};
+    })
     .filter(p=>mode==='dr'?p.ledgerBalance>0.0001:mode==='cr'?p.ledgerBalance< -0.0001:true);
   const cmp=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'});
   rows.sort((a,b)=>{
@@ -5976,11 +5995,11 @@ function fpAccountsVisibleRows(){
 function renderPartiesTable(){
   const tbody=document.getElementById('parties-tbody');if(!tbody)return;
   const rows=fpAccountsVisibleRows();tbody.innerHTML='';
-  if(!rows.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><div class="icon">👥</div><p>No accounts match this filter.</p></div></td></tr>';return;}
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="9"><div class="empty-state"><div class="icon">👥</div><p>No accounts match this filter.</p></div></td></tr>';return;}
   rows.forEach(p=>{
     const b=Number(p.ledgerBalance)||0,side=Math.abs(b)<0.0001?'Settled':b>0?'Dr':'Cr';
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td data-col="name"><strong>${escH(p.name||'')}</strong></td><td data-col="pan" class="mono">${escH(p.panVat||'—')}</td><td data-col="phone">${escH(p.phone||'—')}</td><td data-col="address">${escH(p.address||'—')}</td><td data-col="balance" class="amount" style="font-weight:700;color:${b>0?'#D93025':b<0?'#188038':'inherit'}">${Math.abs(b)<0.0001?'Rs. 0':`Rs. ${fmtI(Math.abs(b))} ${side}`}</td><td class="no-print"><div class="flex-gap"><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openPartyModal('${p.id}')" title="Edit account">✏️</button><button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteParty('${p.id}')" title="Delete account">🗑</button></div></td>`;
+    tr.innerHTML=`<td data-col="name"><strong>${escH(p.name||'')}</strong></td><td data-col="pan" class="mono">${escH(p.panVat||'—')}</td><td data-col="phone">${escH(p.phone||'—')}</td><td data-col="address">${escH(p.address||'—')}</td><td data-col="invoices" class="amount">${p.totalInvoices}</td><td data-col="billed" class="amount">Rs. ${fmtI(p.totalBilled)}</td><td data-col="received" class="amount">Rs. ${fmtI(p.totalReceived)}</td><td data-col="due" class="amount" style="font-weight:700;color:${b>0?'#D93025':b<0?'#188038':'inherit'}">${Math.abs(b)<0.0001?'Rs. 0':`Rs. ${fmtI(Math.abs(b))} ${side}`}</td><td class="no-print"><div class="flex-gap"><button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openPartyModal('${p.id}')" title="Edit account">✏️</button><button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteParty('${p.id}')" title="Delete account">🗑</button></div></td>`;
     tr.tabIndex=0;tr.title='Open complete Ledger';tr.style.cursor='pointer';
     tr.onclick=e=>{if(!e.target.closest('button'))openPartyLedger(p.id);};
     tr.onkeydown=e=>{if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPartyLedger(p.id);}};
@@ -5991,16 +6010,17 @@ function exportAccountsExcel(){
   if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');
   const cols=fpAccountsSelectedColumns();
   if(!cols.length)return appAlert('Select at least one column for export.');
-  const labels={name:'Account Name',pan:'PAN/VAT',phone:'Phone',address:'Address',balance:'Ledger Balance'};
-  const widths={name:26,pan:18,phone:17,address:32,balance:20};
+  const labels={name:'Account Name',pan:'PAN/VAT',phone:'Phone No.',address:'Address',invoices:'Total Invoices',billed:'Total Billed (Rs.)',received:'Total Received (Rs.)',due:'Due (Rs.)'};
+  const widths={name:26,pan:18,phone:17,address:30,invoices:15,billed:20,received:20,due:20};
   const rows=fpAccountsVisibleRows();
   const data=[cols.map(k=>labels[k])];
   rows.forEach(p=>{
     const b=Number(p.ledgerBalance)||0,side=Math.abs(b)<0.0001?'Settled':b>0?'Dr':'Cr';
-    data.push(cols.map(k=>({name:p.name||'',pan:p.panVat||'',phone:p.phone||'',address:p.address||'',balance:Math.abs(b)<0.0001?'Rs. 0':`Rs. ${fmtI(Math.abs(b))} ${side}`})[k]));
+    data.push(cols.map(k=>({name:p.name||'',pan:p.panVat||'',phone:p.phone||'',address:p.address||'',invoices:p.totalInvoices,billed:Number(p.totalBilled)||0,received:Number(p.totalReceived)||0,due:Math.abs(b)<0.0001?0:`${fmtI(Math.abs(b))} ${side}`})[k]));
   });
   const ws=makeCompanyWorksheet('Accounts',data[0],data.slice(1),{cols:cols.map(k=>({wch:widths[k]}))});
-  const balanceCol=cols.indexOf('balance');if(balanceCol>=0)rows.forEach((p,i)=>{const cell=XLSX.utils.encode_cell({r:i+1,c:balanceCol});if(ws[cell]&&Math.abs(Number(p.ledgerBalance)||0)>0.0001)ws[cell].s={...(ws[cell].s||{}),font:{...(ws[cell].s?.font||{}),color:{rgb:p.ledgerBalance>0?'D93025':'188038'},bold:true}};});
+  ['billed','received','due'].forEach(k=>{const ci=cols.indexOf(k);if(ci>=0)rows.forEach((p,i)=>{const cell=XLSX.utils.encode_cell({r:i+1,c:ci});if(ws[cell])ws[cell].z='#,##0.00';});});
+  const dueCol=cols.indexOf('due');if(dueCol>=0)rows.forEach((p,i)=>{const cell=XLSX.utils.encode_cell({r:i+1,c:dueCol});if(ws[cell]&&Math.abs(Number(p.ledgerBalance)||0)>0.0001)ws[cell].s={...(ws[cell].s||{}),font:{...(ws[cell].s?.font||{}),color:{rgb:p.ledgerBalance>0?'D93025':'188038'},bold:true}};});
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Accounts');
   const company=(DB.settings().company||'FinPilot').replace(/\s+/g,'-');
   const mode=document.getElementById('party-balance-filter')?.value||'all';
@@ -6948,10 +6968,9 @@ function fp3RcptCfg(){const c={...FP3_RCPT_DEF,...(DB.settings().rcptFmt||{})};c
 function fp3NextReceipt(c=fp3RcptCfg()){
   if(!c.auto)return '';
   const re=new RegExp('^'+c.prefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)$');
-  const pays=DB.payments().slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));let last=0;
-  for(const p of pays){const m=re.exec(String(p.receipt||'').trim());if(m){last=+m[1];break}}
-  let n=last+1;if(n>c.range||n<1)n=1;
-  return c.prefix+String(n).padStart(c.pad,'0');
+  let last=0;
+  DB.payments().forEach(p=>{const m=re.exec(String(p.receipt||'').trim());if(m)last=Math.max(last,Number(m[1])||0);});
+  return c.prefix+String(last+1).padStart(c.pad,'0');
 }
 function fp3RcptFill(force){
   const el=fp3E('pay-receipt');if(!el||fp3E('pay-editing-id')?.value)return;
@@ -6968,11 +6987,11 @@ function fp3RcptPrev(){
 }
 const fp3CEP=cancelEditPayment;cancelEditPayment=function(){const o=fp3CEP.apply(this,arguments);try{fp3RcptFill(true)}catch(e){}return o};
 const fp3Nav2=nav;nav=function(s,e){const o=fp3Nav2.call(this,s,e);if(s==='payments')try{fp3RcptFill(false)}catch(x){}return o};
-const fp3LS3=loadSettings;loadSettings=function(){const o=fp3LS3.apply(this,arguments);try{fp3RcptFillSettings()}catch(e){}return o};
+const fp3LS3=loadSettings;loadSettings=function(){const o=fp3LS3.apply(this,arguments);try{fp3RcptFillSettings();const x=fp3E('set-overdue-days');if(x)x.value=DB.settings().overdueDays??20;}catch(e){}return o};
 const fp3SS3=saveSettings;
 saveSettings=function(){
   const c=fp3RcptRead();if(c.auto&&c.range<1){fp3SetTab('invoicing');appAlert('Receipt range must be 1 or more.');return}
-  const out=fp3SS3.apply(this,arguments),s=DB.settings();if(fp3E('set-rcpt-auto')){s.rcptFmt={...c,range:Math.max(1,c.range||100)};DB.saveSettings(s)}
+  const out=fp3SS3.apply(this,arguments),s=DB.settings();if(fp3E('set-rcpt-auto')){s.rcptFmt={...c,range:Math.max(1,c.range||100)};}s.overdueDays=Math.max(1,Math.floor(Number(fp3E('set-overdue-days')?.value)||20));DB.saveSettings(s)
   try{fp3RcptFill(true)}catch(e){}return out;
 };
 </script>
@@ -7185,26 +7204,60 @@ window.fpAdminDeleteProof=async function(id){if(!confirm('Permanently delete thi
 // Due Details: authoritative outstanding amount is the same closing balance used by Ledger.
 function fpDueDetailsRows(){
   const q=(document.getElementById('due-details-search')?.value||'').trim().toLowerCase();
+  const minRaw=document.getElementById('due-min')?.value,maxRaw=document.getElementById('due-max')?.value;
+  const min=minRaw===''||minRaw==null?null:Number(minRaw),max=maxRaw===''||maxRaw==null?null:Number(maxRaw);
+  const overdueDays=Math.max(1,Math.floor(Number(DB.settings().overdueDays??20)||20));
+  const overdueOnly=!!document.getElementById('due-overdue-only')?.checked;
   const rows=DB.parties().filter(isCustomerParty).map(p=>{
     const entries=fpLedgerRawEntries(p.id),balance=entries.length?Number(entries[entries.length-1]._fullBalance)||0:0;
-    const invoices=DB.invoices().filter(i=>i.partyId===p.id);
+    const invoices=DB.invoices().filter(i=>i.partyId===p.id).slice().sort((a,b)=>String(a.dateBS||'').localeCompare(String(b.dateBS||''))||String(a.invNo||'').localeCompare(String(b.invNo||'')));
+    let credits=DB.payments().filter(x=>x.partyId===p.id).reduce((n,x)=>n+(Number(x.amount)||0)+(Number(x.discount)||0),0);
+    credits+=DB.vouchers().filter(x=>x.partyId===p.id&&x.type==='sales-return').reduce((n,x)=>n+(Number(x.total)||0),0);
+    const invoiceRows=invoices.map(i=>({invoice:i,total:Number(i.grandTotal??i.net??0)||0,paid:0,due:Number(i.grandTotal??i.net??0)||0,days:0}));
+    // FIFO allocation: payments/credits clear the oldest invoice first.
+    for(const row of invoiceRows){const applied=Math.min(row.total,Math.max(0,credits));row.paid=applied;row.due=Math.max(0,row.total-applied);credits=Math.max(0,credits-applied);row.days=row.due>0&&row.invoice.dateBS?Math.max(0,bsDaysDiff(row.invoice.dateBS)):0;}
+    const outstanding=invoiceRows.filter(x=>x.due>0.0001),oldest=outstanding[0]||null;
+    const due=Math.max(0,balance),overdueInvoices=outstanding.filter(x=>x.days>=overdueDays);
     const billed=invoices.reduce((n,i)=>n+(Number(i.grandTotal??i.net??0)||0),0);
     const received=DB.payments().filter(x=>x.partyId===p.id).reduce((n,x)=>n+(Number(x.amount)||0)+(Number(x.discount)||0),0);
-    return {...p,balance,due:Math.max(0,balance),invoiceCount:invoices.length,billed,received,overdueCount:invoices.filter(i=>!i.paid&&i.dateBS&&bsDaysDiff(i.dateBS)>=20).length,oldestInvoice:invoices.filter(i=>!i.paid).sort((a,b)=>String(a.dateBS||'').localeCompare(String(b.dateBS||'')))[0]||null};
-  }).filter(p=>p.balance>0.0001&&(!q||[p.name,p.panVat,p.phone,p.address].some(v=>String(v||'').toLowerCase().includes(q))));
+    return {...p,balance,due,invoiceCount:invoices.length,billed,received,overdueCount:overdueInvoices.length,oldestInvoice:oldest?.invoice||null,maxDueDays:outstanding.reduce((m,x)=>Math.max(m,x.days),0),invoiceRows};
+  }).filter(p=>p.due>0.0001&&(!q||[p.name,p.panVat,p.phone,p.address].some(v=>String(v||'').toLowerCase().includes(q))))
+    .filter(p=>(min===null||p.due>=min)&&(max===null||p.due<=max))
+    .filter(p=>!overdueOnly||p.overdueCount>0);
   const sort=document.getElementById('due-details-sort')?.value||'due-desc',cmp=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base'});
-  rows.sort((a,b)=>sort==='az'?cmp(a,b):sort==='za'?cmp(b,a):sort==='due-asc'?a.due-b.due||cmp(a,b):sort==='invoices-desc'?b.invoiceCount-a.invoiceCount||cmp(a,b):b.due-a.due||cmp(a,b));return rows;
+  rows.sort((a,b)=>sort==='az'?cmp(a,b):sort==='za'?cmp(b,a):sort==='due-asc'?a.due-b.due||cmp(a,b):sort==='days-desc'?b.maxDueDays-a.maxDueDays||cmp(a,b):sort==='days-asc'?a.maxDueDays-b.maxDueDays||cmp(a,b):sort==='invoices-desc'?b.invoiceCount-a.invoiceCount||cmp(a,b):b.due-a.due||cmp(a,b));return rows;
 }
-function fpDueSelectedColumns(){return ['name','pan','phone','invoices','billed','received','due'].filter(k=>document.querySelector(`.due-export-col[data-col="${k}"]`)?.checked);}
+function fpDueSelectedColumns(){return ['name','pan','phone','address','invoices','billed','received','due'].filter(k=>document.querySelector(`.due-export-col[data-col="${k}"]`)?.checked);}
 function renderDueDetails(){
   const body=document.getElementById('due-details-tbody');if(!body)return;const rows=fpDueDetailsRows();
-  const totalDue=rows.reduce((n,p)=>n+p.due,0),totalInvoices=rows.reduce((n,p)=>n+p.invoiceCount,0);
-  const summary=document.getElementById('due-details-summary');if(summary)summary.innerHTML=`<div class="stat-card"><div class="label">Total Due</div><div class="value text-red">Rs. ${fmtI(totalDue)}</div></div><div class="stat-card"><div class="label">Accounts with Due</div><div class="value">${rows.length}</div></div><div class="stat-card"><div class="label">Total Invoices</div><div class="value">${totalInvoices}</div></div>`;
-  body.innerHTML=rows.map(p=>`<tr><td><strong>${escH(p.name||'')}</strong>${p.overdueCount?`<div style="font-size:10px;color:#D93025">${p.overdueCount} overdue</div>`:''}</td><td class="mono">${escH(p.panVat||'0')}</td><td>${escH(p.phone||'0')}</td><td class="amount">${p.invoiceCount}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(p.billed)}</td><td class="amount" style="color:#188038">Rs. ${fmtI(p.received)}</td><td class="amount" style="font-weight:700;color:#D93025">Rs. ${fmtI(p.due)} Dr</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px">No outstanding balances.</td></tr>';
-  const foot=document.getElementById('due-details-foot');if(foot)foot.innerHTML=rows.length?`<tr style="font-weight:700;background:var(--surface2)"><td colspan="3">TOTAL</td><td class="amount">${totalInvoices}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(rows.reduce((n,p)=>n+p.billed,0))}</td><td class="amount" style="color:#188038">Rs. ${fmtI(rows.reduce((n,p)=>n+p.received,0))}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(totalDue)} Dr</td></tr>`:'';
+  const totalDue=rows.reduce((n,p)=>n+p.due,0),totalInvoices=rows.reduce((n,p)=>n+p.invoiceCount,0),overdueTotal=rows.reduce((n,p)=>n+p.overdueCount,0);
+  const summary=document.getElementById('due-details-summary');if(summary)summary.innerHTML=`<div class="stat-card"><div class="label">Total Due</div><div class="value text-red">Rs. ${fmtI(totalDue)}</div></div><div class="stat-card"><div class="label">Accounts with Due</div><div class="value">${rows.length}</div></div><div class="stat-card"><div class="label">Total Invoices</div><div class="value">${totalInvoices}</div></div><div class="stat-card"><div class="label">Overdue Invoices</div><div class="value text-red">${overdueTotal}</div></div>`;
+  body.innerHTML=rows.map(p=>`<tr onclick="openPartyLedger('${p.id}')" style="cursor:pointer" title="Open this account's Ledger"><td><strong>${escH(p.name||'')}</strong>${p.overdueCount?`<div style="font-size:10px;color:#D93025">${p.overdueCount} overdue · oldest ${p.maxDueDays} days</div>`:''}</td><td class="mono">${escH(p.panVat||'—')}</td><td>${escH(p.phone||'—')}</td><td>${escH(p.address||'—')}</td><td class="amount">${p.invoiceCount}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(p.billed)}</td><td class="amount" style="color:#188038">Rs. ${fmtI(p.received)}</td><td class="amount" style="font-weight:700;color:#D93025">Rs. ${fmtI(p.due)} Dr</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;padding:24px">No outstanding balances.</td></tr>';
+  const foot=document.getElementById('due-details-foot');if(foot)foot.innerHTML=rows.length?`<tr style="font-weight:700;background:var(--surface2)"><td colspan="4">TOTAL</td><td class="amount">${totalInvoices}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(rows.reduce((n,p)=>n+p.billed,0))}</td><td class="amount" style="color:#188038">Rs. ${fmtI(rows.reduce((n,p)=>n+p.received,0))}</td><td class="amount" style="color:#D93025">Rs. ${fmtI(totalDue)} Dr</td></tr>`:'';
 }
-function exportDueDetailsExcel(){if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');const cols=fpDueSelectedColumns();if(!cols.length)return appAlert('Select at least one column for export.');const labels={name:'Account',pan:'PAN/VAT',phone:'Phone',invoices:'No. of Invoices',billed:'Total Debit (Rs.)',received:'Total Credit (Rs.)',due:'Total Due (Rs.)'},widths={name:26,pan:18,phone:17,invoices:15,billed:18,received:18,due:18},rows=fpDueDetailsRows();const data=rows.map(p=>cols.map(k=>({name:p.name||'',pan:p.panVat||'0',phone:p.phone||'0',invoices:p.invoiceCount,billed:p.billed,received:p.received,due:p.due})[k]));const ws=makeCompanyWorksheet('Due Details',cols.map(k=>labels[k]),data,{cols:cols.map(k=>({wch:widths[k]}))});rows.forEach((p,i)=>cols.forEach((k,j)=>{if(k==='billed'||k==='due'||k==='received'){const c=XLSX.utils.encode_cell({r:i+1,c:j});if(ws[c])ws[c].s={...(ws[c].s||{}),font:{...(ws[c].s?.font||{}),bold:true,color:{rgb:k==='received'?'188038':'D93025'}}};}}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Due Details');XLSX.writeFile(wb,`Due-Details-${getTodayBS()}.xlsx`);}
-function printDueDetails(){const cols=fpDueSelectedColumns();if(!cols.length)return appAlert('Select at least one column for printing.');const rows=fpDueDetailsRows(),labels={name:'Account',pan:'PAN/VAT',phone:'Phone',invoices:'Invoices',billed:'Total Debit',received:'Total Credit',due:'Total Due'};const head=cols.map(k=>`<th>${labels[k]}</th>`).join('');const body=rows.map(p=>`<tr>${cols.map(k=>{const v={name:escH(p.name||''),pan:escH(p.panVat||'0'),phone:escH(p.phone||'0'),invoices:p.invoiceCount,billed:`Rs. ${fmtI(p.billed)}`,received:`Rs. ${fmtI(p.received)}`,due:`Rs. ${fmtI(p.due)} Dr`}[k];const color=k==='received'?'#188038':(k==='billed'||k==='due')?'#D93025':'#222';return `<td style="text-align:${['invoices','billed','received','due'].includes(k)?'right':'left'};color:${color}">${v}</td>`;}).join('')}</tr>`).join('');const total=rows.reduce((n,p)=>n+p.due,0);const foot=cols.includes('due')?`<tfoot><tr><td colspan="${Math.max(1,cols.length-1)}"><b>Total Due</b></td><td style="text-align:right;color:#D93025"><b>Rs. ${fmtI(total)}</b></td></tr></tfoot>`:'';printDocument(buildReportHTML('Due Details',`<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`), 'Due Details');}
+function exportDueDetailsExcel(){if(typeof XLSX==='undefined')return appAlert('SheetJS not loaded.');const cols=fpDueSelectedColumns();if(!cols.length)return appAlert('Select at least one column for export.');const labels={name:'Account',pan:'PAN/VAT',phone:'Phone',address:'Address',invoices:'No. of Invoices',billed:'Total Debit (Rs.)',received:'Total Credit (Rs.)',due:'Total Due (Rs.)'},widths={name:26,pan:18,phone:17,invoices:15,billed:18,received:18,due:18},rows=fpDueDetailsRows();const data=rows.map(p=>cols.map(k=>({name:p.name||'',pan:p.panVat||'—',phone:p.phone||'—',address:p.address||'—',invoices:p.invoiceCount,billed:p.billed,received:p.received,due:p.due})[k]));const ws=makeCompanyWorksheet('Due Details',cols.map(k=>labels[k]),data,{cols:cols.map(k=>({wch:widths[k]}))});rows.forEach((p,i)=>cols.forEach((k,j)=>{if(['billed','due','received'].includes(k)){const c=XLSX.utils.encode_cell({r:i+1,c:j});if(ws[c])ws[c].s={...(ws[c].s||{}),font:{...(ws[c].s?.font||{}),bold:true,color:{rgb:k==='received'?'188038':'D93025'}}};}}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Due Details');XLSX.writeFile(wb,`Due-Details-${getTodayBS()}.xlsx`);}
+function printDueDetails(){
+  const cols=fpDueSelectedColumns();
+  if(!cols.length)return appAlert('Select at least one column for printing.');
+  const rows=fpDueDetailsRows(),labels={name:'Account',pan:'PAN/VAT',phone:'Phone',address:'Address',invoices:'Invoices',billed:'Total billed',received:'Received',due:'Total due'};
+  const numeric=['invoices','billed','received','due'];
+  const widths={name:20,pan:11,phone:13,address:19,invoices:8,billed:11,received:13,due:14};
+  const totalWidth=cols.reduce((n,k)=>n+widths[k],0)||1;
+  const colgroup='<colgroup>'+cols.map(k=>`<col style="width:${(widths[k]/totalWidth*100).toFixed(2)}%">`).join('')+'</colgroup>';
+  const thStyle=k=>`padding:8px 7px;border:1px solid #bbb;text-align:${numeric.includes(k)?'right':'left'};vertical-align:middle;white-space:normal;overflow-wrap:anywhere`;
+  const tdStyle=k=>`padding:7px;border:1px solid #ddd;text-align:${numeric.includes(k)?'right':'left'};vertical-align:top;white-space:normal;overflow-wrap:anywhere`;
+  const head=cols.map(k=>`<th style="${thStyle(k)}">${labels[k]}</th>`).join('');
+  const body=rows.map(p=>`<tr>${cols.map(k=>{
+    const v={name:escH(p.name||''),pan:escH(p.panVat||'—'),phone:escH(p.phone||'—'),address:escH(p.address||'—'),invoices:p.invoiceCount,billed:`Rs. ${fmtI(p.billed)}`,received:`Rs. ${fmtI(p.received)}`,due:`Rs. ${fmtI(p.due)} Dr`}[k];
+    const color=k==='received'?'#188038':(['billed','due'].includes(k)?'#D93025':'#222');
+    return `<td style="${tdStyle(k)};color:${color}">${v}</td>`;
+  }).join('')}</tr>`).join('');
+  const total=rows.reduce((n,p)=>n+p.due,0),dueIndex=cols.indexOf('due');
+  const foot=dueIndex>=0?`<tfoot><tr>${cols.map((k,i)=>`<td style="${tdStyle(k)};font-weight:700;background:#f3f3f3;${k==='due'?'color:#D93025':''}">${i===dueIndex?`Rs. ${fmtI(total)} Dr`:i===0?'TOTAL':''}</td>`).join('')}</tr></tfoot>`:'';
+  const table=`<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:9pt">${colgroup}<thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+  printDocument(buildReportHTML('Due Details',table),'Due Details');
+}
+
 </script>
 </body>
 </html>

@@ -183,10 +183,7 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:18px 0}
 @page{size:A4 portrait;margin:12.7mm}
 @page receipt{size:A4 portrait;margin:0}
 @media print{body:has(.receipt-print-mode) *{visibility:hidden!important}#print-area.receipt-print-mode,#print-area.receipt-print-mode *{visibility:visible!important}#print-area.receipt-print-mode{display:block!important;position:absolute;left:0;top:0;width:105mm;height:99mm;margin:0;background:transparent!important;page:receipt}}
-/* Expired subscriptions use guarded saving, not a frozen interface. Existing records remain viewable and exportable; Settings and renewal remain usable. */
-body.fp-readonly #fp-readonly-banner{position:sticky;top:0;z-index:5000}
-body.fp-readonly #fp-readonly-banner button{pointer-events:auto!important;opacity:1!important}
-body.fp-readonly #app #sec-settings input,body.fp-readonly #app #sec-settings select,body.fp-readonly #app #sec-settings textarea,body.fp-readonly #app #sec-settings button{pointer-events:auto!important;opacity:1!important}
+body.fp-readonly #app input:not([type=button]),body.fp-readonly #app select,body.fp-readonly #app textarea{pointer-events:none;opacity:.72}body.fp-readonly #app button:not(.btn-print):not(.no-print):not(.fp-readonly-allowed){pointer-events:none;opacity:.5}#fp-readonly-banner button{pointer-events:auto!important;opacity:1!important}
 
 /* FinPilot login refresh: clean, fast, restrained and readable. */
 #auth-screen{background:radial-gradient(circle at 12% 12%,#173c58 0,transparent 35%),linear-gradient(135deg,#071827,#0c2638 55%,#102f42)!important;padding:24px!important}
@@ -635,10 +632,7 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
 @media(max-width:1000px){.fp-admin-layout{grid-template-columns:180px minmax(0,1fr)}.fp-admin-overview-grid{grid-template-columns:1fr}.fp-admin-premium .fp-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.fp-admin-premium{padding:10px}.fp-admin-layout{grid-template-columns:1fr}.fp-admin-sidebar{min-height:0;display:flex;flex-direction:row;overflow:auto;gap:4px;padding:7px}.fp-admin-side-label,.fp-admin-side-foot{display:none}.fp-admin-side-item{white-space:nowrap;flex-shrink:0;padding:9px}.fp-admin-heading{align-items:flex-start;flex-direction:column}.fp-admin-toolbar{flex-direction:column}.fp-admin-toolbar select{max-width:none}.fp-admin-qr-grid{grid-template-columns:1fr}.fp-admin-health{grid-template-columns:repeat(2,1fr)}}
 </style>
-<style id="fp-support-link-style">
-.fp-support-link{margin-top:8px;border:1px solid #ffffff26;background:#ffffff0b;color:#bfe8e5;border-radius:8px;padding:7px 12px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
-.fp-support-link:hover{background:#2bc4b422;border-color:#35c9b8;color:#fff}
-</style>
+
 
 <style id="finpilot-login-performance-fix">
 #auth-screen{animation:none!important;contain:layout paint;}
@@ -659,122 +653,66 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
   #auth-screen .auth-panel{padding-top:26px!important;padding-bottom:26px!important}
 }
 </style>
-<style id="finpilot-login-v2">
-/* FinPilot login v2: one compact card, static background, no continuous animation, no blur. */
-#auth-screen{background:radial-gradient(60% 55% at 12% 8%,rgba(45,205,192,.20),transparent 70%),radial-gradient(55% 55% at 92% 96%,rgba(95,135,255,.18),transparent 70%),linear-gradient(160deg,#06131f,#0a2233 58%,#0b2c3d)!important}
-#auth-screen:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.3px);background-size:28px 28px;transform:none!important;-webkit-mask-image:none;mask-image:none;animation:none!important}
-#auth-screen:after{display:none!important}
-#auth-screen [hidden]{display:none!important}
-#auth-screen .auth-shell{width:min(448px,100%)!important;max-width:448px!important;background:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:24px!important;box-shadow:0 32px 80px rgba(0,0,0,.45)!important;animation:fpLoginIn .4s cubic-bezier(.2,.7,.2,1) both!important}
-@keyframes fpLoginIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
-#auth-screen .auth-panel{padding:0!important;background:#fff!important;border:0!important;display:block!important}
-#auth-screen .auth-card{width:100%!important;max-width:100%!important;padding:0 34px 16px!important;color:#1b2b3b}
-.auth-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;margin:0 -34px 22px;padding:20px 34px;background:linear-gradient(135deg,#0a2c3f 0%,#0e5a66 62%,#14907f 100%);color:#fff}
-.auth-head:before{content:'';position:absolute;width:230px;height:230px;right:-70px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.17),transparent 70%)}
-.auth-head:after{content:'';position:absolute;width:150px;height:150px;left:-50px;bottom:-100px;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
-.auth-head>*{position:relative;z-index:1}
-.auth-head img{width:44px;height:44px;padding:7px;border-radius:13px;background:#fff;object-fit:contain;box-shadow:0 6px 16px rgba(0,0,0,.22)}
-.auth-head h1{margin:0;font:800 21px/1.1 'DM Sans',sans-serif;letter-spacing:-.4px;color:#fff}
-.auth-head p{margin:3px 0 0;font-size:11px;color:#b9e1e1}
-.auth-head-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:#d6f4ee;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
-.auth-head-pill i{width:6px;height:6px;border-radius:50%;background:#5be0ad}
-#auth-screen .auth-card h2{margin:0 0 6px!important;font-size:27px!important;line-height:1.12;letter-spacing:-.8px!important;color:#10283b!important;font-weight:800}
-#auth-screen .auth-subtitle{margin:0 0 18px!important;font-size:13.5px;line-height:1.55;color:#66798a!important}
-#auth-screen .auth-eyebrow{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:#e7f5f4;color:#0b7f87;font-size:10px;font-weight:800;letter-spacing:1.3px}
-#auth-screen .auth-field{margin-bottom:12px}
-#auth-screen .auth-field label{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:#33475b;text-transform:none;letter-spacing:0}
-.auth-label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.auth-label-row label{margin:0!important}
-.auth-input{position:relative}
-.auth-input .ico{z-index:2;position:absolute;left:14px;top:50%;width:17px;height:17px;margin-top:-8.5px;color:#8aa0b3;pointer-events:none;transition:color .15s}
-.auth-input:focus-within .ico{color:#0e8f93}
-#auth-screen .auth-field input{width:100%;height:48px;min-height:48px;padding:0 14px;border:1.5px solid #dbe5ec!important;border-radius:12px!important;background:#f8fafc!important;color:#182638;font-size:14px;box-shadow:none!important;transition:border-color .15s,box-shadow .15s,background-color .15s}
-#auth-screen .auth-field input:hover{border-color:#bcd0dc!important}
-#auth-screen .auth-field input:focus{outline:none;border-color:#0e8f93!important;background:#fff!important;box-shadow:0 0 0 4px rgba(14,143,147,.13)!important}
-#auth-screen .auth-input input{padding-left:43px}
-#auth-screen .auth-input:has(.auth-eye) input{padding-right:46px}
-.auth-eye{z-index:2;position:absolute;right:6px;top:50%;width:36px;height:36px;margin-top:-18px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#8aa0b3;cursor:pointer;transition:background-color .15s,color .15s}
-.auth-eye:hover{background:#eaf1f5;color:#0e8f93}.auth-eye svg{width:18px;height:18px}.auth-eye .off{display:none}.auth-eye.on .off{display:block}.auth-eye.on .on{display:none}
-#auth-screen .auth-link-btn{border:0;background:none;padding:0;color:#0b7f87;font:600 12px 'DM Sans',sans-serif;cursor:pointer}.auth-link-btn:hover{color:#075b63;text-decoration:underline}
-#auth-screen .auth-inline-actions{margin:-6px 0 12px}
-#auth-screen .auth-actions{margin-top:16px;display:block}
-#auth-screen .auth-actions .btn-primary{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#0c7f8c,#13a08f)!important;color:#fff!important;font-size:14.5px;font-weight:700;letter-spacing:.1px;box-shadow:0 8px 20px rgba(12,127,140,.28)!important;animation:none!important;transition:transform .15s,box-shadow .15s,filter .15s}
-#auth-screen .auth-actions .btn-primary:before,#auth-screen .auth-actions .btn-primary:after{display:none!important;animation:none!important}
-#auth-screen .auth-actions .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 12px 26px rgba(12,127,140,.34)!important}
-#auth-screen .auth-actions .btn-primary:active{transform:none}
-#auth-screen .auth-actions .btn-primary svg{width:17px;height:17px;transition:transform .15s}#auth-screen .auth-actions .btn-primary:hover svg{transform:translateX(3px)}
-#auth-screen button:disabled{opacity:.62;cursor:wait;transform:none!important}
-.auth-sep{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-size:11px;font-weight:600;color:#8a9bac}
-.auth-sep:before,.auth-sep:after{content:'';flex:1;height:1px;background:#e3eaf0}
-#auth-screen .auth-google{width:100%;height:48px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid #dbe5ec;border-radius:12px;background:#fff;color:#2a3d50;font:600 13.5px 'DM Sans',sans-serif;cursor:pointer;box-shadow:none;transition:border-color .15s,background-color .15s,transform .15s}
-#auth-screen .auth-google:before,#auth-screen .auth-google:after{display:none!important}
-#auth-screen .auth-google:hover{border-color:#a9c3d1;background:#f8fbfd}.auth-google svg{width:18px;height:18px;flex:none}
-.auth-secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#auth-screen .auth-secondary .btn{width:100%;height:44px;display:flex;align-items:center;justify-content:center;padding:0 8px;border:1.5px solid #dbe5ec!important;border-radius:12px!important;background:#fff!important;color:#2a3d50!important;font-size:13px;font-weight:650;box-shadow:none!important;transition:border-color .15s,background-color .15s,color .15s}
-#auth-screen .auth-secondary .btn:hover{border-color:#0e8f93!important;background:#f0fafa!important;color:#0b7f87!important}
-#auth-screen .auth-secondary .fp-guest-btn{border-style:dashed!important}
-#auth-screen .fp-guest-note{margin:9px 0 0;font-size:11px;line-height:1.5;color:#8b99a8;text-align:center}
-#auth-screen .auth-otp-box{margin-top:16px;animation:none}
-#auth-screen .auth-message{min-height:0;margin-top:0}
-#auth-screen .auth-message:not(:empty){margin-top:14px;padding:10px 12px;border-radius:10px;background:#f1f5f9;font-size:12.5px;line-height:1.45;color:#475a6d;text-align:center;animation:none}
-#auth-screen .auth-message.error:not(:empty){background:#fdecef;color:#b42338}#auth-screen .auth-message.ok:not(:empty){background:#e8f7ef;color:#177a4a}
-#auth-screen .auth-legal-notice{margin-top:14px;font-size:11px;line-height:1.6;color:#8b99a8}
-#auth-screen .fp-auth-utility{margin-top:6px}
-#auth-screen .auth-copyright{margin-top:10px;padding-top:10px;border-top:1px solid #edf1f5;font-size:10.5px;color:#9aa7b5}
-@media screen and (max-width:520px){
-  #auth-screen .auth-shell{width:100%!important;max-width:none!important;min-height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-  #auth-screen .auth-card{padding:0 22px 22px!important}
-  .auth-head{margin:0 -22px 22px;padding:22px}
-  .auth-head-pill{display:none}
-  #auth-screen .auth-card h2{font-size:25px!important}
-}
-@media(prefers-reduced-motion:reduce){#auth-screen .auth-shell{animation:none!important}#auth-screen *{transition:none!important}}
-</style>
 <style id="fp-compact-invoice-actions">
 .fp-invoice-actions{display:flex;align-items:center;gap:4px!important;flex-wrap:nowrap}
 .fp-invoice-actions .fp-action-btn{width:28px!important;height:27px!important;min-width:28px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;font-size:12px!important;line-height:1!important;border-radius:6px!important}
 .fp-invoice-actions .fp-action-btn:disabled{opacity:.55;cursor:wait}
 </style>
-<style id="fp-admin-notice-upgrades">
-.fp-admin-keywords{display:flex;flex-wrap:wrap;gap:8px 13px;margin:10px 0;font-size:12px;color:#53677b;line-height:1.7}
-.fp-admin-keywords code{background:#e8f1f5;color:#075d69;border:1px solid #d1e3e9;padding:2px 5px;border-radius:5px;font-weight:700}
-#fp-notice-message{tab-size:2;white-space:pre;overflow:auto}
-#fp-notice-template{max-width:100%}
-#fp-notice-template option{padding:6px}
-#fp-notice-message:focus{border-color:#087f8c;box-shadow:0 0 0 3px #087f8c18}
-#fp-notice-keywords{background:#f7fafc;border:1px solid #e0e8ef;border-radius:10px;padding:12px}
-</style>
 </head>
 <body data-theme="light">
 <div id="auth-screen">
+  <div class="auth-ambient" aria-hidden="true">
+    <div class="auth-orb o1"></div><div class="auth-orb o2"></div><div class="auth-orb o3"></div><div class="auth-noise"></div>
+  </div>
   <div class="auth-shell">
+    <section class="auth-showcase" aria-label="FinPilot">
+      <div class="auth-brand">
+        <div class="auth-logo-stage"><img class="auth-brand-logo" src="images/favicon.png" alt="FinPilot logo"></div>
+        <div class="auth-brand-copy"><h1>FinPilot</h1><p>Billing &amp; Ledger</p></div>
+      </div>
+      <div class="auth-pitch">
+        <div class="auth-kicker">Live cloud workspace</div>
+        <h2>Finance that feels <span class="auth-gradient-word">effortless.</span></h2>
+        <p>Invoice, collect, track stock, journal every move and keep your numbers synced across devices without turning accounting into a punishment.</p>
+        <div class="auth-live-strip">
+          <span class="auth-live-pill"><i></i> Cloud sync ready</span>
+          <span class="auth-live-pill">⌁ Multi-device</span>
+          <span class="auth-live-pill">↗ Fast billing</span>
+        </div>
+      </div>
+      <div class="auth-proof">
+        <div class="auth-proof-item"><span class="auth-proof-icon">◈</span><b>Private workspace</b><span>Your books stay tied to your authenticated account.</span></div>
+        <div class="auth-proof-item"><span class="auth-proof-icon">◎</span><b>Always in motion</b><span>Sales, payments and stock move together as you work.</span></div>
+        <div class="auth-proof-item"><span class="auth-proof-icon">◇</span><b>Built to focus</b><span>Less clutter between you and the numbers that matter.</span></div>
+      </div>
+    </section>
     <section class="auth-panel">
       <div class="auth-card">
-        <div class="auth-head">
-          <img src="images/favicon.png" alt="FinPilot logo" width="44" height="44">
-          <div class="auth-head-copy"><h1>FinPilot</h1><p>Billing &amp; Ledger</p></div>
-          <span class="auth-head-pill"><i></i>Secure sign-in</span>
-        </div>
+        <div class="auth-mobile-brand"><img src="images/favicon.png" alt="FinPilot logo"><div><h1>FinPilot</h1><p>Billing &amp; Ledger</p></div></div>
         <div id="auth-setup" class="auth-setup" hidden>FinPilot cloud connection is not configured yet.</div>
         <div id="auth-login-box">
-          <h2>Welcome back</h2>
+          <div class="auth-eyebrow">Secure workspace</div>
+          <h2>Welcome back.</h2>
           <p class="auth-subtitle">Sign in and pick up exactly where your books left off.</p>
-          <div class="auth-field"><label for="auth-email">Email address</label><div class="auth-input"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com"></div></div>
-          <div class="auth-field"><div class="auth-label-row"><label for="auth-password">Password</label><button class="auth-link-btn" type="button" onclick="finpilotForgotPassword()">Forgot password?</button></div><div class="auth-input"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password"><button class="auth-eye" type="button" aria-label="Show password" onclick="fpToggleAuthPw(this)"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div>
-          <div class="auth-actions"><button class="btn btn-primary" type="button" onclick="finpilotSignIn()"><span>Sign in to FinPilot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-          <div class="auth-sep"><span>or continue with</span></div>
-          <button class="auth-google" type="button" onclick="finpilotGoogleSignIn()" aria-label="Continue with Google">
-            <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.715v2.258h2.909c1.703-1.568 2.684-3.878 2.684-6.614Z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.181l-2.909-2.258c-.806.54-1.836.859-3.047.859-2.344 0-4.328-1.585-5.037-3.714H.956v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.963 10.706A5.42 5.42 0 0 1 3.682 9c0-.592.102-1.167.281-1.706V4.962H.956A9 9 0 0 0 0 9c0 1.452.347 2.827.956 4.038l3.007-2.332Z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.507.454 3.441 1.346l2.581-2.581C13.463.892 11.426 0 9 0A9 9 0 0 0 .956 4.962l3.007 2.332C4.672 5.165 6.656 3.58 9 3.58Z"/></svg>
-            Continue with Google
-          </button>
-          <div class="auth-sep"><span>New to FinPilot?</span></div>
-          <div class="auth-secondary"><button class="btn btn-secondary" type="button" onclick="finpilotSignUp()">Create account</button><button class="btn btn-secondary fp-guest-btn" type="button" onclick="finpilotGuestSignIn()">Continue as guest</button></div>
-          <p class="fp-guest-note">Guest access is temporary. Keep this browser session to retain it.</p>
+          <div class="auth-field"><label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="auth-field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+          <div class="auth-inline-actions"><button class="auth-link-btn" type="button" onclick="finpilotForgotPassword()">Forgot password?</button></div>
+          <div class="auth-actions"><button class="btn btn-primary" type="button" onclick="finpilotSignIn()">Sign in to FinPilot</button></div>
+          <div class="auth-divider">NEW TO FINPILOT?</div>
+          <div class="auth-actions" style="margin-top:10px"><button class="btn btn-secondary" type="button" onclick="finpilotSignUp()">Create an account</button></div>
+          <div class="auth-actions" style="margin-top:9px"><button class="btn btn-secondary fp-guest-btn" type="button" onclick="finpilotGuestSignIn()">Continue as guest</button></div>
+          <p class="fp-guest-note">Guest workspaces use a temporary sign-in. Keep this browser session to retain access.</p>
           <div id="auth-otp-box" class="auth-otp-box" hidden>
             <div class="auth-otp-title">Confirm your email</div>
             <div id="auth-otp-copy" class="auth-otp-copy">Enter the verification code sent to your email address.</div>
             <div class="auth-otp-row"><input id="auth-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="OTP CODE"><button class="btn btn-primary" type="button" onclick="finpilotVerifyOtp()">Confirm email</button></div>
             <div class="auth-otp-actions"><button class="auth-link-btn" type="button" onclick="finpilotResendSignupOtp()">Resend code</button><button class="auth-link-btn" type="button" onclick="finpilotHideOtp()">Back to sign in</button></div>
           </div>
+          <div class="auth-method-divider">OR CONTINUE WITH</div>
+          <button class="auth-google" type="button" onclick="finpilotGoogleSignIn()" aria-label="Continue with Google">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.715v2.258h2.909c1.703-1.568 2.684-3.878 2.684-6.614Z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.181l-2.909-2.258c-.806.54-1.836.859-3.047.859-2.344 0-4.328-1.585-5.037-3.714H.956v2.332A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.963 10.706A5.42 5.42 0 0 1 3.682 9c0-.592.102-1.167.281-1.706V4.962H.956A9 9 0 0 0 0 9c0 1.452.347 2.827.956 4.038l3.007-2.332Z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.507.454 3.441 1.346l2.581-2.581C13.463.892 11.426 0 9 0A9 9 0 0 0 .956 4.962l3.007 2.332C4.672 5.165 6.656 3.58 9 3.58Z"/></svg>
+            Continue with Google
+          </button>
         </div>
         <div id="auth-reset-box" hidden>
           <div class="auth-eyebrow">Account recovery</div>
@@ -797,7 +735,8 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
           <div class="auth-inline-actions" style="justify-content:center;margin:14px 0 0"><button class="auth-link-btn" type="button" onclick="fpHideAdminSignin()">Back to user sign in</button></div>
         </div>
         <div id="auth-message" class="auth-message"></div>
-        <div class="auth-legal-notice">By continuing you agree to our <button type="button" onclick="openLegalModal('terms-modal')">Terms</button> and <button type="button" onclick="openLegalModal('privacy-modal')">Privacy Policy</button>.</div>
+        <div class="auth-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Secure account access and cloud sync</span></div>
+        <div class="auth-legal-notice">By continuing, you agree to <button type="button" onclick="openLegalModal('terms-modal')">Terms of Service</button> and acknowledge the <button type="button" onclick="openLegalModal('privacy-modal')">Privacy Policy</button>.</div>
         <div class="fp-auth-utility"><button type="button" onclick="fpShowAdminSignin()">⌘ Admin sign in</button><span>·</span><button type="button" onclick="openLegalModal('cookies-modal')">Cookies info</button></div>
         <div class="auth-copyright">© 2026 Arbin Niroula · FinPilot. All rights reserved.</div>
       </div>
@@ -844,12 +783,12 @@ body[data-biz="pan"] [onclick*="'tax-calculator'"]{display:none!important}
     <button onclick="document.getElementById('restore-file').click()">📂 Restore</button>
     <input type="file" id="restore-file" accept=".json" style="display:none" onchange="importBackup(this)">
     <button id="logout-btn" onclick="finpilotSignOut()">↪ Sign out</button>
-    <div class="sidebar-copyright">© 2026 <strong>Arbin Niroula · FinPilot</strong><br>All rights reserved.<br><button type="button" class="fp-support-link" onclick="fpContactOpen()">FinPilot Support</button></div>
+    <div class="sidebar-copyright">© 2026 <strong>Arbin Niroula · FinPilot</strong><br>All rights reserved.</div>
   </div>
 </nav>
 
 <main id="content">
-<div class="workspace-bar no-print"><div>Workspace <span style="margin:0 9px;opacity:.5">/</span> <strong id="workspace-section">Dashboard</strong></div><div class="workspace-meta"><a class="cheque-filler-shortcut" href="https://finpilot.niroulaarbin.com.np/cheque" title="Open FinPilot Cheque Filler">✍️ <span>Cheque Filler</span></a><span id="cloud-sync-status" class="cloud-sync">Cloud</span><span id="workspace-user">Billing &amp; accounting</span><span class="workspace-avatar" aria-label="FinPilot workspace"><img src="images/favicon.png" alt="FinPilot logo" style="width:100%;height:100%;object-fit:contain"></span></div></div>
+<div class="workspace-bar no-print"><div>Workspace <span style="margin:0 9px;opacity:.5">/</span> <strong id="workspace-section">Dashboard</strong></div><div class="workspace-meta"><button class="btn btn-secondary btn-sm" onclick="fpContactOpen()">Contact</button><a class="cheque-filler-shortcut" href="https://finpilot.niroulaarbin.com.np/cheque" title="Open FinPilot Cheque Filler">✍️ <span>Cheque Filler</span></a><span id="cloud-sync-status" class="cloud-sync">Cloud</span><span id="workspace-user">Billing &amp; accounting</span><span class="workspace-avatar" aria-label="FinPilot workspace"><img src="images/favicon.png" alt="FinPilot logo" style="width:100%;height:100%;object-fit:contain"></span></div></div>
 
 <!-- SALARY SLIPS -->
 <div id="sec-salary-slips" class="section">
@@ -2113,7 +2052,6 @@ function markCloudSynced(k,stamp,serverTime){
   localStorage.setItem(syncedKey(k),String(serverTime||Date.now()));
 }
 async function writeCloudValue(k,v,stamp=Date.now(),attempt=0){
-  if(window.fpReadOnlyMode&&k!=='settings')return false;
   if(!sbClient||!currentCloudUser)return false;
   const snapshot=cloudClone(v);
   activeCloudWrites++;
@@ -2150,20 +2088,9 @@ function queueCloudSave(k,v,stamp=Date.now()){
   cloudSaveChains.set(k,task);
   task.finally(()=>{if(cloudSaveChains.get(k)===task)cloudSaveChains.delete(k);});
 }
-function fpReadOnlyWriteBlocked(key){
-  if(!window.fpReadOnlyMode||key==='settings')return false;
-  if(!window.fpReadOnlyNoticeShown){
-    window.fpReadOnlyNoticeShown=true;
-    const message='Your subscription has expired. Existing records are view-only. Renew your plan to make changes.';
-    if(typeof appAlert==='function')appAlert(message);else console.info(message);
-    setTimeout(()=>{window.fpReadOnlyNoticeShown=false;},1800);
-  }
-  return true;
-}
 const DB={
   get:k=>parseStored(localStorage.getItem(cacheKey(k))),
   set:(k,v)=>{
-    if(fpReadOnlyWriteBlocked(k))return cloudClone(v);
     const snapshot=cloudClone(v);
     localStorage.setItem(cacheKey(k),JSON.stringify(snapshot));
     const stamp=Date.now();
@@ -3083,7 +3010,6 @@ function renderInvAdjustments(){
   calcInvTotals();
 }
 async function saveInvoice(){
-  if(window.fpReadOnlyMode){fpReadOnlyWriteBlocked('saveInvoice');return;}
   const partyName=document.getElementById('inv-party-input').value.trim();
   if(!partyName){appAlert('Please select or enter a party name.');return;}
   let pid=document.getElementById('inv-party-id').value;if(!pid){pid=addPartyQuick(partyName);document.getElementById('inv-party-id').value=pid;}
@@ -3500,7 +3426,6 @@ function loadPartyBalance(){
   document.getElementById('pay-due').textContent='Rs. '+fmtI(Math.max(0,b-pa));
 }
 function savePayment(){
-  if(window.fpReadOnlyMode){fpReadOnlyWriteBlocked('savePayment');return;}
   const pid=document.getElementById('pay-party-id').value;
   const pname=document.getElementById('pay-party-input').value.trim();
   if(!pid||!pname){appAlert('Please select an account.');return;}
@@ -4635,72 +4560,105 @@ function printInvoice(id){
   printDocument(area.innerHTML,exportFileBase(inv.partyName,inv.invNo));
 }
 
-/* Invoice PDF: renders each invoice page with the built-in html2canvas (same renderer as "Save as image",
-   works offline) and writes a standard PDF with one A4 page per invoice page. No external PDF library needed. */
-function fpBuildPdfFromJpegs(imgs){
-  const enc=new TextEncoder(),chunks=[],offs=[];let len=0;
-  const push=b=>{const u=typeof b==='string'?enc.encode(b):b;chunks.push(u);len+=u.length;};
-  const obj=(n,fn)=>{offs[n]=len;push(`${n} 0 obj\n`);fn();push('\nendobj\n');};
-  const W=595.28,H=841.89,n=imgs.length;
-  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
-  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
-  obj(2,()=>push(`<< /Type /Pages /Kids [${imgs.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] /Count ${n} >>`));
-  imgs.forEach((im,i)=>{
-    const p=3+i*3,c=p+1,x=p+2,sc=Math.min(W/im.w,H/im.h),w=im.w*sc,h=im.h*sc,ox=(W-w)/2,oy=H-h;
-    obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${x} 0 R >> >> /Contents ${c} 0 R >>`));
-    const content=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${ox.toFixed(2)} ${oy.toFixed(2)} cm /Im0 Do Q`;
-    obj(c,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
-    obj(x,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`);push(im.bytes);push('\nendstream');});
-  });
-  const total=3+n*3,xref=len;let t=`xref\n0 ${total}\n0000000000 65535 f \n`;
-  for(let k=1;k<total;k++)t+=String(offs[k]).padStart(10,'0')+' 00000 n \n';
-  push(t+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
-  return new Blob(chunks,{type:'application/pdf'});
-}
+let fpHtml2PdfLoader=null;
 let invoicePdfExportBusy=false;
 async function downloadInvoicePDF(id,ev){
   const inv=DB.invoices().find(i=>i.id===id);if(!inv)return;
   if(invoicePdfExportBusy)return;
   invoicePdfExportBusy=true;
-  const button=ev?.currentTarget;if(button){button.disabled=true;button.title='Preparing high-quality PDF…';}
+  const button=ev?.currentTarget;
+  if(button){button.disabled=true;button.title='Preparing PDF…';}
   let stage=null;
   try{
-    if(typeof html2canvas!=='function')throw new Error('The PDF renderer could not start. Reload this file and try again.');
-    stage=document.createElement('div');
-    stage.style.cssText='position:absolute;left:-10000px;top:0;width:794px;background:#ffffff;color:#18212b;box-sizing:border-box;overflow:visible;';
-    stage.innerHTML=buildInvoiceHTMLByTemplate(inv);
-    let pages=[...stage.querySelectorAll('.print-page')];
-    if(pages.length){pages.forEach(pg=>{pg.style.width='794px';pg.style.minHeight='1123px';pg.style.padding='48px';pg.style.boxSizing='border-box';pg.style.background='#ffffff';pg.style.margin='0';});}
-    else{const wrap=document.createElement('div');wrap.style.cssText='width:794px;min-height:1123px;padding:48px;box-sizing:border-box;background:#ffffff;';while(stage.firstChild)wrap.appendChild(stage.firstChild);stage.appendChild(wrap);pages=[wrap];}
-    document.body.appendChild(stage);
-    if(document.fonts)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))]);
-    await Promise.all([...stage.querySelectorAll('img')].map(async img=>{
-      try{
-        if(!img.src.startsWith('data:')&&!img.src.startsWith('blob:')){
-          const response=await fetch(img.src,{mode:'cors'});
-          if(response.ok){const blob=await response.blob();img.src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
-        }
-        if(img.decode)await img.decode();
-      }catch(_){}
-    }));
-    const jpegs=[];
-    for(const pg of pages){
-      const canvas=await html2canvas(pg,{backgroundColor:'#ffffff',scale:2,windowWidth:1200,scrollX:0,scrollY:0,useCORS:true,allowTaint:false,logging:false,imageTimeout:15000});
-      if(!canvas||canvas.width<100||canvas.height<100)throw new Error('PDF rendering returned an empty page. Please try again.');
-      const probe=document.createElement('canvas');probe.width=120;probe.height=Math.max(1,Math.round(120*canvas.height/canvas.width));
-      const pctx=probe.getContext('2d',{willReadFrequently:true});pctx.fillStyle='#fff';pctx.fillRect(0,0,probe.width,probe.height);pctx.drawImage(canvas,0,0,probe.width,probe.height);
-      const px=pctx.getImageData(0,0,probe.width,probe.height).data;let ink=0;
-      for(let i=0;i<px.length;i+=4){if(px[i]<240||px[i+1]<240||px[i+2]<240){ink++;if(ink>5)break;}}
-      if(ink<=5)throw new Error('The invoice rendered blank. No PDF was downloaded.');
-      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('The PDF page image could not be created.')),'image/jpeg',0.95));
-      jpegs.push({w:canvas.width,h:canvas.height,bytes:new Uint8Array(await blob.arrayBuffer())});
+    if(!window.html2pdf){
+      if(!fpHtml2PdfLoader)fpHtml2PdfLoader=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+        script.onload=()=>window.html2pdf?resolve():reject(new Error('PDF engine did not initialize.'));
+        script.onerror=()=>reject(new Error('Could not load the PDF engine. Check your internet connection.'));
+        document.head.appendChild(script);
+      });
+      await fpHtml2PdfLoader;
     }
-    const pdf=fpBuildPdfFromJpegs(jpegs);
-    const url=URL.createObjectURL(pdf),link=document.createElement('a');
-    link.href=url;link.download=exportFileBase(inv.partyName,inv.invNo)+'.pdf';
-    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }catch(e){console.error('Invoice PDF export failed:',e);appNotice(e.message||'Could not download invoice PDF.','error',7000);}
-  finally{stage?.remove();invoicePdfExportBusy=false;if(button){button.disabled=false;button.title='Download PDF';}}
+    if(typeof window.html2pdf!=='function')throw new Error('PDF engine is unavailable. Reload FinPilot and try again.');
+
+    // Use the same off-screen staging approach as the working invoice-image exporter.
+    // A fixed-position capture root can become empty in html2canvas cloned documents.
+    stage=document.createElement('div');
+    stage.id='invoice-pdf-export-stage';
+    stage.style.cssText='position:absolute;left:-10000px;top:0;width:794px;max-width:794px;margin:0;padding:0;background:#fff;color:#111;box-sizing:border-box;overflow:visible;display:block;opacity:1;visibility:visible;';
+    stage.innerHTML=buildInvoiceHTMLByTemplate(inv);
+    const pages=[...stage.querySelectorAll('.print-page')];
+    if(!pages.length)throw new Error('Invoice pages could not be prepared.');
+    pages.forEach(page=>{
+      page.style.width='794px';
+      page.style.minHeight='1123px';
+      page.style.padding='48px';
+      page.style.margin='0';
+      page.style.boxSizing='border-box';
+      page.style.backgroundColor='#ffffff';
+      page.style.color='#111111';
+      page.style.display='block';
+      page.style.visibility='visible';
+      page.style.opacity='1';
+      page.style.breakAfter='page';
+      page.style.pageBreakAfter='always';
+    });
+    pages[pages.length-1].style.breakAfter='auto';
+    pages[pages.length-1].style.pageBreakAfter='auto';
+    document.body.appendChild(stage);
+
+    if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,5000))]);
+    await Promise.all([...stage.querySelectorAll('img')].map(async img=>{
+      if(!img.complete||!img.naturalWidth){
+        if(img.src&&!img.src.startsWith('data:')&&!img.src.startsWith('blob:')){
+          try{
+            const response=await fetch(img.src,{mode:'cors'});
+            if(response.ok){const blob=await response.blob();img.src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Image could not be prepared for PDF.'));reader.readAsDataURL(blob);});}
+          }catch(_){/* Keep the invoice usable even if an optional logo cannot load. */}
+        }
+      }
+      if(img.decode)await img.decode().catch(()=>{});
+    }));
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+
+    const textContent=(stage.innerText||stage.textContent||'').replace(/\s+/g,'').trim();
+    if(!textContent||stage.scrollHeight<100)throw new Error('Invoice content is empty. Nothing was downloaded.');
+
+    const worker=window.html2pdf().set({
+      margin:0,
+      filename:exportFileBase(inv.partyName,inv.invNo)+'.pdf',
+      image:{type:'png'},
+      html2canvas:{scale:3,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0,windowWidth:1200,windowHeight:Math.max(1200,stage.scrollHeight),imageTimeout:20000},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
+      pagebreak:{mode:['css','legacy'],avoid:[]}
+    }).from(stage);
+    await worker.toCanvas();
+    const canvas=await worker.get('canvas');
+    if(!canvas||canvas.width<300||canvas.height<300)throw new Error('The invoice image could not be rendered. Please retry.');
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx)throw new Error('The PDF renderer could not read the invoice image.');
+    // Sample across the entire canvas, not just the top-left corner.
+    let ink=0;
+    const stepX=Math.max(1,Math.floor(canvas.width/80));
+    const stepY=Math.max(1,Math.floor(canvas.height/120));
+    const pixelData=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    for(let y=0;y<canvas.height&&ink<12;y+=stepY){
+      for(let x=0;x<canvas.width&&ink<12;x+=stepX){
+        const offset=(y*canvas.width+x)*4;
+        if(pixelData[offset+3]>0&&(pixelData[offset]<238||pixelData[offset+1]<238||pixelData[offset+2]<238))ink++;
+      }
+    }
+    if(ink<12)throw new Error('The invoice rendered as a blank page. No PDF was saved.');
+    await worker.toPdf().save();
+  }catch(e){
+    console.error('FinPilot PDF export failed:',e);
+    appNotice(e.message||'Could not download invoice PDF.','error',7000);
+  }finally{
+    stage?.remove();
+    if(button){button.disabled=false;button.title='Download PDF';}
+    invoicePdfExportBusy=false;
+  }
 }
 
 function printCurrentInvoice(){
@@ -5640,11 +5598,27 @@ document.addEventListener('keydown',function(e){
   if(id==='auth-otp-code'){e.preventDefault();finpilotVerifyOtp();}
   if(id==='auth-new-password'||id==='auth-confirm-password'){e.preventDefault();finpilotCompletePasswordReset();}
 });
-
-function fpToggleAuthPw(btn){const i=document.getElementById('auth-password');if(!i)return;const show=i.type==='password';i.type=show?'text':'password';btn.classList.toggle('on',show);btn.setAttribute('aria-label',show?'Hide password':'Show password');}
 </script>
 
-
+<script id="finpilot-auth-motion">
+(()=>{
+ const screen=document.getElementById('auth-screen');
+ if(!screen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let raf=0;
+ screen.addEventListener('pointermove',e=>{
+   if(raf)return;
+   raf=requestAnimationFrame(()=>{
+     const r=screen.getBoundingClientRect();
+     const x=((e.clientX-r.left)/r.width-.5)*18;
+     const y=((e.clientY-r.top)/r.height-.5)*18;
+     screen.style.setProperty('--mx',x.toFixed(2)+'px');
+     screen.style.setProperty('--my',y.toFixed(2)+'px');
+     raf=0;
+   });
+ },{passive:true});
+ screen.addEventListener('pointerleave',()=>{screen.style.setProperty('--mx','0px');screen.style.setProperty('--my','0px');},{passive:true});
+})();
+</script>
 
 
 
@@ -6353,7 +6327,7 @@ function myAiCreateContra(a){const from=String(a.from||a.from_account||'').trim(
 function myAiUpdateStock(a){const st=myAiFindStock(a.selector||{name:a.name});if(!st)throw new Error('Stock item not found.');const rows=DB.stock(),i=rows.findIndex(x=>x.id===st.id),ch=a.changes||a;if(ch.name)rows[i].name=ch.name;if(ch.rate!==undefined)rows[i].rate=Number(ch.rate)||0;if(ch.opening_qty!==undefined)rows[i].openingQty=Number(ch.opening_qty)||0;if(ch.unit!==undefined)rows[i].unit=String(ch.unit||'');rows[i].updatedAt=dashboardActualTodayBS();DB.saveStock(rows);addAudit('Stock edited by MY AI',{item:rows[i].name});return `Stock item ${rows[i].name} update bhayo. Rate: Rs. ${fmt(rows[i].rate||0)}${stockQuantityEnabled()?` · Available: ${fmtQty(getStockQuantityByName(rows[i].name))}${rows[i].unit?' '+rows[i].unit:''}`:''}.`;}
 function myAiUpdateInvoice(a){const inv=myAiFindInvoice(a.selector||{});if(!inv)throw new Error('Invoice not found.');const rows=DB.invoices(),i=rows.findIndex(x=>x.id===inv.id),ch=a.changes||{};if(ch.date_bs)rows[i].dateBS=ch.date_bs;if(ch.note!==undefined)rows[i].note=ch.note;if(ch.party_name){const p=myAiCreateParty({name:ch.party_name,address:ch.address||'',phone:ch.phone||'',panVat:ch.pan_vat||''},'customer');rows[i].partyId=p.id;rows[i].partyName=p.name;}if(ch.items){const items=myAiItems(ch.items);if(!items.length)throw new Error('Updated invoice needs valid items.');const sub=items.reduce((z,x)=>z+x.qty*x.rate,0),disc=items.reduce((z,x)=>z+x.discAmt,0);rows[i].items=items;rows[i].sub=sub;rows[i].disc=disc;rows[i].net=sub-disc;rows[i].grandTotal=Math.round(sub-disc);}DB.saveInvoices(rows);DB.saveJournal(DB.journal().filter(j=>j.refId!==inv.id));addJournalEntry(rows[i].dateBS,rows[i].partyName,`Sales Invoice ${rows[i].invNo}`,'Accounts Receivable','Sales',Number(rows[i].grandTotal??rows[i].net)||0,rows[i].id,false,'invoice');addAudit('Invoice edited by MY AI',{invoice:rows[i].invNo});return `Bill ${rows[i].invNo} update bhayo. Party: ${rows[i].partyName} · Total: Rs. ${fmt(rows[i].grandTotal??rows[i].net??0)}.`;}
 function myAiUpdatePayment(a){const pay=myAiFindPayment(a.selector||{});if(!pay)throw new Error('Payment not found.');const rows=DB.payments(),i=rows.findIndex(x=>x.id===pay.id),ch=a.changes||{};if(ch.amount!==undefined)rows[i].amount=Number(ch.amount)||0;if(ch.discount!==undefined)rows[i].discount=Number(ch.discount)||0;if(ch.method!==undefined)rows[i].method=String(ch.method||'Cash');if(ch.receipt!==undefined)rows[i].receipt=String(ch.receipt||'');if(ch.note!==undefined)rows[i].note=String(ch.note||'');if(ch.date_bs)rows[i].dateBS=ch.date_bs;DB.savePayments(rows);DB.saveJournal(DB.journal().filter(j=>j.refId!==pay.id));addJournalEntry(rows[i].dateBS,rows[i].partyName,`Payment Received (${rows[i].method})${rows[i].receipt?' Ref:'+rows[i].receipt:''}`,rows[i].method,'Accounts Receivable',rows[i].amount,rows[i].id,false,'payment');if(rows[i].discount>0)addJournalEntry(rows[i].dateBS,rows[i].partyName,'Discount Allowed','Discount','Accounts Receivable',rows[i].discount,rows[i].id,false,'payment');updateInvoiceStatusFIFO(rows[i].partyId);addAudit('Payment edited by MY AI',{party:rows[i].partyName,amount:rows[i].amount});return `${rows[i].partyName} ko payment update bhayo: Rs. ${fmt(rows[i].amount)} ${rows[i].method} bata${rows[i].receipt?' · Ref '+rows[i].receipt:''}.`;}
-async function myAiExecuteAction(a){if(window.fpReadOnlyMode&&['create_invoice','record_payment','create_purchase','create_sales_return','record_supplier_payment','create_voucher','create_journal','create_contra'].includes(a.type)){fpReadOnlyWriteBlocked('ai');throw new Error('Your plan has expired. Renew to create or change records.');}switch(a.type){case'create_invoice':return await myAiCreateInvoice(a);case'view_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');return myAiInvoiceDetails(x);}case'record_payment':return myAiRecordPayment(a);case'create_purchase':return myAiCreateVoucher('purchase',a);case'create_sales_return':return myAiCreateVoucher('sales-return',a);case'create_purchase_return':return myAiCreateVoucher('purchase-return',a);case'record_supplier_payment':return myAiSupplierPayment(a);case'create_contra':return myAiCreateContra(a);case'update_stock':return myAiUpdateStock(a);case'update_invoice':return myAiUpdateInvoice(a);case'update_payment':return myAiUpdatePayment(a);case'delete_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');DB.saveInvoices(DB.invoices().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));addAudit('Invoice deleted by MY AI',{invoice:x.invNo});return `Bill ${x.invNo} delete bhayo.`;}case'delete_payment':{const x=myAiFindPayment(a.selector||{});if(!x)throw new Error('Payment not found.');DB.savePayments(DB.payments().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));updateInvoiceStatusFIFO(x.partyId);addAudit('Payment deleted by MY AI',{party:x.partyName,amount:x.amount});return `${x.partyName} ko payment record delete bhayo (Rs. ${fmt(x.amount)}).`;}case'delete_stock':{const x=myAiFindStock(a.selector||{name:a.name});if(!x)throw new Error('Stock item not found.');DB.saveStock(DB.stock().filter(y=>y.id!==x.id));addAudit('Stock deleted by MY AI',{item:x.name});return `Stock item ${x.name} delete bhayo.`;}case'print_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');setTimeout(()=>printInvoice(x.id),100);return `Bill ${x.invNo} ko print dialog kholiyo.`;}case'navigate':{const sec=String(a.section||'dashboard');if(document.getElementById('sec-'+sec))nav(sec,document.querySelector(`nav a[onclick*="'${sec}'"]`));return `${sec} section kholiyo.`;}default:throw new Error(`Unsupported MY AI action: ${a.type||'unknown'}`);}}
+async function myAiExecuteAction(a){switch(a.type){case'create_invoice':return await myAiCreateInvoice(a);case'view_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');return myAiInvoiceDetails(x);}case'record_payment':return myAiRecordPayment(a);case'create_purchase':return myAiCreateVoucher('purchase',a);case'create_sales_return':return myAiCreateVoucher('sales-return',a);case'create_purchase_return':return myAiCreateVoucher('purchase-return',a);case'record_supplier_payment':return myAiSupplierPayment(a);case'create_contra':return myAiCreateContra(a);case'update_stock':return myAiUpdateStock(a);case'update_invoice':return myAiUpdateInvoice(a);case'update_payment':return myAiUpdatePayment(a);case'delete_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');DB.saveInvoices(DB.invoices().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));addAudit('Invoice deleted by MY AI',{invoice:x.invNo});return `Bill ${x.invNo} delete bhayo.`;}case'delete_payment':{const x=myAiFindPayment(a.selector||{});if(!x)throw new Error('Payment not found.');DB.savePayments(DB.payments().filter(y=>y.id!==x.id));DB.saveJournal(DB.journal().filter(j=>j.refId!==x.id));updateInvoiceStatusFIFO(x.partyId);addAudit('Payment deleted by MY AI',{party:x.partyName,amount:x.amount});return `${x.partyName} ko payment record delete bhayo (Rs. ${fmt(x.amount)}).`;}case'delete_stock':{const x=myAiFindStock(a.selector||{name:a.name});if(!x)throw new Error('Stock item not found.');DB.saveStock(DB.stock().filter(y=>y.id!==x.id));addAudit('Stock deleted by MY AI',{item:x.name});return `Stock item ${x.name} delete bhayo.`;}case'print_invoice':{const x=myAiFindInvoice(a.selector||{});if(!x)throw new Error('Invoice not found.');setTimeout(()=>printInvoice(x.id),100);return `Bill ${x.invNo} ko print dialog kholiyo.`;}case'navigate':{const sec=String(a.section||'dashboard');if(document.getElementById('sec-'+sec))nav(sec,document.querySelector(`nav a[onclick*="'${sec}'"]`));return `${sec} section kholiyo.`;}default:throw new Error(`Unsupported MY AI action: ${a.type||'unknown'}`);}}
 function myAiRomanError(error,actionType=''){
   const raw=String(error?.message||error||'').toLowerCase();
   if(/invoice needs at least one valid item|at least one valid item/.test(raw))return 'Bill banauna kamtima euta valid item chahinchha.';
@@ -6568,7 +6542,7 @@ const fxRVB=refreshVisibleCloudData;refreshVisibleCloudData=function(k=[]){fxRVB
 (function(){fxMountPeriod('ex','fxExpRender');fxMountPeriod('pl','fxPnl');fxPrefs();
  const bar=document.querySelector('.workspace-bar');if(bar){const first=bar.firstElementChild,meta=bar.querySelector('.workspace-meta');
   if(first)first.insertAdjacentHTML('afterbegin','<button class="fx-ibtn" onclick="fxToggleSide()" title="Collapse sidebar" aria-label="Collapse sidebar">☰</button> ');
-  if(meta)meta.insertAdjacentHTML('afterbegin','<button class="fx-ibtn fx-wide" onclick="fxCmd()" title="Search (Ctrl+K)">⌕ Search <kbd>Ctrl K</kbd></button>')}
+  if(meta)meta.insertAdjacentHTML('afterbegin','<button class="fx-ibtn fx-wide" onclick="fxCmd()" title="Search (Ctrl+K)">⌕ Search <kbd>Ctrl K</kbd></button><button class="fx-ibtn" onclick="fxThemeUI()" title="Themes">🎨</button>')}
  document.querySelectorAll('#sidebar ul li a').forEach(a=>{a.title=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()});
  const st=document.querySelector('#sec-dashboard .page-header .flex-gap');if(st)st.insertAdjacentHTML('afterbegin','<button class="btn btn-secondary" onclick="nav(\'expenses\',null)">➕ Expense</button>')})();
 
@@ -6981,30 +6955,89 @@ let fp3DueAll=false,fp3DueT=null;
 function fp3DueSoon(){clearTimeout(fp3DueT);fp3DueT=setTimeout(()=>{fp3DueAll=false;renderDueDetails()},220)}
 function fp3DueShowAll(){fp3DueAll=true;renderDueDetails()}
 function getFilteredDueRows(){
-  const v=id=>document.getElementById(id)?.value||'';
-  const qParty=v('due-party-search').toLowerCase(),qAddr=v('due-address-search').toLowerCase(),qDate=v('due-date-search').trim(),minDays=parseInt(v('due-days-filter'))||0;
-  const invs=DB.invoices(),pays=DB.payments(),vs=DB.vouchers(),pm={};DB.parties().forEach(p=>pm[p.id]=p);
-  const byP={},pool={};
-  invs.forEach(i=>{(byP[i.partyId]=byP[i.partyId]||[]).push(i)});
-  pays.forEach(p=>{pool[p.partyId]=(pool[p.partyId]||0)+(p.amount||0)+(p.discount||0)});
-  vs.forEach(x=>{if(x.type==='sales-return')pool[x.partyId]=(pool[x.partyId]||0)+(x.total||0)});
-  const today=getTodayBS(),[ty,tm,td]=String(today).split('-').map(Number);
-  const daysOf=d=>{if(!d||d>=today)return 0;const [y,m,dd]=d.split('-').map(Number);return Math.max(0,(ty-y)*365+(tm-m)*30+(td-dd))};
+  const val=id=>document.getElementById(id)?.value||'';
+  const qParty=val('due-party-search').trim().toLocaleLowerCase();
+  const qAddr=val('due-address-search').trim().toLocaleLowerCase();
+  const qDate=val('due-date-search').trim();
+  const minDays=parseInt(val('due-days-filter'),10)||0;
+  const invoices=DB.invoices(), payments=DB.payments(), vouchers=DB.vouchers(), parties=DB.parties();
+  const partyMap=new Map(parties.map(p=>[p.id,p]));
+  const invoiceGroups=new Map(), paymentGroups=new Map(), returnGroups=new Map();
+  const num=x=>{const n=Number(x);return Number.isFinite(n)&&n>0?n:0};
+
+  invoices.forEach(inv=>{
+    if(!inv.partyId)return;
+    if(!invoiceGroups.has(inv.partyId))invoiceGroups.set(inv.partyId,[]);
+    invoiceGroups.get(inv.partyId).push(inv);
+  });
+  payments.forEach(pay=>{
+    if(!pay.partyId)return;
+    if(!paymentGroups.has(pay.partyId))paymentGroups.set(pay.partyId,[]);
+    paymentGroups.get(pay.partyId).push(pay);
+  });
+  vouchers.forEach(v=>{
+    if(v.type!=='sales-return'||!v.partyId)return;
+    returnGroups.set(v.partyId,(returnGroups.get(v.partyId)||0)+num(v.total));
+  });
+
   const rows=[];
-  Object.keys(byP).forEach(pid=>{
-    const list=byP[pid].slice().sort((a,b)=>(a.dateBS||'').localeCompare(b.dateBS||'')),paidMap={};let left=pool[pid]||0;
-    for(const i of list){const t=i.grandTotal||i.net||0,a=left>0?Math.min(left,t):0;paidMap[i.id]=a;left-=a}
+  invoiceGroups.forEach((partyInvoices,pid)=>{
+    const list=partyInvoices.slice().sort((a,b)=>String(a.dateBS||'').localeCompare(String(b.dateBS||''))||String(a.invNo||'').localeCompare(String(b.invNo||''),undefined,{numeric:true}));
+    const totals=new Map(list.map(inv=>[inv.id,num(inv.grandTotal??inv.net??inv.total)]));
+    const paidMap=new Map(list.map(inv=>[inv.id,0]));
+    const linked=[],unlinked=[];
+
+    // Apply payments explicitly linked to an invoice first. Only unlinked
+    // payments are distributed FIFO across the party's outstanding invoices.
+    (paymentGroups.get(pid)||[]).forEach(pay=>{
+      const amount=num(pay.amount)+num(pay.discount);
+      if(amount<=0)return;
+      if(pay.refInvId&&totals.has(pay.refInvId))linked.push({id:pay.refInvId,amount});
+      else unlinked.push(amount);
+    });
+    let linkedOverflow=0;
+    linked.forEach(x=>{
+      const total=totals.get(x.id)||0, current=paidMap.get(x.id)||0;
+      const applied=Math.min(x.amount,Math.max(0,total-current));
+      paidMap.set(x.id,current+applied);
+      linkedOverflow+=Math.max(0,x.amount-applied);
+    });
+
+    // Credit notes / sales returns and any excess linked receipts are
+    // account-level credits, distributed FIFO to remaining invoice balances.
+    let pool=unlinked.reduce((a,b)=>a+b,0)+linkedOverflow+(returnGroups.get(pid)||0);
     list.forEach(inv=>{
-      const party=pm[inv.partyId]||{name:inv.partyName||'',address:''};
-      if(qParty&&!(party.name||'').toLowerCase().includes(qParty))return;
-      if(qAddr&&!(party.address||'').toLowerCase().includes(qAddr))return;
-      if(qDate&&!(inv.dateBS||'').startsWith(qDate))return;
-      const paid=paidMap[inv.id]||0,total=inv.grandTotal||inv.net||0,due=Math.max(0,total-paid);if(due<=0)return;
-      const days=daysOf(inv.dateBS||'');if(minDays>0&&days<minDays)return;
-      rows.push({partyName:party.name,address:party.address||'',invNo:inv.invNo,dateBS:inv.dateBS||'',days,total,paid,due,status:paid<=0?'Unpaid':paid<total?'Partial':'Paid'});
+      const total=totals.get(inv.id)||0;
+      const already=Math.min(total,paidMap.get(inv.id)||0);
+      paidMap.set(inv.id,already);
+    });
+    for(const inv of list){
+      if(pool<=0)break;
+      const total=totals.get(inv.id)||0;
+      const outstanding=Math.max(0,total-(paidMap.get(inv.id)||0));
+      const applied=Math.min(pool,outstanding);
+      paidMap.set(inv.id,(paidMap.get(inv.id)||0)+applied);
+      pool-=applied;
+    }
+
+    const party=partyMap.get(pid)||{name:list[0]?.partyName||'',address:list[0]?.partyAddress||''};
+    if(qParty&&!(party.name||'').toLocaleLowerCase().includes(qParty))return;
+    if(qAddr&&!(party.address||'').toLocaleLowerCase().includes(qAddr))return;
+
+    list.forEach(inv=>{
+      const date=String(inv.dateBS||'');
+      if(qDate&&!date.startsWith(qDate))return;
+      const total=totals.get(inv.id)||0;
+      const paid=Math.min(total,paidMap.get(inv.id)||0);
+      const due=Math.max(0,total-paid);
+      if(due<=0.009)return;
+      const days=typeof bsDaysDiff==='function'?Math.max(0,bsDaysDiff(date)):0;
+      if(minDays>0&&days<minDays)return;
+      rows.push({partyName:party.name||inv.partyName||'',address:party.address||inv.partyAddress||'',invNo:inv.invNo||'',dateBS:date,days,total,paid,due,status:paid<=0.009?'Unpaid':'Partial'});
     });
   });
-  rows.sort((a,b)=>a.dateBS.localeCompare(b.dateBS));return rows;
+  rows.sort((a,b)=>String(a.dateBS).localeCompare(String(b.dateBS))||String(a.invNo).localeCompare(String(b.invNo),undefined,{numeric:true}));
+  return rows;
 }
 function fp3RenderDueInner(){
   const daysSel=fp3E('due-days-filter');
@@ -7097,7 +7130,7 @@ const FP3_RCPT_DEF={auto:true,range:100,prefix:'',pad:1};
 function fp3RcptCfg(){const c={...FP3_RCPT_DEF,...(DB.settings().rcptFmt||{})};c.range=Math.max(1,Math.floor(Number(c.range))||100);c.pad=Math.min(8,Math.max(1,Math.floor(Number(c.pad))||1));c.prefix=String(c.prefix||'');return c}
 function fp3NextReceipt(c=fp3RcptCfg()){
   if(!c.auto)return '';
-  const re=new RegExp('^'+c.prefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\d+)$');
+  const re=new RegExp('^'+c.prefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)$');
   const pays=DB.payments().slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));let last=0;
   for(const p of pays){const m=re.exec(String(p.receipt||'').trim());if(m){last=+m[1];break}}
   let n=last+1;if(n>c.range||n<1)n=1;
@@ -7155,17 +7188,9 @@ async function fpOpenUserWorkspace(user){
     if(!fpSubCanEnter(fpSubscription)&&fpSubscription.status!=='expired'){fpShowSubscriptionGate();return;}
   }catch(e){console.error('FinPilot subscription bootstrap failed',e);authMessage('Subscription service is not ready: '+e.message,'error');return;}
   const fpExpired=fpSubscription.status==='expired'||(fpSubscription.status==='trial'&&new Date(fpSubscription.trial_ends_at)<=new Date())||(fpSubscription.status==='active'&&fpSubscription.paid_until&&new Date(fpSubscription.paid_until)<=new Date());
-  window.fpReadOnlyMode=!!fpExpired;
   document.body.classList.toggle('fp-readonly',!!fpExpired);
   document.body.classList.add('fp-authenticated');
-  if(fpExpired){
-    let b=document.getElementById('fp-readonly-banner');
-    if(!b){b=document.createElement('div');b.id='fp-readonly-banner';b.style.cssText='position:sticky;top:0;z-index:5000;background:#fff2d8;color:#704b00;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:13px Arial';document.body.prepend(b);}
-    b.innerHTML=`<span><strong>Your FinPilot plan has expired.</strong> You can view, print and export existing records, and edit Settings. Creating or changing financial records is disabled.</span><button onclick="fpShowSubscriptionGate()" class="btn btn-primary btn-sm fp-readonly-allowed">Renew Now</button>`;
-  }else{
-    window.fpReadOnlyNoticeShown=false;
-    document.getElementById('fp-readonly-banner')?.remove();
-  }
+  if(fpExpired){document.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);document.querySelectorAll('button').forEach(btn=>{const a=btn.getAttribute('onclick')||'';if(/print|download|export|saveInvoiceAsImage|openReceiptModal|editInvoice|fpOpenSubscriptionModal|fpSalaryPrint/i.test(a)){btn.classList.add('fp-readonly-allowed');}else btn.disabled=true;});let b=document.getElementById('fp-readonly-banner');if(!b){b=document.createElement('div');b.id='fp-readonly-banner';b.style.cssText='position:sticky;top:0;z-index:5000;background:#fff2d8;color:#704b00;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;font:13px Arial';document.body.prepend(b);}b.innerHTML=`<span>Your subscription has ended due to which your data is now read only. Please renew to keep using Finpilot.</span><span style="display:flex;gap:8px"><button onclick="fpShowSubscriptionGate()" class="btn btn-primary btn-sm fp-readonly-allowed">Renew</button><button aria-label="Close" onclick="this.closest('#fp-readonly-banner').remove()" class="btn btn-secondary btn-sm">✕</button></span>`;}else document.getElementById('fp-readonly-banner')?.remove();
   document.getElementById('auth-screen').hidden=true;
   document.getElementById('fp-subscription-gate').hidden=true;
   document.getElementById('app').hidden=false;
@@ -7222,7 +7247,7 @@ async function fpOpenAdminPanel(user){
   finally{fpAdminOpening=false;}
 }
 async function fpAdminRefresh(){const current=document.querySelector('.fp-admin-view.active')?.dataset.view||'overview';try{fpAdminData=await fpAdminCall('dashboard');fpRenderAdmin();fpAdminTab(current);}catch(e){fpAdminToast(e.message,'error');}}
-function fpAdminToast(msg,type='ok'){appNotice(String(msg||''),type==='error'?'error':type==='warning'?'warning':'success',5200);}
+function fpAdminToast(msg,type='ok'){const el=document.getElementById('fp-admin-toast');if(!el)return;el.textContent=msg;el.className='fp-admin-note';el.style.display='block';el.style.borderColor=type==='error'?'#efb9c1':'#cce7e6';el.style.background=type==='error'?'#fff1f2':'#edf8f8';}
 function fpAdminTab(name){document.querySelectorAll('.fp-admin-side-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.fp-admin-view').forEach(v=>v.classList.toggle('active',v.dataset.view===name));}
 function fpAdminRenderSubscriptions(){const rows=fpAdminData?.subscriptions||[];if(!rows.length)return '<div class="fp-admin-empty">No subscriptions yet.</div>';return `<div class="fp-admin-table"><table><thead><tr><th>Company</th><th>Account ID</th><th>Email</th><th>Phone</th><th>PAN / VAT</th><th>Status</th><th>Trial ends</th><th>Paid until</th><th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${fpEscape(r.company_name||'—')}</b><div class="fp-admin-muted">${fpEscape(r.address||'')}</div></td><td class="mono">${fpEscape(r.guest_code||r.user_id)}</td><td>${fpEscape(r.contact_email||r.email||'—')}</td><td>${fpEscape(r.phone||'—')}</td><td>${fpEscape(r.pan_vat||'—')}</td><td>${fpStatusBadge(r.status)}</td><td>${fpDateLabel(r.trial_ends_at)}</td><td>${fpDateLabel(r.paid_until)}</td><td class="fp-admin-actions-cell"><button class="btn btn-secondary btn-sm" onclick="fpAdminEditSubscription('${r.user_id}')">Manage</button> ${r.is_guest?`<button class="btn btn-secondary btn-sm" onclick="fpAdminCloseGuest('${r.user_id}',${!r.is_closed})">${r.is_closed?'Reopen guest':'Close guest'}</button>`:''} <button class="btn btn-danger btn-sm" onclick="fpAdminDeleteUser('${r.user_id}')">Delete</button> <button class="btn btn-secondary btn-sm" onclick="fpAdminFeature('${r.user_id}')">Features</button></td></tr>`).join('')}</tbody></table></div>`;}
 function fpAdminRenderPayments(){const rows=fpAdminData?.payments||[];if(!rows.length)return '<div class="fp-admin-empty">No payment submissions yet.</div>';return `<div class="fp-admin-table"><table><thead><tr><th>Submitted</th><th>Company</th><th>Contact</th><th>Method</th><th>Transaction ID</th><th>Amount</th><th>Status</th><th>Review</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${fpDateLabel(r.created_at)}</td><td><b>${fpEscape(r.company_name||'—')}</b><div class="fp-admin-muted">PAN/VAT: ${fpEscape(r.pan_vat||'—')}</div></td><td>${fpEscape(r.contact_email||'—')}<br>${fpEscape(r.phone||'—')}</td><td>${fpEscape((fpAdminData?.payment_methods||[]).find(m=>m.method_key===r.payment_method)?.display_name||r.payment_method||'—')}</td><td class="mono">${fpEscape(r.transaction_id||'')}</td><td>NPR ${Number(r.amount||0).toLocaleString('en-IN')}</td><td>${fpStatusBadge(r.status)}</td><td class="fp-admin-actions-cell">${r.status==='pending'?`<button class="btn btn-green btn-sm" onclick="fpAdminReviewPayment('${r.id}','approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="fpAdminReviewPayment('${r.id}','rejected')">Reject</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>`;}
@@ -7234,22 +7259,20 @@ function fpRenderAdmin(){
  <section class="fp-admin-view active" data-view="overview"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">OVERVIEW</span><h2>Good to see you.</h2><p>Here is what is happening across FinPilot today.</p></div><button class="btn btn-primary" onclick="fpAdminTab('notices')">＋ Compose notice</button></div><div class="fp-admin-kpis"><div class="fp-admin-kpi"><span>Total accounts</span><b>${subs.length.toLocaleString()}</b><small>All customer workspaces</small></div><div class="fp-admin-kpi"><span>Active subscriptions</span><b>${active.toLocaleString()}</b><small>Currently paid</small></div><div class="fp-admin-kpi"><span>Free trials</span><b>${trials.toLocaleString()}</b><small>Trial accounts</small></div><div class="fp-admin-kpi"><span>Approved revenue</span><b>NPR ${revenue.toLocaleString('en-IN')}</b><small>From reviewed payments</small></div></div><div class="fp-admin-overview-grid"><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Subscription health</h3><p>Current account distribution</p></div><button class="btn btn-secondary btn-sm" onclick="fpAdminTab('users')">View users →</button></div><div class="fp-admin-health"><div><b>${active}</b><span>Active</span></div><div><b>${trials}</b><span>Trial</span></div><div><b>${expired}</b><span>Expired</span></div><div><b>${subs.filter(x=>x.status==='suspended').length}</b><span>Suspended</span></div></div><div class="fp-admin-progress"><span style="width:${subs.length?Math.min(100,active/subs.length*100):0}%"></span></div><p class="fp-admin-muted">${subs.length?Math.round(active/subs.length*100):0}% of listed accounts are currently active.</p></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Needs attention</h3><p>Items waiting for review</p></div></div><div class="fp-admin-attention"><button onclick="fpAdminTab('payments')"><span>Pending payments</span><b>${pending}</b></button><button onclick="fpAdminTab('deletions')"><span>Deletion requests</span><b>${deletePending}</b></button><button onclick="fpAdminTab('users')"><span>Expired accounts</span><b>${expired}</b></button></div></div></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Latest payment submissions</h3><p>Recent customer payment activity</p></div><button class="btn btn-secondary btn-sm" onclick="fpAdminTab('payments')">All payments →</button></div>${fpAdminRenderPayments()}</div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Recent email campaigns</h3><p>Bulk notices sent from FinPilot</p></div><button class="btn btn-secondary btn-sm" onclick="fpAdminTab('notices')">Campaign history →</button></div>${fpAdminRenderNotices()}</div></section>
  <section class="fp-admin-view" data-view="users"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">CUSTOMER MANAGEMENT</span><h2>Users & subscriptions</h2><p>Manage access, trial periods and renewals.</p></div><button class="btn btn-secondary" onclick="fpAdminExportUsers()">↓ Export CSV</button></div><div class="fp-admin-card"><div class="fp-admin-toolbar"><input id="fp-admin-sub-search" placeholder="Search company, email, phone or PAN/VAT" oninput="fpAdminFilterSubscriptions()"><select id="fp-admin-status-filter" onchange="fpAdminFilterSubscriptions()"><option value="all">All statuses</option><option value="active">Active</option><option value="trial">Trial</option><option value="expired">Expired</option><option value="suspended">Suspended</option></select></div><div id="fp-admin-sub-table">${fpAdminRenderSubscriptions()}</div></div></section>
  <section class="fp-admin-view" data-view="payments"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">PAYMENT OPERATIONS</span><h2>Payment reviews</h2><p>Verify transaction references and activate subscriptions.</p></div></div><div class="fp-admin-card">${fpAdminRenderPayments()}</div></section>
- <section class="fp-admin-view" data-view="notices"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">COMMUNICATIONS</span><h2>Email notices</h2><p>Send product updates and account announcements.</p></div></div><div class="fp-admin-card"><h3>Compose campaign</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Recipients</label><select id="fp-notice-target" onchange="fpAdminNoticeTargetChange()"><option value="all">All users</option><option value="active">Active subscriptions</option><option value="trial">Trial users</option><option value="expired">Expired accounts</option><option value="suspended">Suspended accounts</option><option value="selected">Selected users</option></select></div><div class="form-group"><label>Email subject</label><input id="fp-notice-subject" maxlength="180" placeholder="Important FinPilot update"></div><div class="form-group"><label>Load saved template</label><select id="fp-notice-template" onchange="fpAdminUseNoticeTemplate(this.value)"><option value="">Choose a saved template…</option>${(d.email_templates||[]).map(t=>`<option value="${fpEscape(t.id)}">${fpEscape(t.name)}</option>`).join('')}</select></div></div><div id="fp-notice-selected-wrap" class="form-group" hidden><label>Select users (Ctrl / Shift for multiple)</label><select id="fp-notice-user-ids" multiple size="7">${subs.map(s=>`<option value="${fpEscape(s.user_id)}">${fpEscape(s.company_name||s.contact_email||s.email||s.user_id)} · ${fpEscape(s.contact_email||s.email||'No email')}</option>`).join('')}</select></div><div class="form-group"><label>HTML / CSS / JavaScript notice editor</label><textarea id="fp-notice-message" rows="14" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;min-height:300px" placeholder="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;style&gt;/* Email styles */&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Hello {name}&lt;/h1&gt;&lt;script&gt;/* Optional script. Most email clients block JavaScript. */&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></textarea><small class="fp-admin-muted">Use HTML and inline CSS for email compatibility. JavaScript is included in the source but most email clients block it. Maximum 500 recipients per campaign.</small></div><div class="fp-admin-card" style="background:var(--surface2);box-shadow:none"><b>Available template keywords</b><div id="fp-notice-keywords" class="fp-admin-keywords"><code>{name}</code> Party / company name · <code>{email}</code> recipient email · <code>{subscription}</code> subscription type · <code>{status}</code> account status · <code>{plan}</code> current plan · <code>{phone}</code> contact number · <code>{pan}</code> PAN/VAT · <code>{paid_until}</code> subscription expiry · <code>{trial_ends}</code> trial expiry</div><small class="fp-admin-muted">Keywords are intended to be replaced separately for each recipient using their matching email address. This requires the subscription-api send_notice handler to perform per-recipient substitution.</small></div><div class="flex-gap"><button class="btn btn-primary" id="fp-notice-send-btn" onclick="fpAdminSendNotice()">Send email campaign</button><button class="btn btn-secondary" onclick="fpAdminPreviewNotice()">Preview</button><input id="fp-notice-template-name" placeholder="Template name" style="max-width:220px"><button class="btn btn-secondary" onclick="fpAdminSaveNoticeAsTemplate()">Save as template</button></div></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Campaign history</h3><p>Delivery totals and recent activity</p></div></div>${fpAdminRenderNotices()}</div></section>
- <section class="fp-admin-view" data-view="plan"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">BILLING CONFIGURATION</span><h2>Plans & payment QR</h2><p>Changes here appear on the customer subscription page.</p></div></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Multiple subscription plans</h3><p>Create and manage monthly, quarterly, half-yearly and annual plans.</p></div><button class="btn btn-primary" onclick="fpPlanEditor()">＋ Add plan</button></div><div id="fp-admin-plans-list">${(d.plans||[]).map(x=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(x.name)}</b><div class="fp-admin-muted">NPR ${Number(x.price).toLocaleString('en-IN')} · ${Number(x.duration_days)} days · ${x.is_active?'Active':'Inactive'}</div></div><div class="flex-gap"><button class="btn btn-secondary btn-sm" onclick="fpPlanEditor('${x.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="fpAdminDeletePlan('${x.id}')">Delete</button></div></div>`).join('')||'<div class="fp-admin-empty">No plans created yet.</div>'}</div></div><div class="fp-admin-card"><h3>Payment methods & QR codes</h3><p class="fp-admin-muted" style="margin-bottom:14px">Add or remove customer payment methods. Upload a QR image for every method that uses QR payment.</p><div class="fp-admin-form-grid"><div class="form-group"><label>New method key</label><input id="fp-method-key" placeholder="bank_transfer (letters, numbers, underscore)"></div><div class="form-group"><label>Display name</label><input id="fp-method-name" placeholder="Bank Transfer / Wallet"></div></div><button class="btn btn-primary btn-sm" onclick="fpAdminSaveMethod()">＋ Add payment method</button><div id="fp-admin-method-list" style="margin-top:14px">${(d.payment_methods||[]).map(m=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(m.display_name)}</b><div class="fp-admin-muted">${fpEscape(m.method_key)} · ${m.is_active?'Active':'Inactive'} ${m.is_default?'· Default':''}</div></div><div class="flex-gap"><button class="btn btn-secondary btn-sm" onclick="fpAdminSetDefaultMethod('${fpEscape(m.method_key)}')">☆ Set default</button><button class="btn btn-danger btn-sm" onclick="fpAdminDeleteMethod('${m.id}')">Remove</button></div></div><div class="fp-admin-qr-upload" style="margin:8px 0 14px"><label>QR image for ${fpEscape(m.display_name)}</label><input type="file" id="fp-admin-qr-${fpEscape(m.method_key)}" accept="image/png,image/jpeg,image/webp"><button class="btn btn-secondary btn-sm" onclick="fpAdminUploadMethodQR('${fpEscape(m.method_key)}')">Upload / replace QR</button></div>`).join('')||'<div class="fp-admin-empty">No payment methods configured.</div>'}</div></div><div class="fp-admin-card"><h3>Default subscription plan</h3><p class="fp-admin-muted">Mark one active plan as the starred default shown first to customers.</p><div class="fp-admin-plan-row"><select id="fp-admin-default-plan">${(d.plans||[]).filter(x=>x.is_active).map(x=>`<option value="${fpEscape(x.id)}" ${x.is_default?'selected':''}>${fpEscape(x.name)} · NPR ${Number(x.price).toLocaleString('en-IN')}</option>`).join('')}</select><button class="btn btn-secondary btn-sm" onclick="fpAdminSetDefaultPlan()">☆ Set starred default</button></div></div></section>
+ <section class="fp-admin-view" data-view="notices"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">COMMUNICATIONS</span><h2>Email notices</h2><p>Send product updates and account announcements.</p></div></div><div class="fp-admin-card"><h3>Compose campaign</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Recipients</label><select id="fp-notice-target" onchange="fpAdminNoticeTargetChange()"><option value="all">All users</option><option value="active">Active subscriptions</option><option value="trial">Trial users</option><option value="expired">Expired accounts</option><option value="suspended">Suspended accounts</option><option value="selected">Selected users</option></select></div><div class="form-group"><label>Email subject</label><input id="fp-notice-subject" maxlength="180" placeholder="Important FinPilot update"></div></div><div id="fp-notice-selected-wrap" class="form-group" hidden><label>Select users (Ctrl / Shift for multiple)</label><select id="fp-notice-user-ids" multiple size="7">${subs.map(s=>`<option value="${fpEscape(s.user_id)}">${fpEscape(s.company_name||s.contact_email||s.email||s.user_id)} · ${fpEscape(s.contact_email||s.email||'No email')}</option>`).join('')}</select></div><div class="form-group"><label>Message</label><textarea id="fp-notice-message" rows="7" maxlength="8000" placeholder="Write your announcement here. Keep it clear and useful."></textarea><small class="fp-admin-muted">Sent as a branded FinPilot email. Maximum 500 recipients per campaign.</small></div><div class="flex-gap"><button class="btn btn-primary" id="fp-notice-send-btn" onclick="fpAdminSendNotice()">Send email campaign</button><button class="btn btn-secondary" onclick="fpAdminPreviewNotice()">Preview</button></div></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Campaign history</h3><p>Delivery totals and recent activity</p></div></div>${fpAdminRenderNotices()}</div></section>
+ <section class="fp-admin-view" data-view="plan"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">BILLING CONFIGURATION</span><h2>Plans & payment QR</h2><p>Changes here appear on the customer subscription page.</p></div></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Multiple subscription plans</h3><p>Create and manage monthly, quarterly, half-yearly and annual plans.</p></div><button class="btn btn-primary" onclick="fpPlanEditor()">＋ Add plan</button></div><div id="fp-admin-plans-list">${(d.plans||[]).map(x=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(x.name)}</b><div class="fp-admin-muted">NPR ${Number(x.price).toLocaleString('en-IN')} · ${Number(x.duration_days)} days · ${x.is_active?'Active':'Inactive'}</div></div><div class="flex-gap"><button class="btn btn-secondary btn-sm" onclick="fpPlanEditor('${x.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="fpAdminDeletePlan('${x.id}')">Delete</button></div></div>`).join('')||'<div class="fp-admin-empty">No plans created yet.</div>'}</div></div><div class="fp-admin-card"><h3>Payment QR codes</h3><p class="fp-admin-muted" style="margin-bottom:16px">Upload PNG, JPG or WebP images up to 4 MB. Mobile Banking is selected by default for customers.</p><div class="fp-admin-qr-grid"><div class="fp-admin-qr-upload"><b>Mobile Banking / Other Wallets</b><img id="fp-admin-qr-wallet-preview" src="${fpEscape(plan.qr_wallet_url||'images/paymentqr.jpg')}" onerror="this.style.display='none'"><input type="file" id="fp-admin-qr-wallet" accept="image/png,image/jpeg,image/webp"><button class="btn btn-secondary btn-sm" onclick="fpAdminUploadQR('wallet')">Upload mobile banking QR</button></div><div class="fp-admin-qr-upload"><b>eSewa</b><img id="fp-admin-qr-esewa-preview" src="${fpEscape(plan.qr_esewa_url||'images/esewa.jpg')}" onerror="this.style.display='none'"><input type="file" id="fp-admin-qr-esewa" accept="image/png,image/jpeg,image/webp"><button class="btn btn-secondary btn-sm" onclick="fpAdminUploadQR('esewa')">Upload eSewa QR</button></div></div></div></section>
  <section class="fp-admin-view" data-view="deletions"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">ACCOUNT REQUESTS</span><h2>Deletion requests</h2><p>Review requests before permanently deleting customer accounts.</p></div></div><div class="fp-admin-card">${fpAdminRenderDeletions()}</div></section>
  <section class="fp-admin-view" data-view="contacts"><div class="fp-admin-heading"><div><h2>Contact inbox</h2><p>Messages and uploaded files from users.</p></div></div><div class="fp-admin-card">${(d.contacts||[]).map(c=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(c.name)} · ${fpEscape(c.phone)}</b><div class="fp-admin-muted">${fpEscape(c.email)} · ${fpDateLabel(c.created_at)}</div><p>${fpEscape(c.message)}</p>${c.attachment_path?`<button class="btn btn-secondary btn-sm" onclick="fpAdminContactFile('${c.id}')">View attachment</button>`:''}</div><button class="btn btn-danger btn-sm" onclick="fpAdminDeleteContact('${c.id}')">Delete</button></div>`).join('')||'<div class="fp-admin-empty">No contact messages.</div>'}</div></section>
  <section class="fp-admin-view" data-view="admins"><div class="fp-admin-heading"><div><h2>Administrators & roles</h2><p>Invite staff and assign restricted access.</p></div></div><div class="fp-admin-card"><div class="fp-admin-form-grid"><div class="form-group"><label>Email</label><input id="fp-new-admin-email" type="email" placeholder="staff@example.com"></div><div class="form-group"><label>Role</label><select id="fp-new-admin-role"><option value="admin">Admin</option><option value="support">Support</option><option value="billing">Billing</option><option value="communications">Communications</option></select></div></div><button class="btn btn-primary" style="margin-top:14px" onclick="fpAdminAddAdmin()">Invite administrator</button></div><div class="fp-admin-card">${(d.roles||[]).map(a=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(a.email)}</b><div class="fp-admin-muted">${fpEscape(a.role)}</div></div>${a.role!=='super_admin'?`<button class="btn btn-danger btn-sm" onclick="fpAdminRemoveAdmin('${a.user_id}')">Remove access</button>`:'Owner'}</div>`).join('')||'<div class="fp-admin-empty">No administrators listed.</div>'}</div></section>
- <section class="fp-admin-view" data-view="controls"><div class="fp-admin-heading"><div><h2>User controls</h2><p>Feature access for individual accounts.</p></div></div><div class="fp-admin-card"><h3>Per-user feature access</h3><p class="fp-admin-muted">Use the Features button in Users to enable or disable a feature for an account. Payment method management and QR uploads are now under Plans &amp; QR.</p></div></section>
+ <section class="fp-admin-view" data-view="controls"><div class="fp-admin-heading"><div><h2>User controls</h2><p>Feature access and payment method labels.</p></div></div><div class="fp-admin-card"><h3>Payment methods</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Method key</label><input id="fp-method-key" placeholder="bank_transfer"></div><div class="form-group"><label>Display name</label><input id="fp-method-name" placeholder="Bank Transfer"></div></div><button class="btn btn-primary" style="margin-top:12px" onclick="fpAdminSaveMethod()">Add / update method</button>${(d.payment_methods||[]).map(m=>`<div class="fp-admin-plan-row"><b>${fpEscape(m.display_name)}</b><span class="fp-admin-muted">${fpEscape(m.method_key)} · ${m.is_active?'Active':'Inactive'}</span><button class="btn btn-danger btn-sm" onclick="fpAdminDeleteMethod('${m.id}')">Delete</button></div>`).join('')}</div><div class="fp-admin-card"><h3>Per-user feature access</h3><p class="fp-admin-muted">Use the Features button in Users to enable or disable a feature for an account.</p></div></section>
  <section class="fp-admin-view" data-view="mailtools"><div class="fp-admin-heading"><div><h2>Email templates & history</h2><p>Build HTML/CSS email templates, attach files and manage sent-email logs.</p></div></div><div class="fp-admin-card"><h3>Send custom HTML email</h3><div class="form-group"><label>Recipients (comma separated)</label><input id="fp-custom-recipients" placeholder="user@example.com, another@example.com"></div><div class="form-group"><label>Subject</label><input id="fp-custom-subject" placeholder="FinPilot announcement"></div><div class="form-group"><label>HTML body</label><textarea id="fp-custom-html" rows="8" spellcheck="false" placeholder="<html><body><h1>Hello</h1></body></html>"></textarea></div><div class="form-group"><label>Attachments (up to 5, 5 MB each)</label><input id="fp-custom-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.xlsx"></div><button class="btn btn-primary" onclick="fpAdminSendCustomEmail()">Send email</button></div><div class="fp-admin-card"><div class="form-group"><label>Template name</label><input id="fp-template-name" placeholder="Welcome email"></div><div class="form-group"><label>Subject</label><input id="fp-template-subject" placeholder="Your FinPilot update"></div><div class="form-group"><label>HTML / CSS editor</label><textarea id="fp-template-html" rows="10" spellcheck="false" placeholder="<!doctype html><html><style>...</style><body>...</body></html>"></textarea></div><button class="btn btn-primary" onclick="fpAdminSaveTemplate()">Save template</button>${(d.email_templates||[]).map(t=>`<div class="fp-admin-plan-row"><div><b>${fpEscape(t.name)}</b><div class="fp-admin-muted">${fpEscape(t.subject)}</div></div><button class="btn btn-secondary btn-sm" onclick="fpAdminLoadTemplate('${t.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="fpAdminDeleteTemplate('${t.id}')">Delete</button></div>`).join('')}</div><div class="fp-admin-card"><h3>Previous email logs</h3><button class="btn btn-danger btn-sm" onclick="fpAdminDeleteEmailHistory()">Delete all previous email logs</button>${(d.email_history||[]).map(e=>`<div class="fp-admin-plan-row"><span>${fpEscape(e.recipient)} · ${fpEscape(e.subject)}</span><small>${fpEscape(e.status)} · ${fpDateLabel(e.created_at)}</small></div>`).join('')}</div></section>
  <section class="fp-admin-view" data-view="settings"><div class="fp-admin-heading"><div><span class="fp-admin-eyebrow">SYSTEM PREFERENCES</span><h2>Settings & security</h2><p>Manage trial defaults, reminders and administrator credentials.</p></div></div><div class="fp-admin-card"><h3>Trial & reminder settings</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Free trial duration (days)</label><input id="fp-admin-trial-days" type="number" min="0" max="365" value="${Number(plan.trial_days??15)}"></div><div class="form-group"><label>Expiry reminder (days before)</label><input id="fp-admin-reminder-days" type="number" min="1" max="30" value="${Number(plan.reminder_days??7)}"></div></div><div class="settings-save-row" style="position:static;display:flex;justify-content:flex-end;margin-top:18px"><button class="btn btn-primary" onclick="fpAdminSaveSettings()">Save settings</button></div></div><div class="fp-admin-card"><h3>Change administrator password</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Current password</label><input type="password" id="fp-admin-current-pass" autocomplete="current-password"></div><div class="form-group"><label>New password</label><input type="password" id="fp-admin-new-pass" autocomplete="new-password"></div><div class="form-group"><label>Confirm new password</label><input type="password" id="fp-admin-confirm-pass" autocomplete="new-password"></div></div><button class="btn btn-primary" style="margin-top:14px" onclick="fpAdminChangePassword()">Update admin password</button></div><div class="fp-admin-card"><div class="fp-admin-card-head"><div><h3>Administrator activity</h3><p>Recent changes made in this control center</p></div></div>${fpAdminRenderActivity()}</div></section>
  <footer class="fp-admin-bottom">FinPilot · Private administration workspace · Administrative actions are verified server-side.</footer></main></div></div>`;
 }
 function fpAdminFilterSubscriptions(){const q=(document.getElementById('fp-admin-sub-search')?.value||'').toLowerCase(),status=document.getElementById('fp-admin-status-filter')?.value||'all';const rows=(fpAdminData?.subscriptions||[]).filter(r=>(status==='all'||r.status===status)&&[r.company_name,r.contact_email,r.email,r.phone,r.pan_vat].some(x=>String(x||'').toLowerCase().includes(q)));const temp=fpAdminData.subscriptions;fpAdminData.subscriptions=rows;document.getElementById('fp-admin-sub-table').innerHTML=fpAdminRenderSubscriptions();fpAdminData.subscriptions=temp;}
 function fpAdminNoticeTargetChange(){const target=document.getElementById('fp-notice-target')?.value;const box=document.getElementById('fp-notice-selected-wrap');if(box)box.hidden=target!=='selected';}
-function fpAdminUseNoticeTemplate(id){const t=(fpAdminData?.email_templates||[]).find(x=>x.id===id);if(!t)return;const subject=document.getElementById('fp-notice-subject'),body=document.getElementById('fp-notice-message');if(subject)subject.value=t.subject||'';if(body)body.value=t.html_body||'';fpAdminToast('Template loaded into the notice editor.');}
-async function fpAdminSaveNoticeAsTemplate(){const name=document.getElementById('fp-notice-template-name')?.value.trim();if(!name)return fpAdminToast('Enter a template name.','error');const subject=document.getElementById('fp-notice-subject')?.value.trim(),html_body=document.getElementById('fp-notice-message')?.value||'';if(!subject||!html_body)return fpAdminToast('Enter a subject and HTML template first.','error');try{await fpAdminCall('save_email_template',{name:name.trim(),subject,html_body});await fpAdminRefresh();fpAdminTab('notices');fpAdminToast('Notice template saved.');}catch(e){fpAdminToast(e.message,'error');}}
-function fpAdminPreviewNotice(){const subject=document.getElementById('fp-notice-subject')?.value||'(No subject)',html=document.getElementById('fp-notice-message')?.value||'';fpAdminModal(`<h3>Email preview</h3><p><b>Subject:</b> ${fpEscape(subject)}</p><iframe title="Notice preview" sandbox="" srcdoc="${fpEscape(html)}" style="width:100%;height:520px;border:1px solid #dbe3eb;border-radius:10px;background:#fff;margin:12px 0"></iframe><button class="btn btn-secondary" onclick="fpAdminCloseModal()">Close preview</button>`);}
-async function fpAdminSendNotice(){const target=document.getElementById('fp-notice-target').value,subject=document.getElementById('fp-notice-subject').value.trim(),html_body=document.getElementById('fp-notice-message').value.trim(),user_ids=target==='selected'?Array.from(document.getElementById('fp-notice-user-ids').selectedOptions).map(x=>x.value):[];if(!subject||!html_body)return fpAdminToast('Enter an email subject and HTML template.','error');if(target==='selected'&&!user_ids.length)return fpAdminToast('Select at least one user.','error');if(!await appConfirm('Send this email campaign now? Emails cannot be recalled.',{title:'Send notice',yesText:'Send campaign'}))return;const btn=document.getElementById('fp-notice-send-btn');if(btn){btn.disabled=true;btn.textContent='Sending campaign…';}try{const result=await fpAdminCall('send_notice',{target,user_ids,subject,message:html_body,html_body,template_id:document.getElementById('fp-notice-template')?.value||null,personalize:true,variables:['name','email','subscription','status','plan','phone','pan','paid_until','trial_ends']});await fpAdminRefresh();fpAdminTab('notices');fpAdminToast(`Campaign finished. Sent: ${result.sent}, failed: ${result.failed}, recipients: ${result.recipients}.`);}catch(e){fpAdminToast(e.message,'error');}finally{if(btn){btn.disabled=false;btn.textContent='Send email campaign';}}}
+function fpAdminPreviewNotice(){const subject=document.getElementById('fp-notice-subject')?.value||'(No subject)',message=document.getElementById('fp-notice-message')?.value||'';fpAdminModal(`<h3>Email preview</h3><p><b>Subject:</b> ${fpEscape(subject)}</p><div style="white-space:pre-wrap;background:#f5f8fb;border:1px solid #e0e8ef;border-radius:10px;padding:16px;margin:12px 0">${fpEscape(message)}</div><button class="btn btn-secondary" onclick="fpAdminCloseModal()">Close preview</button>`);}
+async function fpAdminSendNotice(){const target=document.getElementById('fp-notice-target').value,subject=document.getElementById('fp-notice-subject').value.trim(),message=document.getElementById('fp-notice-message').value.trim(),user_ids=target==='selected'?Array.from(document.getElementById('fp-notice-user-ids').selectedOptions).map(x=>x.value):[];if(!subject||!message)return fpAdminToast('Enter an email subject and message.','error');if(target==='selected'&&!user_ids.length)return fpAdminToast('Select at least one user.','error');if(!confirm('Send this email campaign now? Emails cannot be recalled.'))return;const btn=document.getElementById('fp-notice-send-btn');if(btn){btn.disabled=true;btn.textContent='Sending campaign…';}try{const result=await fpAdminCall('send_notice',{target,user_ids,subject,message});document.getElementById('fp-notice-subject').value='';document.getElementById('fp-notice-message').value='';await fpAdminRefresh();fpAdminTab('notices');fpAdminToast(`Campaign finished. Sent: ${result.sent}, failed: ${result.failed}, recipients: ${result.recipients}.`);}catch(e){fpAdminToast(e.message,'error');}finally{if(btn){btn.disabled=false;btn.textContent='Send email campaign';}}}
 function fpAdminRenderNotices(){const rows=fpAdminData?.notices||[];if(!rows.length)return '<div class="fp-admin-empty">No email campaigns sent yet.</div>';return `<div class="fp-admin-table"><table><thead><tr><th>Sent</th><th>Subject</th><th>Audience</th><th>Recipients</th><th>Delivered</th><th>Failed</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${fpDateLabel(r.created_at)}</td><td><b>${fpEscape(r.subject)}</b></td><td>${fpEscape(r.target||'all')}</td><td>${Number(r.recipient_count||0)}</td><td>${Number(r.sent_count||0)}</td><td>${Number(r.failed_count||0)}</td></tr>`).join('')}</tbody></table></div>`;}
 function fpAdminRenderActivity(){const rows=fpAdminData?.activity||[];if(!rows.length)return '<div class="fp-admin-empty">No administrator activity recorded yet.</div>';return `<div class="fp-admin-table"><table><thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${fpDateLabel(r.created_at)}</td><td><b>${fpEscape(String(r.action||'').replace(/_/g,' '))}</b></td><td>${fpEscape(JSON.stringify(r.details||{}))}</td></tr>`).join('')}</tbody></table></div>`;}
 function fpAdminExportUsers(){const rows=fpAdminData?.subscriptions||[];const cols=['company_name','contact_email','phone','pan_vat','address','status','trial_ends_at','paid_until','user_id'];const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...rows.map(r=>cols.map(c=>quote(r[c])).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='finpilot-users.csv';a.click();URL.revokeObjectURL(a.href);}
@@ -7259,26 +7282,22 @@ function fpAdminModal(html){let el=document.getElementById('fp-admin-modal');if(
 function fpAdminCloseModal(){const el=document.getElementById('fp-admin-modal');if(el)el.remove();}
 function fpAdminEditSubscription(userId){const r=(fpAdminData?.subscriptions||[]).find(x=>x.user_id===userId);if(!r)return;fpAdminModal(`<div style="display:flex;justify-content:space-between;align-items:center"><h3>Manage subscription</h3><button class="btn btn-secondary btn-sm" onclick="fpAdminCloseModal()">✕</button></div><p class="fp-admin-muted" style="margin-bottom:14px">${fpEscape(r.company_name||'Company')} · ${fpEscape(r.contact_email||r.email||'')}</p><input type="hidden" id="fp-edit-user-id" value="${fpEscape(userId)}"><div class="fp-admin-form-grid"><div class="form-group"><label>Status</label><select id="fp-edit-status"><option value="trial" ${r.status==='trial'?'selected':''}>Trial</option><option value="active" ${r.status==='active'?'selected':''}>Active</option><option value="expired" ${r.status==='expired'?'selected':''}>Expired</option><option value="suspended" ${r.status==='suspended'?'selected':''}>Suspended</option></select></div><div class="form-group"><label>Trial ends at</label><input type="datetime-local" id="fp-edit-trial-end" value="${r.trial_ends_at?new Date(r.trial_ends_at).toISOString().slice(0,16):''}"></div><div class="form-group"><label>Paid until</label><input type="datetime-local" id="fp-edit-paid-until" value="${r.paid_until?new Date(r.paid_until).toISOString().slice(0,16):''}"></div></div><div class="flex-gap" style="margin-top:18px"><button class="btn btn-primary" onclick="fpAdminSaveSubscription()">Save changes</button><button class="btn btn-secondary" onclick="fpAdminCloseModal()">Cancel</button></div>`);}
 async function fpAdminSaveSubscription(){try{const user_id=document.getElementById('fp-edit-user-id').value,status=document.getElementById('fp-edit-status').value,trial_ends_at=document.getElementById('fp-edit-trial-end').value||null,paid_until=document.getElementById('fp-edit-paid-until').value||null;await fpAdminCall('update_subscription',{user_id,status,trial_ends_at:trial_ends_at?new Date(trial_ends_at).toISOString():null,paid_until:paid_until?new Date(paid_until).toISOString():null});fpAdminCloseModal();await fpAdminRefresh();fpAdminToast('Subscription updated.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminReviewPayment(id,status){const label=status==='approved'?'approve':'reject';if(!await appConfirm(`Are you sure you want to ${label} this payment?`,{title:'Review payment',yesText:label==='approve'?'Approve':'Reject'}))return;try{await fpAdminCall('review_payment',{payment_id:id,status});await fpAdminRefresh();fpAdminToast(`Payment ${status}.`);}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminResolveDeletion(id,decision){const msg=decision==='completed'?"Permanently delete this user's account and cloud data?":'Decline this deletion request?';if(!await appConfirm(msg,{title:'Confirm account request',yesText:'Continue'}))return;try{await fpAdminCall('resolve_deletion',{deletion_id:id,decision});await fpAdminRefresh();fpAdminToast(decision==='completed'?'Account deletion completed.':'Deletion request declined.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminCloseGuest(user_id,closed){if(!await appConfirm(closed?'Close this guest account?':'Reopen this guest account?',{title:'Guest account',yesText:'Continue'}))return;try{await fpAdminCall('close_guest',{user_id,closed});await fpAdminRefresh();fpAdminToast(closed?'Guest account closed.':'Guest account reopened.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminDeleteUser(user_id){if(!await appConfirm('Permanently delete this user and all FinPilot cloud data? This cannot be undone.',{title:'Delete user permanently',yesText:'Delete permanently'}))return;try{await fpAdminCall('delete_user',{user_id});await fpAdminRefresh();fpAdminToast('User account and app_data deleted.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminFeature(user_id){fpAdminModal(`<h3>Manage user feature</h3><div class="form-group"><label>Feature key</label><input id="fp-feature-key" placeholder="inventory, ai, vat, reports"></div><div class="form-group"><label>Access</label><select id="fp-feature-enabled"><option value="true">Enable</option><option value="false">Disable</option></select></div><div class="flex-gap"><button class="btn btn-primary" onclick="fpAdminSaveFeature('${fpEscape(user_id)}')">Save access</button><button class="btn btn-secondary" onclick="fpAdminCloseModal()">Cancel</button></div>`);}
-async function fpAdminSaveFeature(user_id){const feature_key=document.getElementById('fp-feature-key')?.value.trim(),enabled=document.getElementById('fp-feature-enabled')?.value==='true';if(!feature_key)return fpAdminToast('Enter a feature key.','error');try{await fpAdminCall('set_user_feature',{user_id,feature_key,enabled});fpAdminCloseModal();fpAdminToast('Feature permission updated.');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminReviewPayment(id,status){const label=status==='approved'?'approve':'reject';if(!confirm(`Are you sure you want to ${label} this payment?`))return;try{await fpAdminCall('review_payment',{payment_id:id,status});await fpAdminRefresh();fpAdminToast(`Payment ${status}.`);}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminResolveDeletion(id,decision){const msg=decision==='completed'?"Permanently delete this user's account and cloud data?":'Decline this deletion request?';if(!confirm(msg))return;try{await fpAdminCall('resolve_deletion',{deletion_id:id,decision});await fpAdminRefresh();fpAdminToast(decision==='completed'?'Account deletion completed.':'Deletion request declined.');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminCloseGuest(user_id,closed){if(!confirm(closed?'Close this guest account?':'Reopen this guest account?'))return;try{await fpAdminCall('close_guest',{user_id,closed});await fpAdminRefresh();fpAdminToast(closed?'Guest account closed.':'Guest account reopened.');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminDeleteUser(user_id){if(!confirm('Permanently delete this user and all FinPilot cloud data? This cannot be undone.'))return;try{await fpAdminCall('delete_user',{user_id});await fpAdminRefresh();fpAdminToast('User account and app_data deleted.');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminFeature(user_id){const feature_key=prompt('Feature key (for example: inventory, ai, vat, reports):');if(!feature_key)return;const enabled=confirm('Enable '+feature_key+' for this user? Choose Cancel to disable.');try{await fpAdminCall('set_user_feature',{user_id,feature_key,enabled});fpAdminToast('Feature permission updated.');}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminAddAdmin(){const email=document.getElementById('fp-new-admin-email').value.trim(),role=document.getElementById('fp-new-admin-role').value;try{await fpAdminCall('add_admin',{email,role});await fpAdminRefresh();fpAdminToast('Administrator invitation sent.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminRemoveAdmin(user_id){if(!await appConfirm('Remove this administrator access?',{title:'Remove administrator',yesText:'Remove'}))return;try{await fpAdminCall('remove_admin',{user_id});await fpAdminRefresh();}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminSaveMethod(){const method_key=document.getElementById('fp-method-key')?.value.trim().toLowerCase(),display_name=document.getElementById('fp-method-name')?.value.trim();if(!/^[a-z0-9_]{2,40}$/.test(method_key||'')||!display_name)return fpAdminToast('Enter a valid method key and display name.','error');try{await fpAdminCall('save_payment_method',{method_key,display_name,is_active:true});await fpAdminRefresh();fpAdminTab('plan');fpAdminToast('Payment method added. Upload its QR image below.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminDeleteMethod(id){if(!await appConfirm('Remove this payment method? Existing payment records will remain unchanged.',{title:'Remove payment method',yesText:'Remove'}))return;try{await fpAdminCall('delete_payment_method',{id});await fpAdminRefresh();fpAdminTab('plan');fpAdminToast('Payment method removed.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminSetDefaultMethod(method_key){try{await fpAdminCall('update_plan',{default_payment_method:method_key});await fpAdminRefresh();fpAdminTab('plan');fpAdminToast('Default payment method updated.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminSetDefaultPlan(){const plan_id=document.getElementById('fp-admin-default-plan')?.value;if(!plan_id)return fpAdminToast('Create an active plan first.','error');try{await fpAdminCall('set_default_plan',{plan_id});await fpAdminRefresh();fpAdminTab('plan');fpAdminToast('Starred default subscription plan updated.');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminUploadMethodQR(method_key){const input=document.getElementById('fp-admin-qr-'+method_key),file=input?.files?.[0];if(!file)return fpAdminToast('Choose a QR image first.','error');if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>4*1024*1024)return fpAdminToast('Use PNG, JPG or WebP up to 4 MB.','error');try{const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.onerror=reject;r.readAsDataURL(file)});await fpAdminCall('upload_qr',{method:method_key,mime_type:file.type,base64});await fpAdminRefresh();fpAdminTab('plan');fpAdminToast('Payment QR uploaded.');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminRemoveAdmin(user_id){if(!confirm('Remove this administrator access?'))return;try{await fpAdminCall('remove_admin',{user_id});await fpAdminRefresh();}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminSaveMethod(){const method_key=document.getElementById('fp-method-key').value.trim(),display_name=document.getElementById('fp-method-name').value.trim();try{await fpAdminCall('save_payment_method',{method_key,display_name});await fpAdminRefresh();fpAdminTab('controls');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminDeleteMethod(id){if(!confirm('Delete this payment method?'))return;try{await fpAdminCall('delete_payment_method',{id});await fpAdminRefresh();fpAdminTab('controls');}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminContactFile(id){try{const r=await fpAdminCall('contact_file_url',{id});window.open(r.url,'_blank','noopener');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminDeleteContact(id){if(!await appConfirm('Delete this contact message and attachment?',{title:'Delete message',yesText:'Delete'}))return;try{await fpAdminCall('delete_contact',{id});await fpAdminRefresh();fpAdminTab('contacts');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminDeleteContact(id){if(!confirm('Delete this contact message and attachment?'))return;try{await fpAdminCall('delete_contact',{id});await fpAdminRefresh();fpAdminTab('contacts');}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminSendCustomEmail(){const recipients=document.getElementById('fp-custom-recipients').value.split(',').map(x=>x.trim()).filter(Boolean),subject=document.getElementById('fp-custom-subject').value.trim(),html_body=document.getElementById('fp-custom-html').value,files=[...(document.getElementById('fp-custom-files').files||[])];if(files.length>5||files.some(f=>f.size>5*1024*1024))return fpAdminToast('Maximum 5 attachments, each up to 5 MB.','error');try{const attachments=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({filename:file.name,content:String(r.result).split(',')[1],content_type:file.type||'application/octet-stream'});r.onerror=reject;r.readAsDataURL(file);})));const result=await fpAdminCall('send_custom_email',{recipients,subject,html_body,attachments});await fpAdminRefresh();fpAdminTab('mailtools');fpAdminToast(`Email sent: ${result.sent}, failed: ${result.failed}.`);}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminSaveTemplate(){const name=document.getElementById('fp-template-name').value.trim(),subject=document.getElementById('fp-template-subject').value.trim(),html_body=document.getElementById('fp-template-html').value;try{await fpAdminCall('save_email_template',{name,subject,html_body});await fpAdminRefresh();fpAdminTab('mailtools');}catch(e){fpAdminToast(e.message,'error');}}
 function fpAdminLoadTemplate(id){const t=(fpAdminData.email_templates||[]).find(x=>x.id===id);if(!t)return;document.getElementById('fp-template-name').value=t.name;document.getElementById('fp-template-subject').value=t.subject;document.getElementById('fp-template-html').value=t.html_body;const subj=document.getElementById('fp-custom-subject'),html=document.getElementById('fp-custom-html');if(subj)subj.value=t.subject;if(html)html.value=t.html_body;}
-async function fpAdminDeleteTemplate(id){if(!await appConfirm('Delete this template?',{title:'Delete template',yesText:'Delete'}))return;try{await fpAdminCall('delete_email_template',{id});await fpAdminRefresh();fpAdminTab('mailtools');}catch(e){fpAdminToast(e.message,'error');}}
-async function fpAdminDeleteEmailHistory(){if(!await appConfirm('Delete all previous email logs? This does not recall or delete messages from recipients inboxes.',{title:'Delete email history',yesText:'Delete history'}))return;try{await fpAdminCall('delete_email_history');await fpAdminRefresh();fpAdminTab('mailtools');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminDeleteTemplate(id){if(!confirm('Delete this template?'))return;try{await fpAdminCall('delete_email_template',{id});await fpAdminRefresh();fpAdminTab('mailtools');}catch(e){fpAdminToast(e.message,'error');}}
+async function fpAdminDeleteEmailHistory(){if(!confirm('Delete all previous email logs? This does not recall or delete messages from recipients inboxes.'))return;try{await fpAdminCall('delete_email_history');await fpAdminRefresh();fpAdminTab('mailtools');}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminSaveSettings(){try{const trial_days=Number(document.getElementById('fp-admin-trial-days').value),reminder_days=Number(document.getElementById('fp-admin-reminder-days').value);await fpAdminCall('update_settings',{trial_days,reminder_days});await fpAdminRefresh();fpAdminToast('Trial and reminder settings saved.');}catch(e){fpAdminToast(e.message,'error');}}
 async function fpAdminChangePassword(){const current=document.getElementById('fp-admin-current-pass').value,newp=document.getElementById('fp-admin-new-pass').value,confirmP=document.getElementById('fp-admin-confirm-pass').value;if(!current||newp.length<8||newp!==confirmP)return fpAdminToast('Enter the current password and matching new password (at least 8 characters).','error');try{const {error:re}=await sbClient.auth.signInWithPassword({email:currentCloudUser?.email||'',password:current});if(re)throw re;const {error}=await sbClient.auth.updateUser({password:newp});if(error)throw error;['fp-admin-current-pass','fp-admin-new-pass','fp-admin-confirm-pass'].forEach(id=>document.getElementById(id).value='');fpAdminToast('Administrator password changed.');}catch(e){fpAdminToast(e.message||'Could not change password.','error');}}
 async function fpAdminLogout(){sessionStorage.removeItem('fp_admin_mode');fpAdminMode=false;await sbClient?.auth.signOut({scope:'local'});location.reload();}
@@ -7334,38 +7353,10 @@ bootCloudAuth();
 
 window.fpPlanEditor=function(id=''){const x=(fpAdminData?.plans||[]).find(v=>v.id===id)||{};fpAdminModal(`<h3>${id?'Edit':'Create'} subscription plan</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Plan name</label><input id="fpp-name" maxlength="80" value="${fpEscape(x.name||'')}" placeholder="FinPilot 6 Months"></div><div class="form-group"><label>Price (NPR)</label><input id="fpp-price" type="number" min="0" step="0.01" value="${Number(x.price||0)}"></div><div class="form-group"><label>Duration (days)</label><input id="fpp-days" type="number" min="1" max="3650" value="${Number(x.duration_days||180)}"></div><div class="form-group"><label>Remarks (exactly 8 digits)</label><input id="fpp-remarks" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="12345678" value="${fpEscape(x.remarks||'')}"></div><div class="form-group"><label>CRC code (any length)</label><input id="fpp-crc" type="text" autocomplete="off" value="${fpEscape(x.crc||'')}"></div><div class="form-group"><label>Status</label><select id="fpp-active"><option value="true" ${x.is_active!==false?'selected':''}>Active</option><option value="false" ${x.is_active===false?'selected':''}>Inactive</option></select></div></div><p class="fp-admin-muted">CRC is saved as entered. A fixed CRC may not validate if the amount or QR payload changes.</p><div class="flex-gap"><button class="btn btn-primary" onclick="fpAdminSavePlan('${id}')">Save plan</button><button class="btn btn-secondary" onclick="fpAdminCloseModal()">Cancel</button></div>`);};
 window.fpAdminSavePlan=async function(id=''){const name=document.getElementById('fpp-name')?.value.trim(),price=Number(document.getElementById('fpp-price')?.value),duration_days=Number(document.getElementById('fpp-days')?.value),remarks=document.getElementById('fpp-remarks')?.value.trim(),crc=document.getElementById('fpp-crc')?.value.trim(),is_active=document.getElementById('fpp-active')?.value==='true';if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(duration_days)||duration_days<1||!/^\d{8}$/.test(remarks)||!crc)return fpAdminToast('Enter plan name, valid price, duration, 8-digit remarks and CRC code.','error');try{await fpAdminCall('save_plan',{id:id||null,name,price,duration_days,remarks,crc,is_active});fpAdminCloseModal();await fpAdminRefresh();fpAdminToast('Plan saved.');}catch(e){fpAdminToast(e.message,'error');}};
-window.fpAdminDeletePlan=async function(id){if(!await appConfirm('Delete this plan? Existing payment records will remain unchanged.',{title:'Delete plan',yesText:'Delete'}))return;try{await fpAdminCall('delete_plan',{id});await fpAdminRefresh();fpAdminToast('Plan deleted.');}catch(e){fpAdminToast(e.message,'error');}};
-window.fpPaymentFormHTML=function(){
- const s=DB.settings?DB.settings():{},profile=fpSubscription||{},p=fpPlanSettings||{};
- const plans=(p.plans||[]).filter(x=>x.is_active!==false);
- const methods=(p.payment_methods||[]).filter(x=>x.is_active!==false);
- const email=currentCloudUser?.email||profile.contact_email||'';
- const defaultPlan=plans.find(x=>x.id===p.default_plan_id)||plans.find(x=>x.is_default)||plans[0];
- const sel=defaultPlan||{id:'',name:p.plan_name||'FinPilot Annual',price:Number(p.annual_price??4999),duration_days:Number(p.plan_duration_days??365),remarks:'',crc:''};
- const defaultMethod=methods.find(x=>x.is_default)||methods.find(x=>x.method_key===p.default_payment_method)||methods[0];
- const method=defaultMethod?.method_key||'';
- return `<div class="fp-payment-form"><div class="fp-gate-grid"><div><div class="fp-plan-card"><div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#688194;text-transform:uppercase">Choose a plan</div><select id="fp-pay-plan" class="fp-pay-select" onchange="fpSelectPaymentPlan()">${plans.map(x=>`<option value="${fpEscape(x.id)}" ${x.id===sel.id?'selected':''}>${fpEscape(x.name)} · NPR ${Number(x.price).toLocaleString('en-IN')} · ${Number(x.duration_days)} days</option>`).join('')||'<option value="">No active plans available</option>'}</select><div id="fp-pay-plan-price" class="fp-plan-price">NPR ${Number(sel.price).toLocaleString('en-IN')} <small>/ ${Number(sel.duration_days)} days</small></div><p style="font-size:12px;color:#637587;margin-top:8px">Full FinPilot access starts after payment verification.</p></div><div class="fp-premium-pay"><div style="font-weight:800;font-size:16px">Secure payment</div><div style="font-size:12px;color:#718096;margin-top:4px">Scan using your selected payment method</div><select id="fp-pay-method" class="fp-pay-select" style="margin-top:14px" onchange="fpUpdatePaymentQR()">${methods.map(m=>`<option value="${fpEscape(m.method_key)}" ${m.method_key===method?'selected':''}>${fpEscape(m.display_name||m.method_key)}${m.is_default?' ★':''}</option>`).join('')||'<option value="">No active payment methods</option>'}</select><div class="fp-pay-qr" id="fp-pay-qr-card"><div class="fp-pay-loading">Preparing payment QR…</div></div><div class="fp-paying" id="fp-paying-amount">Paying: ${Number(sel.price).toLocaleString('en-IN')} NPR</div><div style="font-size:11px;color:#77869a">Please pay the exact amount shown.</div></div></div><div><h3 style="font-size:16px;margin:0 0 12px">Payment details</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Company name *</label><input id="fp-pay-company" value="${fpEscape(profile.company_name||s.company||'')}" required></div><div class="form-group"><label>Contact number *</label><input id="fp-pay-phone" value="${fpEscape(profile.phone||s.phone||'')}" required></div><div class="form-group"><label>Email address *</label><input id="fp-pay-email" type="email" value="${fpEscape(email)}" required></div><div class="form-group"><label>PAN / VAT (optional)</label><input id="fp-pay-pan" value="${fpEscape(profile.pan_vat||s.pan||'')}"></div><div class="form-group"><label>Address (optional)</label><input id="fp-pay-address" value="${fpEscape(profile.address||s.address||'')}"></div><div class="form-group"><label>Transaction ID / Reference *</label><input id="fp-pay-txid" required></div><div class="form-group" style="grid-column:1/-1"><label>Payment receipt (PDF, JPG or PNG, max 1 MB) *</label><input id="fp-pay-proof" class="fp-pay-proof" type="file" accept="application/pdf,image/jpeg,image/png"><small class="fp-admin-muted">One file only. Admin can view and delete it.</small></div></div><div class="fp-admin-note" style="margin-top:12px">Payment is activated after administrator verification.</div><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="fpSubmitPayment()">Submit payment for verification</button><div id="fp-payment-feedback" class="fp-admin-muted" style="margin-top:9px"></div></div></div></div>`;
-};
+window.fpAdminDeletePlan=async function(id){if(!confirm('Delete this plan? Existing payment records will remain unchanged.'))return;try{await fpAdminCall('delete_plan',{id});await fpAdminRefresh();fpAdminToast('Plan deleted.');}catch(e){fpAdminToast(e.message,'error');}};
+window.fpPaymentFormHTML=function(){const s=DB.settings?DB.settings():{},profile=fpSubscription||{},p=fpPlanSettings||{},plans=(p.plans||[]).filter(x=>x.is_active!==false),email=currentCloudUser?.email||profile.contact_email||'',sel=plans[0]||{id:'',name:p.plan_name||'FinPilot Annual',price:Number(p.annual_price??4999),duration_days:Number(p.plan_duration_days??365),pan8:'',crc:''},method=p.default_payment_method||'wallet';return `<div class="fp-payment-form"><div class="fp-gate-grid"><div><div class="fp-plan-card"><div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#688194;text-transform:uppercase">Choose a plan</div><select id="fp-pay-plan" class="fp-pay-select" onchange="fpSelectPaymentPlan()">${plans.map(x=>`<option value="${fpEscape(x.id)}" ${x.id===sel.id?'selected':''}>${fpEscape(x.name)} · NPR ${Number(x.price).toLocaleString('en-IN')} · ${Number(x.duration_days)} days</option>`).join('')||'<option value="">No active plans available</option>'}</select><div id="fp-pay-plan-price" class="fp-plan-price">NPR ${Number(sel.price).toLocaleString('en-IN')} <small>/ ${Number(sel.duration_days)} days</small></div><p style="font-size:12px;color:#637587;margin-top:8px">Full FinPilot access starts after payment verification.</p></div><div class="fp-premium-pay"><div style="font-weight:800;font-size:16px">Secure payment</div><div style="font-size:12px;color:#718096;margin-top:4px">Scan using your banking app</div><select id="fp-pay-method" class="fp-pay-select" style="margin-top:14px" onchange="fpUpdatePaymentQR()"><option value="wallet" ${method==='wallet'?'selected':''}>Mobile Banking</option><option value="esewa" ${method==='esewa'?'selected':''}>eSewa</option></select><div class="fp-pay-qr" id="fp-pay-qr-card"><div class="fp-pay-loading">Preparing payment QR…</div></div><div class="fp-paying" id="fp-paying-amount">Paying: ${Number(sel.price).toLocaleString('en-IN')} NPR</div><div style="font-size:11px;color:#77869a">Please pay the exact amount shown.</div></div></div><div><h3 style="font-size:16px;margin:0 0 12px">Payment details</h3><div class="fp-admin-form-grid"><div class="form-group"><label>Company name *</label><input id="fp-pay-company" value="${fpEscape(profile.company_name||s.company||'')}" required></div><div class="form-group"><label>Contact number *</label><input id="fp-pay-phone" value="${fpEscape(profile.phone||s.phone||'')}" required></div><div class="form-group"><label>Email address *</label><input id="fp-pay-email" type="email" value="${fpEscape(email)}" required></div><div class="form-group"><label>PAN / VAT (optional)</label><input id="fp-pay-pan" value="${fpEscape(profile.pan_vat||s.pan||'')}"></div><div class="form-group"><label>Address (optional)</label><input id="fp-pay-address" value="${fpEscape(profile.address||s.address||'')}"></div><div class="form-group"><label>Transaction ID / Reference *</label><input id="fp-pay-txid" required></div><div class="form-group" style="grid-column:1/-1"><label>Payment receipt (PDF, JPG or PNG, max 1 MB) *</label><input id="fp-pay-proof" class="fp-pay-proof" type="file" accept="application/pdf,image/jpeg,image/png"><small class="fp-admin-muted">One file only. Admin can view and delete it.</small></div></div><div class="fp-admin-note" style="margin-top:12px">Payment is activated after administrator verification.</div><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="fpSubmitPayment()">Submit payment for verification</button><div id="fp-payment-feedback" class="fp-admin-muted" style="margin-top:9px"></div></div></div></div>`;};
 window.fpSelectPaymentPlan=function(){const id=document.getElementById('fp-pay-plan')?.value,pl=(fpPlanSettings?.plans||[]).find(x=>x.id===id);if(!pl)return;document.getElementById('fp-pay-plan-price').innerHTML=`NPR ${Number(pl.price).toLocaleString('en-IN')} <small>/ ${Number(pl.duration_days)} days</small>`;document.getElementById('fp-paying-amount').textContent=`Paying: ${Number(pl.price).toLocaleString('en-IN')} NPR`;fpUpdatePaymentQR();};
-window.fpUpdatePaymentQR=function(){
- const card=document.getElementById('fp-pay-qr-card');if(!card)return;
- const methodKey=document.getElementById('fp-pay-method')?.value||'',method=(fpPlanSettings?.payment_methods||[]).find(m=>m.method_key===methodKey),methodName=method?.display_name||methodKey;
- const id=document.getElementById('fp-pay-plan')?.value,pl=(fpPlanSettings?.plans||[]).find(x=>x.id===id)||{},amount=Number(pl.price??fpPlanSettings?.annual_price??4999);
- // An uploaded QR always takes priority, regardless of the payment method key.
- const uploadedQR=String(method?.qr_url||'').trim();
- if(uploadedQR){card.innerHTML='';const img=document.createElement('img');img.alt=methodName+' payment QR';img.style.cssText='max-width:100%;max-height:300px;object-fit:contain';img.src=uploadedQR;img.onerror=()=>{card.textContent=methodName+' QR image could not be loaded. Please contact FinPilot support.';};card.appendChild(img);return;}
- // Backward compatibility for older deployments that still store the two legacy QR URLs.
- if(methodKey==='esewa'&&fpPlanSettings?.qr_esewa_url){card.innerHTML='';const img=document.createElement('img');img.alt='eSewa QR';img.style.cssText='max-width:100%;max-height:300px;object-fit:contain';img.src=fpPlanSettings.qr_esewa_url;img.onerror=()=>card.textContent='eSewa QR could not be loaded. Please contact FinPilot support.';card.appendChild(img);return;}
- if(methodKey==='wallet'){
-  const raw=String(amount),normalized=raw.replace(/^0+(?=\d|\.)/,''),x=normalized.length,y=raw,z=String(pl.remarks||'').trim(),crc=String(pl.crc??'');
-  if(!/^\d{8}$/.test(z)){card.textContent='8-digit remarks are not configured for this plan. Please contact FinPilot support.';return;}
-  if(!crc){card.textContent='CRC code is not configured for this plan. Please contact FinPilot support.';return;}
-  if(crc.length>99){card.textContent='This CRC exceeds the QR format length capacity of 99 characters.';return;}
-  const crcLength=String(crc.length).padStart(2,'0'),payload=`540${x}${y}000201010212153131870524005204460200006276465242738001502000062764652401030200208PERSONAL5204654053035245802NP5913ARBIN NIROULA6004Ilam61054004262120708${z}63${crcLength}${crc}`;
-  card.innerHTML='<div class="fp-pay-loading">Generating your payment QR…</div>';setTimeout(()=>{if(!card.isConnected||document.getElementById('fp-pay-method')?.value!==methodKey)return;card.innerHTML='';const node=document.createElement('div');card.appendChild(node);if(window.QRCode)new QRCode(node,{text:payload,width:270,height:270,correctLevel:QRCode.CorrectLevel.M});else card.textContent='QR generator unavailable.';},3500);return;
- }
- card.innerHTML=`<div class="fp-pay-loading"><b>${fpEscape(methodName||'Payment method')}</b><p>No QR image has been uploaded for this method yet. Please contact FinPilot support.</p></div>`;
-};
+window.fpUpdatePaymentQR=function(){const card=document.getElementById('fp-pay-qr-card');if(!card)return;const method=document.getElementById('fp-pay-method')?.value||'wallet',methodName=(fpPlanSettings?.payment_methods||[]).find(m=>m.method_key===method)?.display_name||method,id=document.getElementById('fp-pay-plan')?.value,pl=(fpPlanSettings?.plans||[]).find(x=>x.id===id)||{},amount=Number(pl.price??fpPlanSettings?.annual_price??4999),raw=String(amount),normalized=raw.replace(/^0+(?=\d|\.)/,''),x=normalized.length,y=raw,z=String(pl.remarks||'').trim(),crc=String(pl.crc??'');if(!['wallet','esewa'].includes(method)){card.innerHTML=`<div class="fp-pay-loading"><b>${fpEscape(methodName)}</b><p>Contact FinPilot administration for payment instructions for this method.</p></div>`;return;}card.innerHTML='<div class="fp-pay-loading">Generating your QR…</div>';setTimeout(()=>{if(!card.isConnected)return;card.innerHTML='';if(method==='esewa'){const img=document.createElement('img');img.alt='eSewa QR';img.style.maxWidth='100%';img.src=fpPlanSettings?.qr_esewa_url||'images/esewa.jpg';img.onerror=()=>card.textContent='eSewa QR has not been uploaded yet. Please contact FinPilot support.';card.appendChild(img);return;}if(!/^\d{8}$/.test(z)){card.textContent='8-digit remarks are not configured for this plan. Please contact FinPilot support.';return;}if(!crc){card.textContent='CRC code is not configured for this plan. Please contact FinPilot support.';return;}if(crc.length>99){card.textContent='This CRC exceeds the QR format length capacity of 99 characters.';return;}const crcLength=String(crc.length).padStart(2,'0');const payload=`540${x}${y}000201010212153131870524005204460200006276465242738001502000062764652401030200208PERSONAL5204654053035245802NP5913ARBIN NIROULA6004Ilam61054004262120708${z}63${crcLength}${crc}`;const node=document.createElement('div');card.appendChild(node);if(window.QRCode)new QRCode(node,{text:payload,width:270,height:270,correctLevel:QRCode.CorrectLevel.M});else card.textContent='QR generator unavailable.';},3500);};
 window.fpSubmitPayment=async function(){const company_name=document.getElementById('fp-pay-company')?.value.trim(),phone=document.getElementById('fp-pay-phone')?.value.trim(),contact_email=document.getElementById('fp-pay-email')?.value.trim(),pan_vat=document.getElementById('fp-pay-pan')?.value.trim(),address=document.getElementById('fp-pay-address')?.value.trim(),payment_method=document.getElementById('fp-pay-method')?.value,transaction_id=document.getElementById('fp-pay-txid')?.value.trim(),plan_id=document.getElementById('fp-pay-plan')?.value,proof=document.getElementById('fp-pay-proof')?.files?.[0],feedback=document.getElementById('fp-payment-feedback');if(!company_name||!phone||!contact_email||!transaction_id||!proof){if(feedback)feedback.textContent='Complete all required fields and attach the payment proof.';return;}if(proof.size>1048576){if(feedback)feedback.textContent='Payment proof must be 1 MB or smaller.';return;}if(!['application/pdf','image/jpeg','image/png'].includes(proof.type)){if(feedback)feedback.textContent='Only PDF, JPG and PNG are accepted.';return;}const btn=document.querySelector('#fp-subscription-gate button[onclick="fpSubmitPayment()"],#fp-subscription-modal button[onclick="fpSubmitPayment()"]');if(btn){btn.disabled=true;btn.textContent='Uploading receipt…';}try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(proof)});const result=await fpInvoke('subscription-api',{action:'submit_payment',company_name,phone,contact_email,pan_vat,address,payment_method,transaction_id,plan_id,proof_base64:base64,proof_mime:proof.type,proof_name:proof.name});fpLatestPayment=result.payment||{status:'pending'};if(feedback)feedback.textContent='Payment and receipt submitted for verification.';if(fpSubscriptionGateMode)fpShowSubscriptionGate();else{document.getElementById('fp-subscription-modal')?.remove();fpRenderSubscriptionCard();appNotice('Payment submitted for verification.','success',6000);}}catch(e){if(feedback)feedback.textContent=e.message||'Payment submission failed.';if(btn){btn.disabled=false;btn.textContent='Submit payment for verification';}}};
 const fpBaseShowSubscriptionGate=fpShowSubscriptionGate;window.fpShowSubscriptionGate=function(){fpBaseShowSubscriptionGate();setTimeout(()=>fpUpdatePaymentQR(),60);};
 const fpBaseOpenSubscriptionModal=fpOpenSubscriptionModal;window.fpOpenSubscriptionModal=function(){fpBaseOpenSubscriptionModal();setTimeout(()=>fpUpdatePaymentQR(),60);};
